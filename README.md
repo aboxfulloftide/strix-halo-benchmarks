@@ -1,6 +1,6 @@
 # Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Historical Strix results](#historical-strix-results)
+[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
@@ -13,6 +13,89 @@ The machine label identifies the inference host. GPU count records the devices u
 
 Rows in a group share the declared weights, test protocol, context, repeats and request settings. Compare engine builds and GPU counts separately. Values are medians across runs, except search success counts. A missing machine has no submitted measurement for that configuration.
 
+### Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S · agent · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 5/7 answers, 3.2329 s first | [5aa3b693](results/dual-5060ti/dual-5060ti-20261226T091301Z-5aa3b693.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · agent · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 6/7 answers, 0.4605 s first | [5b30159a](results/dual-5060ti/dual-5060ti-20261226T085818Z-5b30159a.json) |
+
+### Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S · v3 · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 128.72 tok/s, 5/5 skills | [12c4dd3b](results/dual-5060ti/dual-5060ti-20261226T091252Z-12c4dd3b.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · v3 · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 100.3 tok/s, 3/5 skills | [28c408c7](results/dual-5060ti/dual-5060ti-20261226T085810Z-28c408c7.json) |
+
+### Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S · guided · 32768 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 116/140 answers, 2.8497 s first | [b27acf63](results/dual-5060ti/dual-5060ti-20261226T091326Z-b27acf63.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · guided · 32768 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | strata-cuda | 0.2.44 | 2 | 120/140 answers, 0.4505 s first | [8f967e5f](results/dual-5060ti/dual-5060ti-20261226T085822Z-8f967e5f.json) |
+
+### Inkling-2-Mini-GSQ-RCO-IQ3_S · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-low-effort | b13590 | 1 | 6/7 answers, 1.0792 s first | [a697def0](results/dual-5060ti/dual-5060ti-20261226T095628Z-a697def0.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.4414 s first | [11964b8c](results/dual-5060ti/dual-5060ti-20261226T032905Z-11964b8c.json) |
+| dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 3.0994 s first | [337fce90](results/dual-5060ti/dual-5060ti-20261226T163102Z-337fce90.json) |
+
+### Qwen2.5-7B-Instruct-Q4_K_M · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | 5/7 answers, 0.3185 s first | [7bd378bc](results/dual-5060ti/dual-5060ti-20261226T030720Z-7bd378bc.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 0.2627 s first | [6db3210a](results/dual-5060ti/dual-5060ti-20261226T031032Z-6db3210a.json) |
+
+### Qwen3.8-27B-UD-Q4_K_XL · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.4987 s first | [b7e4debe](results/dual-5060ti/dual-5060ti-20261226T041842Z-b7e4debe.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8092 s first | [b35be41a](results/dual-5060ti/dual-5060ti-20261226T085052Z-b35be41a.json) |
+
 ### Qwen4-35B-A3B-UD-Q4_K_XL · agent · 4096 · ×1
 
 Protocol 1 · cases `985a47d247` · overrides `{}`
@@ -22,6 +105,32 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | strix-halo | gufo | 0.44.0 | 1 | 6/7 answers, 0.5624 s first | A12 |
 | strix-halo | llama-hip | b13590 | 1 | 6/7 answers, 0.7305 s first | A14 |
 | strix-halo | llama-vulkan | b13590 | 1 | 6/7 answers, 0.7013 s first | A13 |
+| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 0.4864 s first | [a9dcb835](results/dual-5060ti/dual-5060ti-20261226T032129Z-a9dcb835.json) |
+
+### gemma-4-26B-A4B-it-UD-IQ4_XS · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | 7/7 answers, 1.8794 s first | [1ab363d5](results/dual-5060ti/dual-5060ti-20261226T031512Z-1ab363d5.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 1 | 7/7 answers, 0.2073 s first | [47b80374](results/dual-5060ti/dual-5060ti-20261226T071835Z-47b80374.json) |
+
+### Inkling-2-Mini-GSQ-RCO-IQ3_S · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-low-effort | b13590 | 1 | 79.04 tok/s, 3/5 skills | [921dde8f](results/dual-5060ti/dual-5060ti-20261226T095615Z-921dde8f.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 25.95 tok/s, 1/5 skills | [f2b1a6d2](results/dual-5060ti/dual-5060ti-20261226T032825Z-f2b1a6d2.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · v3 · 4096 · ×1
 
@@ -30,6 +139,17 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | strix-halo | llama-vulkan | b13590 | 1 | 47.46 tok/s, 3/5 skills | I13 |
+| dual-5060ti | llama-cuda | b13590 | 1 | 87.25 tok/s, 3/5 skills | [35e9236c](results/dual-5060ti/dual-5060ti-20261226T030630Z-35e9236c.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 86.4 tok/s, 3/5 skills | [cae634c8](results/dual-5060ti/dual-5060ti-20261226T031027Z-cae634c8.json) |
+
+### Qwen3.8-27B-UD-Q4_K_XL · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 22.61 tok/s, 5/5 skills | [abc7bf4a](results/dual-5060ti/dual-5060ti-20261226T041805Z-abc7bf4a.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.11 tok/s, 5/5 skills | [42fa5f9c](results/dual-5060ti/dual-5060ti-20261226T085043Z-42fa5f9c.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · v3 · 4096 · ×1
 
@@ -40,6 +160,40 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | strix-halo | gufo | 0.44.0 | 1 | 60.4 tok/s, 3/5 skills | I14 |
 | strix-halo | llama-hip | b13590 | 1 | 44.61 tok/s, 4/5 skills | I16 |
 | strix-halo | llama-vulkan | b13590 | 1 | 52.05 tok/s, 3/5 skills | I15 |
+| dual-5060ti | llama-cuda | b13590 | 2 | 84.31 tok/s, 3/5 skills | [32431225](results/dual-5060ti/dual-5060ti-20261226T032107Z-32431225.json) |
+
+### gemma-4-26B-A4B-it-UD-IQ4_XS · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | 95.82 tok/s, 5/5 skills | [1e801348](results/dual-5060ti/dual-5060ti-20261226T031426Z-1e801348.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 1 | 183.99 tok/s, 4/5 skills | [4ab13c1e](results/dual-5060ti/dual-5060ti-20261226T071832Z-4ab13c1e.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · v4 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 24.78 tok/s, 5/5 skills | [1697b43c](results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json) |
+
+### Inkling-2-Mini-GSQ-RCO-IQ3_S · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-low-effort | b13590 | 1 | 100/140 answers, 0.9155 s first | [454005a7](results/dual-5060ti/dual-5060ti-20261226T095640Z-454005a7.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 100/140 answers, 7.222 s first | [2f33d361](results/dual-5060ti/dual-5060ti-20261226T032956Z-2f33d361.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · guided · 4096 · ×20
 
@@ -48,6 +202,156 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | strix-halo | llama-vulkan | b13590 | 1 | 140/140 answers, 0.4877 s first | A11 |
+| dual-5060ti | llama-cuda | b13590 | 1 | 140/140 answers, 0.2605 s first | [eed3d13a](results/dual-5060ti/dual-5060ti-20261226T030731Z-eed3d13a.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 140/140 answers, 0.2625 s first | [e9ef1f2b](results/dual-5060ti/dual-5060ti-20261226T031036Z-e9ef1f2b.json) |
+
+### Qwen3.8-27B-UD-Q4_K_XL · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 120/140 answers, 1.5248 s first | [4fbea4bb](results/dual-5060ti/dual-5060ti-20261226T041856Z-4fbea4bb.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 120/140 answers, 0.8116 s first | [40b782c6](results/dual-5060ti/dual-5060ti-20261226T085101Z-40b782c6.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 120/140 answers, 0.4852 s first | [0a2fa176](results/dual-5060ti/dual-5060ti-20261226T032136Z-0a2fa176.json) |
+
+### gemma-4-26B-A4B-it-UD-IQ4_XS · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | 120/140 answers, 0.356 s first | [582866e1](results/dual-5060ti/dual-5060ti-20261226T031530Z-582866e1.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 1 | 120/140 answers, 0.2082 s first | [42584d98](results/dual-5060ti/dual-5060ti-20261226T071838Z-42584d98.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · synthetic · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP 1191.87 · TG 26.41 tok/s | [bec49003](results/dual-5060ti/dual-5060ti-20261226T041725Z-bec49003.json) |
+
+### Qwen2.5-7B-Instruct-Q4_K_M · synthetic · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | PP 4204.35 · TG 88.08 tok/s | [baa06292](results/dual-5060ti/dual-5060ti-20261226T031016Z-baa06292.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | PP 4140.01 · TG 87.52 tok/s | [7351a7e4](results/dual-5060ti/dual-5060ti-20261226T031317Z-7351a7e4.json) |
+
+### Qwen3.8-27B-UD-Q4_K_XL · synthetic · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP 1122.82 · TG 23.54 tok/s | [9249e876](results/dual-5060ti/dual-5060ti-20261226T043309Z-9249e876.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · synthetic · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP 2481.36 · TG 85.56 tok/s | [ee5324a7](results/dual-5060ti/dual-5060ti-20261226T032744Z-ee5324a7.json) |
+
+### gemma-4-26B-A4B-it-UD-IQ4_XS · synthetic · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | PP 3981.15 · TG 98.78 tok/s | [fa9b8d00](results/dual-5060ti/dual-5060ti-20261226T032017Z-fa9b8d00.json) |
+
+## Likely matches
+
+These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.
+
+Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
+
+| Model | Suite | Machine | Engine | Build | GPUs used | Results | Run |
+|---|---|---|---|---|---:|---|---|
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | gufo | — | 1 | 11.91 tok/s, 5/5 skills | I23 |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | hipEngine | — | 1 | 21.46 tok/s, 0/5 skills | I24 |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | llama-vulkan | — | 1 | 12.3 tok/s, 5/5 skills | I25 |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | llama-hip | — | 1 | 12.23 tok/s, 5/5 skills | I26 |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | hipEngine | — | 1 | 25.33 tok/s, 5/5 skills | I29 |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda | b13590 | 2 | 22.61 tok/s, 5/5 skills | [abc7bf4a](results/dual-5060ti/dual-5060ti-20261226T041805Z-abc7bf4a.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.11 tok/s, 5/5 skills | [42fa5f9c](results/dual-5060ti/dual-5060ti-20261226T085043Z-42fa5f9c.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | gufo | — | 1 | 5/7 answers, 3.6777 s first | A21 |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 6/7 answers, 4.1505 s first | A22 |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | llama-vulkan | — | 1 | 5/7 answers, 2.5178 s first | A23 |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | llama-hip | — | 1 | 6/7 answers, 2.4707 s first | A24 |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 6/7 answers, 1.9964 s first | A28 |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.4987 s first | [b7e4debe](results/dual-5060ti/dual-5060ti-20261226T041842Z-b7e4debe.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8092 s first | [b35be41a](results/dual-5060ti/dual-5060ti-20261226T085052Z-b35be41a.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | strix-halo | llama-vulkan | — | 1 | 14.01 tok/s, 5/5 skills | I20 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | strix-halo | llama-hip | — | 1 | 13.57 tok/s, 5/5 skills | I21 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda | b13590 | 2 | 24.78 tok/s, 5/5 skills | [1697b43c](results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 1/7 answers, 11.3936 s first | A17 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | llama-vulkan | — | 1 | 6/7 answers, 5.4399 s first | A18 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | llama-hip | — | 1 | 6/7 answers, 5.5257 s first | A19 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 1/7 answers, 9.7631 s first | A20 |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.4414 s first | [11964b8c](results/dual-5060ti/dual-5060ti-20261226T032905Z-11964b8c.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 3.0994 s first | [337fce90](results/dual-5060ti/dual-5060ti-20261226T163102Z-337fce90.json) |
+
+## Research pipeline tests
+
+Two tests from a private research application, run only on dual-5060ti. The claim check compares labeled pairs of claims, three at a time: 124 of 126 pairs are scored. Wrong supports and wrong contradicts are the serious errors. The extraction test pulls claims from 24 fixed text chunks. Kept claims passed the application's quote check, and No quote counts claims whose quote was not found in the source. More kept claims is not automatically better. Bad JSON counts unusable replies.
+
+Only totals are published. The inputs, claims and responses are private, so these tests cannot be rerun from this repository and have no Strix Halo results. Slots shows a server limited to one request at a time. Strata's drafting was left at its default and not recorded. Every repeat is listed.
+
+| Machine | Model | Engine | GPUs | Draft | Effort | Slots | Run | Correct /124 | Wrong supports | Wrong contradicts | Checks/min | Chunks/min | Kept | No quote | Bad JSON |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | no | default | — | 1 | 117 | 0 | 0 | 73.8 | 7.1 | 160 | 19 | 1 |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | no | default | — | 2 | 117 | 0 | 0 | 83.1 | 7.1 | 156 | 19 | 1 |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | yes | default | — | 1 | 117 | 0 | 0 | 91.1 | 10.1 | 161 | 24 | 1 |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | yes | default | — | 2 | 117 | 0 | 0 | 94.0 | 10.4 | 160 | 20 | 1 |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | yes | default | — | 3 | 117 | 0 | 0 | 87.3 | 10.3 | 155 | 20 | 1 |
+| dual-5060ti | gpt-oss-20b-mxfp4 | llama-cuda | 1 | no | default | — | 1 | 114 | 0 | 0 | 30.2 | 4.2 | 10 | 1 | 22 |
+| dual-5060ti | gpt-oss-20b-mxfp4 | llama-cuda | 1 | no | default | — | 2 | 117 | 0 | 0 | 30.9 | 4.3 | 4 | 0 | 23 |
+| dual-5060ti | gpt-oss-20b-mxfp4 | llama-cuda | 1 | no | low | — | 1 | 114 | 0 | 2 | 68.9 | 7.8 | 154 | 62 | 1 |
+| dual-5060ti | gpt-oss-20b-mxfp4 | llama-cuda | 1 | no | low | — | 2 | 119 | 0 | 0 | 74.1 | 8.3 | 132 | 42 | 1 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | default | — | 1 | 113 | 0 | 0 | 9.4 | 2.2 | 0 | 0 | 24 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | default | — | 2 | 113 | 0 | 0 | 8.9 | 2.6 | 7 | 3 | 23 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | low | — | 1 | 116 | 1 | 0 | 16.7 | 3.1 | 134 | 12 | 5 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | low | — | 2 | 117 | 0 | 0 | 17.7 | 3.0 | 96 | 8 | 9 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | none | — | 1 | 117 | 0 | 1 | 13.9 | 2.6 | 45 | 4 | 17 |
+| dual-5060ti | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | no | none | — | 2 | 118 | 0 | 0 | 13.7 | 2.6 | 64 | 7 | 15 |
+| dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | no | default | — | 1 | 111 | 0 | 0 | 4.8 | — | — | — | — |
+| dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | no | low | — | 1 | 118 | 0 | 0 | 15.1 | 3.0 | 205 | 20 | 0 |
+| dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | no | low | — | 2 | 119 | 0 | 0 | 15.7 | 3.2 | 188 | 15 | 1 |
+| dual-5060ti | Qwen2.5-7B-Instruct-Q4_K_M | llama-cuda | 1 | no | default | — | 1 | 111 | 0 | 0 | 135.4 | 20.7 | 74 | 27 | 3 |
+| dual-5060ti | Qwen2.5-7B-Instruct-Q4_K_M | llama-cuda | 1 | no | default | — | 2 | 111 | 0 | 0 | 176.5 | 20.7 | 78 | 23 | 2 |
+| dual-5060ti | Qwen2.5-7B-Instruct-Q4_K_M | llama-cuda | 2 | no | default | — | 1 | 111 | 0 | 0 | 171.9 | — | — | — | — |
+| dual-5060ti | Qwen2.5-7B-Instruct-Q4_K_M | llama-cuda | 2 | no | default | — | 2 | 110 | 0 | 1 | 150.3 | — | — | — | — |
+| dual-5060ti | Qwen3-14B-Q4_K_M | llama-cuda | 1 | no | default | — | 1 | 117 | 0 | 0 | 65.7 | 6.4 | 170 | 30 | 1 |
+| dual-5060ti | Qwen3-14B-Q4_K_M | llama-cuda | 1 | no | default | — | 2 | 118 | 0 | 0 | 66.8 | 6.3 | 175 | 31 | 0 |
+| dual-5060ti | Qwen3-30B-A3B-Q4_K_M | llama-cuda | 2 | no | default | — | 1 | 115 | 0 | 1 | 158.4 | 12.0 | 152 | 34 | 2 |
+| dual-5060ti | Qwen3-30B-A3B-Q4_K_M | llama-cuda | 2 | no | default | — | 2 | 115 | 0 | 1 | 163.4 | 14.0 | 137 | 29 | 2 |
+| dual-5060ti | Qwen3.8-27B-UD-Q4_K_XL | llama-cuda | 2 | no | default | — | 1 | 117 | 0 | 0 | 26.8 | 2.3 | 161 | 29 | 0 |
+| dual-5060ti | Qwen3.8-27B-UD-Q4_K_XL | llama-cuda | 2 | no | default | — | 2 | 119 | 0 | 1 | 26.7 | 2.2 | 171 | 31 | 0 |
+| dual-5060ti | Qwen3.8-27B-UD-Q4_K_XL | llama-cuda | 2 | yes | default | — | 1 | 117 | 0 | 0 | 38.1 | 7.0 | 149 | 19 | 1 |
+| dual-5060ti | Qwen3.8-27B-UD-Q4_K_XL | llama-cuda | 2 | yes | default | — | 2 | 120 | 0 | 1 | 39.4 | 6.1 | 177 | 28 | 1 |
+| dual-5060ti | Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | strata-cuda | 2 | engine default | default | — | 1 | 117 | 0 | 1 | 17.6 | 2.4 | 188 | 24 | 2 |
+| dual-5060ti | Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | strata-cuda | 2 | engine default | default | — | 2 | 121 | 0 | 0 | 17.8 | 2.4 | 219 | 32 | 1 |
+| dual-5060ti | Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | strata-cuda | 2 | engine default | default | 1 | 1 | 119 | 0 | 1 | 23.4 | 3.6 | 182 | 32 | 2 |
+| dual-5060ti | Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | strata-cuda | 2 | engine default | default | 1 | 2 | 119 | 0 | 1 | 23.8 | 3.4 | 197 | 21 | 2 |
+| dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | no | default | — | 1 | 119 | 0 | 0 | 56.8 | 7.1 | 201 | 26 | 0 |
+| dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | no | default | — | 2 | 117 | 0 | 1 | 60.7 | 7.4 | 203 | 32 | 0 |
+| dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | strata-cuda | 2 | engine default | default | — | 1 | 118 | 0 | 1 | 69.5 | 8.7 | 179 | 25 | 1 |
+| dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | strata-cuda | 2 | engine default | default | — | 2 | 121 | 0 | 0 | 70.5 | 8.8 | 193 | 25 | 0 |
+
+[Totals and builds](data/deep-research.csv)
 
 ## Historical Strix results
 

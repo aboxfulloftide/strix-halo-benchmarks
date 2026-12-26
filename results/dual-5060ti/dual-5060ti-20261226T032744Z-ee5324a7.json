@@ -1,0 +1,38 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20261226T032744Z-ee5324a7",
+  "engine": "llama-cuda",
+  "version": "b13590",
+  "gpus": 2,
+  "config": {
+    "protocol": 1,
+    "suite": "synthetic",
+    "weights": "Qwen4-35B-A3B-UD-Q4_K_XL",
+    "context": null,
+    "repeats": 1,
+    "options": {},
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "pp512": 2481.36,
+    "tg128": 85.56
+  },
+  "trials": [
+    {
+      "case": "pp512",
+      "samples": [
+        2458.87,
+        2469.86,
+        2515.35
+      ]
+    },
+    {
+      "case": "tg128",
+      "samples": [
+        85.7083,
+        85.4828,
+        85.5037
+      ]
+    }
+  ]
+}

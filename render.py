@@ -1,6 +1,6 @@
 """Render only the reviewed CSV exports. Run with Python 3 from this repository."""
 import csv
-from compare import report, references, load_results
+from compare import report, references, load_results, likely
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -38,7 +38,7 @@ for r in agents:
 
 doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Historical Strix results](#historical-strix-results)
+[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
@@ -48,6 +48,24 @@ doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. Only measured results appear here.
 
 {report([*references(),*load_results()])}
+
+## Likely matches
+
+These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.
+
+Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
+
+{likely(load_results())}
+
+## Research pipeline tests
+
+Two tests from a private research application, run only on dual-5060ti. The claim check compares labeled pairs of claims, three at a time: 124 of 126 pairs are scored. Wrong supports and wrong contradicts are the serious errors. The extraction test pulls claims from 24 fixed text chunks. Kept claims passed the application's quote check, and No quote counts claims whose quote was not found in the source. More kept claims is not automatically better. Bad JSON counts unusable replies.
+
+Only totals are published. The inputs, claims and responses are private, so these tests cannot be rerun from this repository and have no Strix Halo results. Slots shows a server limited to one request at a time. Strata's drafting was left at its default and not recorded. Every repeat is listed.
+
+{table('deep-research','Model|Engine|GPUs|Draft|Effort|Slots|Run|Correct /124|Wrong supports|Wrong contradicts|Checks/min|Chunks/min|Kept|No quote|Bad JSON','model engine gpus draft_model effort slots run claims_correct wrong_supports wrong_contradicts claims_per_min chunks_per_min claims_kept quote_missing bad_json')}
+
+[Totals and builds](data/deep-research.csv)
 
 ## Historical Strix results
 

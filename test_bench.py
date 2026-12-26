@@ -81,6 +81,13 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(compare.load_results(self.root))
 
+    def test_likely_matches_stay_separate(self):
+        text=compare.likely(compare.load_results())
+        for rid in ('I25','A23','I20','A18'):
+            self.assertIn(f'| {rid} |',text)
+            self.assertNotIn(rid,{r['id'] for r in compare.references()})
+        self.assertIn('dual-5060ti',text)
+
     def test_nano(self):
         self.run_cli('dual-5060ti','--suite','nano','--ablate','on')
         for req in self.api.requests:

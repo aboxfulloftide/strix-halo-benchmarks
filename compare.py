@@ -94,5 +94,36 @@ def report(records):
     return '\n\n'.join(blocks)
 
 
+
+# Same weights and suite as a dual-5060ti run, but the archive did not record the context.
+LIKELY = {'Qwen3.8-27B-UD-Q4_K_XL':('v3','agent'),'Muse-Glimmer-1.5-30B-UD-Q4_K_XL':('v4','agent')}
+
+
+def likely(records):
+    """List archived rows beside portable runs without claiming matched settings."""
+    lines=['| Model | Suite | Machine | Engine | Build | GPUs used | Results | Run |',
+           '|---|---|---|---|---|---:|---|---|']
+    archive=defaultdict(list)
+    for name in ('inference','agents'):
+        with (ROOT/'data'/f'{name}.csv').open() as fp:
+            for r in csv.DictReader(fp):
+                archive[r['model'],'v'+r['suite'] if name=='inference' else r['prompt']].append(r)
+    records=[r for r in records if r['config']['context']==4096]
+    for weights,suites in LIKELY.items():
+        for suite in suites:
+            for r in archive[weights,suite]:
+                if 'decode_wall_tps' in r:
+                    m=dict(tps=float(r['decode_wall_tps']),skills=int(r['correct']),possible=int(r['possible']))
+                else:
+                    m=dict(answers=int(r['answer_matches']),cases=int(r['requests']),first_s=float(r['median_first_s']))
+                engine={'vulkan':'llama-vulkan','hip':'llama-hip'}.get(r['engine'],r['engine'])
+                lines.append(f"| {weights} | {suite} | {r['machine']} | {engine} | — | 1 | {describe([m])} | {r['id']} |")
+            for r in records:
+                if (r['config']['weights'],r['config']['suite'])==(weights,suite):
+                    link=f"[{r['id'][-8:]}](results/{r['machine']}/{r['id']}.json)"
+                    lines.append(f"| {weights} | {suite} | {r['machine']} | {r['engine']} | {r['version']} | {r['gpus']} | {describe([r['metrics']])} | {link} |")
+    return '\n'.join(lines)
+
+
 if __name__=='__main__':
     print(report([*references(),*load_results()]))
