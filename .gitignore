@@ -5,3 +5,14 @@
 !render.py
 !data/
 !data/*.csv
+!bench.py
+!fixture.py
+!compare.py
+!test_bench.py
+!RUNNING.md
+!cases.json
+!results/
+!results/strix-halo/
+!results/dual-5060ti/
+!results/strix-halo/*.json
+!results/dual-5060ti/*.json

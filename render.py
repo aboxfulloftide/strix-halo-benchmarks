@@ -1,5 +1,6 @@
 """Render only the reviewed CSV exports. Run with Python 3 from this repository."""
 import csv
+from compare import report, references, load_results
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -11,7 +12,8 @@ def row(values):
     return '| ' + ' | '.join(str(v) if v != '' else '—' for v in values) + ' |'
 
 def table(name, headers, keys, records=None):
-    columns = keys.split()
+    headers = 'Machine|' + headers
+    columns = ['machine'] + keys.split()
     assert len(headers.split('|')) == len(columns)
     lines = [row(headers.split('|')),row(['---']*len(columns))]
     for r in records if records is not None else read(name):
@@ -34,10 +36,22 @@ for r in agents:
         r[key] = f"{float(r[key]):.3f}"
     r['GiB'] = f"{float(r['peak_device_mib'])/1024:.2f}"
 
-doc = f"""# Strix Halo local inference benchmarks
+doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-**Ryzen AI Max+ 395 · Radeon 8060S · 128 GiB unified memory**
-Single-laptop measurements from December 21–25, 2026. Every completed run in the exported suites appears below. The [CSV files](data/) preserve extra precision and individual trial measurements.
+[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Historical Strix results](#historical-strix-results)
+
+| Machine ID | Hardware | System memory |
+|---|---|---|
+| strix-halo | Ryzen AI Max+ 395 · Radeon 8060S | 128 GiB unified |
+| dual-5060ti | Two NVIDIA GeForce RTX 5060 Ti cards | 128 GB DDR4 |
+
+The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. Only measured results appear here.
+
+{report([*references(),*load_results()])}
+
+## Historical Strix results
+
+December 21–25, 2026. The comparison above reuses eight labeled Strix reference rows from the following archive. They are not additional measurements. The [CSV files](data/) preserve extra precision and individual trial measurements.
 
 ## Which setup worked best?
 
@@ -132,7 +146,7 @@ For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp 
 
 Seven mock scenarios exercise machine status, monitoring timeouts, weather with and without a location, live and offline streams, and an untrusted stream title. Routes require the expected tool and arguments or the required clarification. Answers also require a keyword match and no extra tool call. Asking for a NAS hostname can count as a miss. Repeating seven prompts measures consistency.
 
-The baseline and guided prompts used temperature zero with a 192-token cap. Guided instructions require live lookups, asking for missing data and treating tool results as untrusted. The dealign agent used suite 6 sampling. First and total are median seconds, P95 is first-response latency, GiB is peak device memory and W is mean sensor power. Sensor readings include other system activity.
+The baseline and guided prompts normally used temperature zero with a 192-token cap. A01 and A02 used case-sensitive argument checks. Some Muse retests used larger limits. Guided instructions require live lookups, asking for missing data and treating tool results as untrusted. The dealign agent used suite 6 sampling. First and total are median seconds, P95 is first-response latency, GiB is peak device memory and W is mean sensor power. Sensor readings include other system activity.
 
 {table('agents','ID|Model|Engine|Prompt|Cases|Routes|Answers|First|P95|Total|GiB|W','id model engine prompt requests routes answer_matches median_first_s p95_first_s median_total_s GiB mean_sensor_W',agents)}
 
@@ -160,6 +174,6 @@ Initial Qwen2.5 7B Q4_K_M smoke tests with 99 requested GPU layers. Synthetic me
 
 ## Data handling
 
-This repository contains benchmark metrics and selected settings. Raw conversations, model responses, generated code, logs, identifiers for individual machines, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild this README from reviewed data with `python3 render.py`.
+This repository contains benchmark metrics and selected settings. The runner includes synthetic test inputs. Raw conversations, model responses, generated answers, logs, private host identifiers, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild this README from reviewed data with `python3 render.py`.
 """
 (root/'README.md').write_text(doc)

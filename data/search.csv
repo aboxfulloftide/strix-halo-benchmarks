@@ -1,7 +1,7 @@
-id,model,engine,agent,seconds,search_ms,correct
-S01,Qwen4 35B,vulkan,opencode,14.3,3017,True
-S02,Qwen4 35B,vulkan,pi,3.78,282,True
-S03,Qwen4 35B,gufo,opencode,7.94,3020,True
-S04,Qwen4 35B,gufo,pi,2.1,155,True
-S05,Qwen2.5 7B,vulkan,opencode,11.85,3020,True
-S06,Qwen2.5 7B,vulkan,pi,3.48,269,True
+machine,id,model,engine,agent,seconds,search_ms,correct
+strix-halo,S01,Qwen4 35B,vulkan,opencode,14.3,3017,True
+strix-halo,S02,Qwen4 35B,vulkan,pi,3.78,282,True
+strix-halo,S03,Qwen4 35B,gufo,opencode,7.94,3020,True
+strix-halo,S04,Qwen4 35B,gufo,pi,2.1,155,True
+strix-halo,S05,Qwen2.5 7B,vulkan,opencode,11.85,3020,True
+strix-halo,S06,Qwen2.5 7B,vulkan,pi,3.48,269,True
