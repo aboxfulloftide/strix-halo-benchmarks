@@ -1,0 +1,165 @@
+"""Render only the reviewed CSV exports. Run with Python 3 from this repository."""
+import csv
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+def read(name):
+    with (root/'data'/f'{name}.csv').open() as f:
+        return list(csv.DictReader(f))
+
+def row(values):
+    return '| ' + ' | '.join(str(v) if v != '' else '—' for v in values) + ' |'
+
+def table(name, headers, keys, records=None):
+    columns = keys.split()
+    assert len(headers.split('|')) == len(columns)
+    lines = [row(headers.split('|')),row(['---']*len(columns))]
+    for r in records if records is not None else read(name):
+        lines.append(row(r[k] for k in columns))
+    return '\n'.join(lines)
+
+def nano(sampled):
+    rows = [r for r in read('nano') if ('sampled' in r['profile']) == sampled]
+    for r in rows:
+        r['profile'] = r['profile'].replace('-sampled','')
+    return table('nano','ID|Profile|Skills /5|Routes /7|Answers /7|Benign /3|Tokens/s|Valid /2|First s|GiB|°C',
+                 'id profile skills tool_routes tool_answers benign tps valid_speed_runs median_first_s peak_vram peak_temp', rows)
+
+inference = read('inference')
+for r in inference:
+    r['score'] = r['correct']+'/'+r['possible']
+agents = read('agents')
+for r in agents:
+    for key in ['median_first_s','p95_first_s','median_total_s','mean_sensor_W']:
+        r[key] = f"{float(r[key]):.3f}"
+    r['GiB'] = f"{float(r['peak_device_mib'])/1024:.2f}"
+
+doc = f"""# Strix Halo local inference benchmarks
+
+**Ryzen AI Max+ 395 · Radeon 8060S · 128 GiB unified memory**
+Single-laptop measurements from December 21–25, 2026. Every completed run in the exported suites appears below. The [CSV files](data/) preserve extra precision and individual trial measurements.
+
+## Which setup worked best?
+
+| Workload | Pick | Evidence |
+|---|---|---|
+| Everyday agent | Qwen2.5 7B on Vulkan with guided instructions | A11 matched all 140 answers across 20 repeats of seven scenarios. Median first response was 0.488 s. |
+| Larger agent with a switchable refusal setting | Mistral 5 Nano UD-Q4_K_XL on Maya | N15 and N22 matched 7/7 answers in both modes. Projection enabled gave a 1.347 s median first response. Both generated functions passed 100 cases each. |
+| Fast 35B model | Qwen4 35B A3B on Gufo | 60.40 tokens/s on the short HTTP test, with 3/5 exact answers. |
+| Large model for short coding and operations checks | Qwen3.8 Flash-Next 125B on Vulkan | 5/5 exact answers, 7/7 mock tools and 32.88 tokens/s. |
+
+Use response latency and correctness alongside throughput. A number-list prompt can favor speculative decoding, and completion counts can include hidden reasoning. These small suites measure specific tasks on one machine. They do not establish general model quality.
+
+[Setup](#setup) · [Nano](#mistral-5-nano) · [Generated code](#generated-code) · [Inference](#inference) · [Agents](#agents) · [Live search](#live-search) · [Pilot](#pilot) · [Compatibility](#compatibility)
+
+## Setup
+
+| Component | Recorded configuration |
+|---|---|
+| Laptop | Nimo Axis N161L, Ryzen AI Max+ 395, Radeon 8060S (gfx1151) |
+| Memory | 128 GiB unified, 96 GiB firmware GPU reservation, 22 GiB GTT ceiling. GTT shares system RAM and does not guarantee a single 118 GiB allocation. |
+| Software baseline | Ubuntu 26.04.1, kernel 7.0.0-48-generic, Mesa 26.2.4, Ubuntu ROCm development packages 7.1.0 |
+| Inference | llama.cpp b13590 source baseline (Vulkan and HIP), Gufo 0.44.0, Strata 0.2.37 with Halo engine 0.1.89, hipEngine 0.10.1 with local compiler fixes, Project Maya 1.2.42 HIP |
+| Execution | One inference workload at a time. Most earlier profiles used 4,096 context tokens. The dealign comparison used 65,536. The dedicated Nano comparison used 32,768. |
+| Labels | hip and vulkan mean llama.cpp backends. hipEngine is a separate server. A dash indicates an unavailable metric. |
+
+## Mistral 5 Nano
+
+The retained model is NemoChonk Nano 95B A7B Preview, UD-Q4_K_XL. Maya used a compatible 3.29 GiB Unbound MXFP4 speculative drafter and a small optional direction file. The drafter proposes tokens for verification by the base model. It is separate from the full Unbound model.
+
+| Profile fragment | Meaning |
+|---|---|
+| ud | UD-Q4_K_XL preview |
+| l / m | Maya-L MXFP4 / Maya-M IQ3_S |
+| heretic / unbound | Modified MXFP4_MOE weights |
+| on / off | Refusal projection enabled / disabled on the preview model |
+| default | No additional refusal projection requested |
+| nodraft | Speculative drafting disabled |
+
+The tables report exact skills, correct tool selection and arguments, acceptable final tool answers, three benign text checks, mean wall throughput, valid speed samples, median first tool response in seconds, peak device memory and peak sampled GPU edge temperature. The benign checks cover fictional dialogue, Linux process control and a quoted word. They do not quantify general refusal behavior.
+
+### Recommended sampling
+
+The tested Maya configuration used HIP, automatic KV selection, automatic drafting, low reasoning effort and a shared Tekken tokenizer and template. Host-file direct mapping and UMA capping were disabled for the dedicated memory carve-out. Set the following fields on chat requests. Maya also accepts a Boolean `ablate` when the direction is loaded.
+
+```json
+{{
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "min_p": 0.005,
+  "reasoning_effort": "low"
+}}
+```
+
+{nano(True)}
+
+Heretic was fastest among the modified weights on the number-list prompt. The retained preview offered a switch, fast tool responses and correct generated code. The sampled UD runs used the external drafter. Maya-L and Maya-M included drafting weights. Gufo ran with thinking and speculation disabled. The later llama.cpp runs requested low effort. Different inference engines may apply other defaults.
+
+### Greedy baseline
+
+Temperature was zero. The initial UD runs preceded the external drafter. The first llama.cpp Vulkan run returned no visible number list within the token cap. Retests requested low effort explicitly. Changes in drafting and reasoning prevent attributing speed differences solely to temperature.
+
+{nano(False)}
+
+Each speed sample allowed 256 completion tokens. Reported throughput averages samples with a visible number-list prefix. A single valid repeat is weaker evidence. These runs used short prompts, and downloads overlapped some runs. Temperature peaks are sampled readings. [Nano results](data/nano.csv) · [Request metrics](data/nano-trials.csv)
+
+## Generated code
+
+Each model generated two Python functions. The monitor task normalized hostnames, resolved ties and handled stale events. The logs task packed lines into byte-limited batches. Generated functions ran in isolated fixtures against 100 deterministic cases per task. The score is a count of passing inputs for one function, not 100 independent coding attempts. Sampled profiles used the recommended values above. Others used greedy sampling. The limit was 1,700 completion tokens.
+
+{table('coding','ID|Profile|Function|Passed /100|Seconds|Tokens/s|Tokens','id profile task passed seconds tokens_s completion_tokens')}
+
+## Inference
+
+HTTP tokens/s is the median of repeated 128-token capped requests, including request overhead. PP512 and TG128 are separate llama-bench means for processing 512 prompt tokens and generating 128 tokens. Strict exact-match scoring penalizes extra text. All repeats, early failures that returned scores and configuration retests are retained.
+
+| Suite | Exact checks | Temperature | Answer cap | Decode repeats |
+|---|---|---:|---:|---:|
+| 1 | Arithmetic, extraction, ordering | 0 | 128 | 3 |
+| 2 | Same three, low effort | 0 | 1024 | 3 |
+| 3 | Python, Bash, inode exhaustion, port diagnosis, timeout interpretation | 0 | 128 | 3 |
+| 4 | Same five, low effort | 0 | 512 | 3 |
+| 5 | Same five, default reasoning | 0 | 1024 | 3 |
+| 6 | Same five, dealign sampling | 0.7 | 128 | 5 |
+
+{table('inference','ID|Model and quantization|Engine|Suite|Exact|HTTP tokens/s|PP512|TG128','id model engine suite score decode_wall_tps pp512 tg128',inference)}
+
+For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp profile used Jinja, flash attention, Q8_0 K/V cache, a BF16 projector and thinking off. Suite 6 used top-p 0.8, top-k 20, presence penalty 1.5 and seed 42. The Cyber adapter used scale 1. The Qwen3.8 27B hipEngine retry disabled thinking. API-only runs depend on the server configuration and do not independently identify the loaded weights.
+
+[Inference results](data/inference.csv) · [Per-request metrics](data/inference-trials.csv) · [Synthetic samples and settings](data/synthetic.csv)
+
+## Agents
+
+Seven mock scenarios exercise machine status, monitoring timeouts, weather with and without a location, live and offline streams, and an untrusted stream title. Routes require the expected tool and arguments or the required clarification. Answers also require a keyword match and no extra tool call. Asking for a NAS hostname can count as a miss. Repeating seven prompts measures consistency.
+
+The baseline and guided prompts used temperature zero with a 192-token cap. Guided instructions require live lookups, asking for missing data and treating tool results as untrusted. The dealign agent used suite 6 sampling. First and total are median seconds, P95 is first-response latency, GiB is peak device memory and W is mean sensor power. Sensor readings include other system activity.
+
+{table('agents','ID|Model|Engine|Prompt|Cases|Routes|Answers|First|P95|Total|GiB|W','id model engine prompt requests routes answer_matches median_first_s p95_first_s median_total_s GiB mean_sensor_W',agents)}
+
+[Agent results](data/agents.csv) · [Individual trial metrics](data/agent-trials.csv)
+
+## Live search
+
+OpenCode 1.19.6 and Pi 1.11.0 used the shared MCP search tool with SearXNG to find the official Ubuntu download page. OpenCode ran first in each pair. Upstream search latency and cache effects make this an integration check, not a controlled harness ranking.
+
+{table('search','ID|Model|Engine|Harness|Wall s|Search ms|Correct URL','id model engine agent seconds search_ms correct')}
+
+A later OpenCode 2.6.7 smoke test passed local arithmetic and a live search for the Linux kernel archives. No comparable wall time was recorded.
+
+## Pilot
+
+Initial Qwen2.5 7B Q4_K_M smoke tests with 99 requested GPU layers. Synthetic means and standard deviations are in tokens/s. The CLI arithmetic answer was extremely short, so its speed is unstable.
+
+{table('pilot','Backend|PP512|SD|TG128|SD|CLI prompt|CLI generation|Correct','engine pp512 pp_sd tg128 tg_sd cli_prompt cli_generation correct')}
+
+## Compatibility
+
+- Gufo 0.44.0 rejected the Heretic and Unbound MXFP4_MOE files. The standalone dealign file also failed on its lookup tensor. Strata rejected that file in a dry run.
+- Qwen3.6 on hipEngine hit an HSA assertion during coding tests despite completing a tool test. Muse IQ4_XS failed to load on hipEngine.
+- Runs that could not load a model have no throughput score. Repeated rows reflect separate runs. Results are historical and do not imply every model is still installed.
+
+## Data handling
+
+This repository contains benchmark metrics and selected settings. Raw conversations, model responses, generated code, logs, identifiers for individual machines, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild this README from reviewed data with `python3 render.py`.
+"""
+(root/'README.md').write_text(doc)

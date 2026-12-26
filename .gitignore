@@ -1,0 +1,7 @@
+# Only publish reviewed summaries and numeric data.
+*
+!.gitignore
+!README.md
+!render.py
+!data/
+!data/*.csv
