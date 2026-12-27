@@ -16,3 +16,4 @@
 !results/dual-5060ti/
 !results/strix-halo/*.json
 !results/dual-5060ti/*.json
+!recommendations.md

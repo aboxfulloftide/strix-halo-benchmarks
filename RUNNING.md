@@ -136,3 +136,31 @@ python3 bench.py --machine strix-halo --weights NemoChonk-Nano-95B-UD-Q4_K_XL \
 ```
 
 Check startup logs for streamed experts and use the actual engine label and build. On 0.45.0 the log showed disk streaming even when explicitly disabled. The Nano baseline omitted both draft and streaming options and used `--speculative off`. Hermes was a separate integration check with a mock tool, independent of the portable benchmark suites.
+
+## Repeating the December 27 comparisons
+
+Use one server at a time. The short windows are comparison settings. Keep production profiles separate. For the Strix Qwen4 native MTP test set MODEL to the UD-Q4_K_XL GGUF and SERVER to the Vulkan b13590 llama-server.
+
+```bash
+"$SERVER" -m "$MODEL" --host 127.0.0.1 --port 8080 --device Vulkan0 -ngl 99 -np 1 \
+  -c 4096 --jinja --reasoning off --spec-type draft-mtp --spec-draft-n-max 3
+```
+
+In another terminal run the following from the benchmark repository.
+
+```bash
+for test in v3 agent guided; do
+  repeats=1
+  if [ "$test" = guided ]; then repeats=20; fi
+  python3 bench.py --machine strix-halo --gpus 1 --context 4096 --suite "$test" \
+    --repeats "$repeats" --engine llama-vulkan-mtp --version b13590 --weights Qwen4-35B-A3B-UD-Q4_K_XL
+done
+```
+
+Change the model, engine label, version, context and GPU count to match each launch. Use the same suite and repeats on the other host with `--machine dual-5060ti`.
+
+- ROCm uses the HIP build and `--device ROCm0`. On CUDA select the appropriate card or both devices with layer split. Check startup logs for draft acceptance and placement.
+- For Nano use low reasoning effort in place of `--reasoning off`, add `-md "$DRAFT"` for the Q8_0 draft and test draft limits 1 and 3. Remove all draft flags for baseline. At 32768 use suites nano and coding with `--effort-field template`. Coding requires `--allow-sandboxed-code`.
+- For Inkling 2 Mini GSQ-RCO IQ3_S remove draft flags and use `--reasoning-effort low`. Gufo 0.45.0 uses `--think off --speculative off` with context 4096. Test UD-Q4_K_XL separately.
+- For Muse Glimmer 1.5 30B UD-Q4_K_XL use Vulkan without drafts. Compare the agent suite with no reasoning flag and with low effort. Run guided on low effort.
+- For Strata 0.2.44 use a prepared Qwen4 Q4 Lite profile at 32768, one parallel slot, prefill 4096, int8 KV and spec 2. The Strix HIP component was 0.1.94. Run v3, agent and guided.

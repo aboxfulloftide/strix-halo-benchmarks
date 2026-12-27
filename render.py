@@ -38,7 +38,7 @@ for r in agents:
 
 doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-[Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
+[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
@@ -46,6 +46,8 @@ doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 | dual-5060ti | Two NVIDIA GeForce RTX 5060 Ti cards | 128 GB DDR4 |
 
 The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. Only measured results appear here.
+
+{(root/"recommendations.md").read_text().strip()}
 
 {report([*references(),*load_results()])}
 
@@ -96,7 +98,7 @@ Only totals are published. The inputs, claims and responses are private, so thes
 
 December 21–25, 2026. The comparison above reuses eight labeled Strix reference rows from the following archive. They are not additional measurements. The [CSV files](data/) preserve extra precision and individual trial measurements.
 
-## Which setup worked best?
+## Historical Strix recommendations
 
 | Workload | Pick | Evidence |
 |---|---|---|
