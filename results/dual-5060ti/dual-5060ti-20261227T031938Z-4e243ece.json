@@ -1,0 +1,77 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20261227T031938Z-4e243ece",
+  "engine": "llama-cuda-offload-mtp-max1",
+  "version": "b13590",
+  "gpus": 2,
+  "config": {
+    "protocol": 1,
+    "suite": "v3",
+    "weights": "Nano-95B-UD-Q4_K_XL",
+    "context": 4096,
+    "repeats": 1,
+    "options": {},
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "skills": 5,
+    "possible": 5,
+    "valid_samples": 3,
+    "tps": 35.14
+  },
+  "trials": [
+    {
+      "case": "python",
+      "seconds": 2.958028,
+      "tokens": 98,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "bash",
+      "seconds": 2.912203,
+      "tokens": 103,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "inodes",
+      "seconds": 1.757723,
+      "tokens": 60,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "port",
+      "seconds": 0.992842,
+      "tokens": 31,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "seconds": 2.223311,
+      "tokens": 76,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "decode",
+      "seconds": 4.727519,
+      "tokens": 128,
+      "visible": false
+    },
+    {
+      "case": "decode",
+      "seconds": 3.642957,
+      "tokens": 128,
+      "visible": false
+    },
+    {
+      "case": "decode",
+      "seconds": 3.630877,
+      "tokens": 128,
+      "visible": false
+    }
+  ]
+}

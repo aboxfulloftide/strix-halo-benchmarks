@@ -76,9 +76,11 @@ DFlash2 uses the [Q4_K_M drafter](https://huggingface.co/gufo-org/Qwen4-35B-A3B-
 
 These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.
 
-Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
+Labels containing `-mtp` used Multi-Token Prediction (MTP), a form of speculative decoding, with up to three drafted tokens. `-mtp-max1` drafted one. Qwen4 35B used the MTP layer built into its GGUF. The other models used a separate MTP file. The number-list speed test is easy to predict and favors MTP, so compare tool latency too. Labels ending in `-offload` kept part of the model in system RAM because it does not fit in 32 GB of GPU memory. Dual-GPU llama.cpp runs used `--split-mode layer` unless the label contains `-tensor`, which means `--split-mode tensor`. Qwen2.5 7B was not measured in tensor mode, and Nano 95B does not support it in this build. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
 
 {likely(load_results())}
+
+Nano's own suite, the coding test and live search on dual-5060ti are listed under [Machine comparison](#machine-comparison). Compare them with the Strix [Nano](#mistral-5-nano), [generated code](#generated-code) and [live search](#live-search) tables. The dual-5060ti Nano runs used llama.cpp at low effort with recommended sampling, and MTP only where the label says so. Its search runs used the same OpenCode and Pi versions with a separate MCP search tool backed by SearXNG.
 
 ## Research pipeline tests
 

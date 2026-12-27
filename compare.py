@@ -51,7 +51,7 @@ def load_results(root=ROOT):
 def describe(metrics):
     def avg(k):
         vals=[m[k] for m in metrics if m.get(k) is not None]
-        return round(statistics.median(vals),4) if vals else '—'
+        return f'{round(statistics.median(vals),4):.10g}' if vals else '—'
     fields=[]
     if 'tps' in metrics[0]:
         fields.append(f"{avg('tps')} tok/s")
@@ -96,7 +96,9 @@ def report(records):
 
 
 # Same weights and suite as a dual-5060ti run, but the archive did not record the context.
-LIKELY = {'Qwen3.8-27B-UD-Q4_K_XL':('v3','agent'),'Muse-Glimmer-1.5-30B-UD-Q4_K_XL':('v4','agent')}
+LIKELY = {'Qwen3.8-27B-UD-Q4_K_XL':('v3','agent'),'Muse-Glimmer-1.5-30B-UD-Q4_K_XL':('v4','agent'),
+          'Nano-95B-UD-Q4_K_XL':('v3','agent'),'Qwen3.8-Flash-Next-UD-IQ3_XXS':('v3','agent')}
+ARCHIVE_NAMES = {'Nano-95B-UD-Q4_K_XL':'Nano 95B-UD-Q4_K_XL','Qwen3.8-Flash-Next-UD-IQ3_XXS':'Qwen3.8 Flash 125B-UD-IQ3_XXS'}
 
 
 def likely(records):
@@ -111,7 +113,7 @@ def likely(records):
     records=[r for r in records if r['config']['context']==4096]
     for weights,suites in LIKELY.items():
         for suite in suites:
-            for r in archive[weights,suite]:
+            for r in archive[ARCHIVE_NAMES.get(weights,weights),suite]:
                 if 'decode_wall_tps' in r:
                     m=dict(tps=float(r['decode_wall_tps']),skills=int(r['correct']),possible=int(r['possible']))
                 else:

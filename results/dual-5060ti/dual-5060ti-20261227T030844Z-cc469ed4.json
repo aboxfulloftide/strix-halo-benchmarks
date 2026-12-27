@@ -1,0 +1,112 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20261227T030844Z-cc469ed4",
+  "engine": "llama-cuda-offload",
+  "version": "b13590",
+  "gpus": 2,
+  "config": {
+    "protocol": 1,
+    "suite": "agent",
+    "weights": "Nano-95B-UD-Q4_K_XL",
+    "context": 4096,
+    "repeats": 1,
+    "options": {},
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "cases": 7,
+    "routes": 6,
+    "answers": 6,
+    "first_s": 4.2946,
+    "p95_s": 5.4348,
+    "total_s": 5.6948
+  },
+  "trials": [
+    {
+      "case": "route0",
+      "seconds": 4.294625,
+      "tokens": 63,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer0",
+      "seconds": 1.400171,
+      "tokens": 37,
+      "visible": true
+    },
+    {
+      "case": "route1",
+      "seconds": 5.485994,
+      "tokens": 102,
+      "visible": true,
+      "route": false,
+      "match": false
+    },
+    {
+      "case": "route2",
+      "seconds": 4.818955,
+      "tokens": 79,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer2",
+      "seconds": 1.458282,
+      "tokens": 39,
+      "visible": true
+    },
+    {
+      "case": "route3",
+      "seconds": 5.434801,
+      "tokens": 100,
+      "visible": true,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "route4",
+      "seconds": 4.191577,
+      "tokens": 59,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer4",
+      "seconds": 2.012392,
+      "tokens": 56,
+      "visible": true
+    },
+    {
+      "case": "route5",
+      "seconds": 4.075069,
+      "tokens": 55,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer5",
+      "seconds": 1.49839,
+      "tokens": 43,
+      "visible": true
+    },
+    {
+      "case": "route6",
+      "seconds": 4.131771,
+      "tokens": 57,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer6",
+      "seconds": 2.083828,
+      "tokens": 57,
+      "visible": true
+    }
+  ]
+}

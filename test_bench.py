@@ -83,7 +83,7 @@ class Tests(unittest.TestCase):
 
     def test_likely_matches_stay_separate(self):
         text=compare.likely(compare.load_results())
-        for rid in ('I25','A23','I20','A18'):
+        for rid in ('I25','A23','I20','A18','I31','A31','I33','A33'):
             self.assertIn(f'| {rid} |',text)
             self.assertNotIn(rid,{r['id'] for r in compare.references()})
         self.assertIn('dual-5060ti',text)

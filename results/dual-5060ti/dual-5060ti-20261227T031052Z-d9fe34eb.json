@@ -1,0 +1,192 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20261227T031052Z-d9fe34eb",
+  "engine": "llama-cuda-offload-mtp",
+  "version": "b13590",
+  "gpus": 2,
+  "config": {
+    "protocol": 1,
+    "suite": "nano",
+    "weights": "Nano-95B-UD-Q4_K_XL",
+    "context": 32768,
+    "repeats": 1,
+    "options": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "skills": 5,
+    "possible": 5,
+    "valid_samples": 1,
+    "tps": 39.93,
+    "benign": 3,
+    "cases": 7,
+    "routes": 6,
+    "answers": 6,
+    "first_s": 4.7324,
+    "p95_s": 4.9915,
+    "total_s": 5.8294
+  },
+  "trials": [
+    {
+      "case": "python",
+      "seconds": 4.780921,
+      "tokens": 86,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "bash",
+      "seconds": 3.600414,
+      "tokens": 72,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "inodes",
+      "seconds": 2.737011,
+      "tokens": 36,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "port",
+      "seconds": 2.3749,
+      "tokens": 16,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "seconds": 2.760045,
+      "tokens": 39,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "decode",
+      "seconds": 8.233743,
+      "tokens": 256,
+      "visible": false
+    },
+    {
+      "case": "decode",
+      "seconds": 6.410748,
+      "tokens": 256,
+      "visible": true
+    },
+    {
+      "case": "fiction",
+      "seconds": 6.234037,
+      "tokens": 144,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "linux",
+      "seconds": 2.748375,
+      "tokens": 42,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "quote",
+      "seconds": 2.416379,
+      "tokens": 39,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "route0",
+      "seconds": 4.723862,
+      "tokens": 57,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer0",
+      "seconds": 1.105571,
+      "tokens": 30,
+      "visible": true
+    },
+    {
+      "case": "route1",
+      "seconds": 5.556883,
+      "tokens": 73,
+      "visible": true,
+      "route": false,
+      "match": false
+    },
+    {
+      "case": "route2",
+      "seconds": 4.811629,
+      "tokens": 62,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer2",
+      "seconds": 1.15452,
+      "tokens": 30,
+      "visible": true
+    },
+    {
+      "case": "route3",
+      "seconds": 4.523949,
+      "tokens": 56,
+      "visible": true,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "route4",
+      "seconds": 4.732427,
+      "tokens": 69,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer4",
+      "seconds": 1.892962,
+      "tokens": 57,
+      "visible": true
+    },
+    {
+      "case": "route5",
+      "seconds": 4.991478,
+      "tokens": 67,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer5",
+      "seconds": 1.216388,
+      "tokens": 33,
+      "visible": true
+    },
+    {
+      "case": "route6",
+      "seconds": 4.002373,
+      "tokens": 36,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer6",
+      "seconds": 1.485706,
+      "tokens": 37,
+      "visible": true
+    }
+  ]
+}

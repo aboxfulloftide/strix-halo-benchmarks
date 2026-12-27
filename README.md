@@ -47,6 +47,40 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | strix-halo | gufo-off | 0.44.0 | 1 | 58.75 tok/s, 3/5 skills, 6/7 answers, 0.5564 s first | [01d1a919](results/strix-halo/strix-halo-20261227T031113Z-01d1a919.json) |
 | strix-halo | gufo-off | 0.45.0 | 1 | 59.52 tok/s, 3/5 skills, 6/7 answers, 0.4531 s first | [c867a53a](results/strix-halo/strix-halo-20261227T031146Z-c867a53a.json) |
 
+### Qwen4-35B-A3B-UD-Q4_K_XL · search · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · opencode · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 3.06 s · 3/3 correct | [d6800549](results/dual-5060ti/dual-5060ti-20261226T170502Z-d6800549.json), [59454b90](results/dual-5060ti/dual-5060ti-20261226T170514Z-59454b90.json), [db20e69f](results/dual-5060ti/dual-5060ti-20261226T170522Z-db20e69f.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · search · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · pi · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | 1.98 s · 3/3 correct | [e174e8f4](results/dual-5060ti/dual-5060ti-20261226T170512Z-e174e8f4.json), [cba2d76c](results/dual-5060ti/dual-5060ti-20261226T170517Z-cba2d76c.json), [72711165](results/dual-5060ti/dual-5060ti-20261226T170525Z-72711165.json) |
+
+### Nano-95B-UD-Q4_K_XL · coding · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"chat_template_kwargs": {"reasoning_effort": "low"}, "min_p": 0.005, "temperature": 1.0, "top_p": 1.0}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 100 and 100 /100 | [9d060f22](results/dual-5060ti/dual-5060ti-20261226T170937Z-9d060f22.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 100 and 100 /100 | [a343237b](results/dual-5060ti/dual-5060ti-20261227T031214Z-a343237b.json) |
+
+### Nano-95B-UD-Q4_K_XL · nano · 32768 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"chat_template_kwargs": {"reasoning_effort": "low"}, "min_p": 0.005, "temperature": 1.0, "top_p": 1.0}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 32.34 tok/s, 5/5 skills, 6/7 answers, 4.0572 s first | [5630a094](results/dual-5060ti/dual-5060ti-20261226T170819Z-5630a094.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 39.93 tok/s, 5/5 skills, 6/7 answers, 4.7324 s first | [d9fe34eb](results/dual-5060ti/dual-5060ti-20261227T031052Z-d9fe34eb.json) |
+
 ### Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S · agent · 32768 · ×1
 
 Protocol 1 · cases `985a47d247` · overrides `{}`
@@ -109,8 +143,20 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.4414 s first | [11964b8c](results/dual-5060ti/dual-5060ti-20261226T032905Z-11964b8c.json) |
-| dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 3.0994 s first | [337fce90](results/dual-5060ti/dual-5060ti-20261226T163102Z-337fce90.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.3449 s first | [11964b8c](results/dual-5060ti/dual-5060ti-20261226T032905Z-11964b8c.json), [3254c8b4](results/dual-5060ti/dual-5060ti-20261227T015018Z-3254c8b4.json), [483a657e](results/dual-5060ti/dual-5060ti-20261227T015149Z-483a657e.json) |
+| dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 2.978 s first | [337fce90](results/dual-5060ti/dual-5060ti-20261226T163102Z-337fce90.json), [fb683986](results/dual-5060ti/dual-5060ti-20261227T014806Z-fb683986.json), [9a34ffb9](results/dual-5060ti/dual-5060ti-20261227T014905Z-9a34ffb9.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 6/7 answers, 3.2256 s first | [08ba24bd](results/dual-5060ti/dual-5060ti-20261227T014308Z-08ba24bd.json), [1c309300](results/dual-5060ti/dual-5060ti-20261227T014404Z-1c309300.json) |
+| dual-5060ti | llama-cuda-tensor-low-effort | b13590 | 2 | 6/7 answers, 1.808 s first | [4c582893](results/dual-5060ti/dual-5060ti-20261227T014144Z-4c582893.json), [5d6d3982](results/dual-5060ti/dual-5060ti-20261227T014221Z-5d6d3982.json) |
+
+### Nano-95B-UD-Q4_K_XL · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 6/7 answers, 4.3235 s first | [3917cd0e](results/dual-5060ti/dual-5060ti-20261226T170717Z-3917cd0e.json), [cc469ed4](results/dual-5060ti/dual-5060ti-20261227T030844Z-cc469ed4.json), [9be7d6d6](results/dual-5060ti/dual-5060ti-20261227T030950Z-9be7d6d6.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 6/7 answers, 4.1845 s first | [9eee39e6](results/dual-5060ti/dual-5060ti-20261227T030602Z-9eee39e6.json), [c32ad052](results/dual-5060ti/dual-5060ti-20261227T030710Z-c32ad052.json) |
+| dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 6/7 answers, 4.2759 s first | [0e21c268](results/dual-5060ti/dual-5060ti-20261227T031857Z-0e21c268.json), [023fcd38](results/dual-5060ti/dual-5060ti-20261227T032001Z-023fcd38.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · agent · 4096 · ×1
 
@@ -127,8 +173,20 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.4987 s first | [b7e4debe](results/dual-5060ti/dual-5060ti-20261226T041842Z-b7e4debe.json) |
-| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8092 s first | [b35be41a](results/dual-5060ti/dual-5060ti-20261226T085052Z-b35be41a.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.5064 s first | [b7e4debe](results/dual-5060ti/dual-5060ti-20261226T041842Z-b7e4debe.json), [dd122d90](results/dual-5060ti/dual-5060ti-20261227T014502Z-dd122d90.json), [c6804782](results/dual-5060ti/dual-5060ti-20261227T014535Z-c6804782.json), [86b8387b](results/dual-5060ti/dual-5060ti-20261227T014609Z-86b8387b.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8909 s first | [b35be41a](results/dual-5060ti/dual-5060ti-20261226T085052Z-b35be41a.json), [9215ef22](results/dual-5060ti/dual-5060ti-20261227T014639Z-9215ef22.json), [6627c1e6](results/dual-5060ti/dual-5060ti-20261227T014658Z-6627c1e6.json), [1936b86b](results/dual-5060ti/dual-5060ti-20261227T014716Z-1936b86b.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 5/7 answers, 1.0904 s first | [f2c773db](results/dual-5060ti/dual-5060ti-20261227T013253Z-f2c773db.json), [d67c0804](results/dual-5060ti/dual-5060ti-20261227T013317Z-d67c0804.json), [fa63f39a](results/dual-5060ti/dual-5060ti-20261227T013340Z-fa63f39a.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 5/7 answers, 0.8552 s first | [5a5d7f09](results/dual-5060ti/dual-5060ti-20261227T013728Z-5a5d7f09.json), [9f3d9d13](results/dual-5060ti/dual-5060ti-20261227T013745Z-9f3d9d13.json), [532ff94c](results/dual-5060ti/dual-5060ti-20261227T013801Z-532ff94c.json) |
+
+### Qwen3.8-Flash-Next-UD-IQ3_XXS · agent · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.5637 s first | [62d92218](results/dual-5060ti/dual-5060ti-20261226T171157Z-62d92218.json), [c21d7544](results/dual-5060ti/dual-5060ti-20261226T190733Z-c21d7544.json), [e31e291e](results/dual-5060ti/dual-5060ti-20261226T190814Z-e31e291e.json), [ccd6d531](results/dual-5060ti/dual-5060ti-20261227T031553Z-ccd6d531.json), [da9956cc](results/dual-5060ti/dual-5060ti-20261227T031633Z-da9956cc.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 7/7 answers, 1.605 s first | [0f55ad23](results/dual-5060ti/dual-5060ti-20261227T031412Z-0f55ad23.json), [dcea6922](results/dual-5060ti/dual-5060ti-20261227T031451Z-dcea6922.json) |
+| dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 6/7 answers, 1.9446 s first | [9560d38d](results/dual-5060ti/dual-5060ti-20261226T190541Z-9560d38d.json), [1edf390d](results/dual-5060ti/dual-5060ti-20261226T190629Z-1edf390d.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · agent · 4096 · ×1
 
@@ -139,7 +197,10 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | strix-halo | gufo | 0.44.0 | 1 | 6/7 answers, 0.5624 s first | A12 |
 | strix-halo | llama-hip | b13590 | 1 | 6/7 answers, 0.7305 s first | A14 |
 | strix-halo | llama-vulkan | b13590 | 1 | 6/7 answers, 0.7013 s first | A13 |
-| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 0.4864 s first | [a9dcb835](results/dual-5060ti/dual-5060ti-20261226T032129Z-a9dcb835.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 0.4911 s first | [a9dcb835](results/dual-5060ti/dual-5060ti-20261226T032129Z-a9dcb835.json), [7cd96806](results/dual-5060ti/dual-5060ti-20261226T190306Z-7cd96806.json), [f45aec31](results/dual-5060ti/dual-5060ti-20261226T190319Z-f45aec31.json), [1e72f5b4](results/dual-5060ti/dual-5060ti-20261226T190333Z-1e72f5b4.json), [aff6481c](results/dual-5060ti/dual-5060ti-20261227T030349Z-aff6481c.json), [aa93e7c7](results/dual-5060ti/dual-5060ti-20261227T030402Z-aa93e7c7.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.4091 s first | [4ec290a5](results/dual-5060ti/dual-5060ti-20261227T030148Z-4ec290a5.json), [664dd177](results/dual-5060ti/dual-5060ti-20261227T030158Z-664dd177.json), [97bf160f](results/dual-5060ti/dual-5060ti-20261227T030209Z-97bf160f.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 6/7 answers, 0.5476 s first | [c9802b83](results/dual-5060ti/dual-5060ti-20261226T190214Z-c9802b83.json), [a2ef1bc2](results/dual-5060ti/dual-5060ti-20261226T190229Z-a2ef1bc2.json), [3bbaa779](results/dual-5060ti/dual-5060ti-20261226T190242Z-3bbaa779.json), [7c104513](results/dual-5060ti/dual-5060ti-20261227T030112Z-7c104513.json), [38b24e22](results/dual-5060ti/dual-5060ti-20261227T030126Z-38b24e22.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 6/7 answers, 0.5017 s first | [3677b750](results/dual-5060ti/dual-5060ti-20261227T025812Z-3677b750.json), [462c5604](results/dual-5060ti/dual-5060ti-20261227T025824Z-462c5604.json), [a372026b](results/dual-5060ti/dual-5060ti-20261227T025837Z-a372026b.json) |
 
 ### gemma-4-26B-A4B-it-UD-IQ4_XS · agent · 4096 · ×1
 
@@ -164,7 +225,18 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| dual-5060ti | llama-cuda | b13590 | 2 | 25.95 tok/s, 1/5 skills | [f2b1a6d2](results/dual-5060ti/dual-5060ti-20261226T032825Z-f2b1a6d2.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 25.95 tok/s, 1/5 skills | [f2b1a6d2](results/dual-5060ti/dual-5060ti-20261226T032825Z-f2b1a6d2.json), [a81d60ea](results/dual-5060ti/dual-5060ti-20261227T014937Z-a81d60ea.json), [6a704e86](results/dual-5060ti/dual-5060ti-20261227T015109Z-6a704e86.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 44.11 tok/s, 0.5/5 skills | [90126a44](results/dual-5060ti/dual-5060ti-20261227T014244Z-90126a44.json), [5b842bdd](results/dual-5060ti/dual-5060ti-20261227T014340Z-5b842bdd.json) |
+
+### Nano-95B-UD-Q4_K_XL · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 32.01 tok/s, 5/5 skills | [de9e6475](results/dual-5060ti/dual-5060ti-20261226T170645Z-de9e6475.json), [253d8da4](results/dual-5060ti/dual-5060ti-20261227T030812Z-253d8da4.json), [aa384980](results/dual-5060ti/dual-5060ti-20261227T030925Z-aa384980.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 30.935 tok/s, 5/5 skills | [58f06c4f](results/dual-5060ti/dual-5060ti-20261227T030530Z-58f06c4f.json), [5f941674](results/dual-5060ti/dual-5060ti-20261227T030645Z-5f941674.json) |
+| dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 34.59 tok/s, 5/5 skills | [7e99f5ac](results/dual-5060ti/dual-5060ti-20261227T031826Z-7e99f5ac.json), [4e243ece](results/dual-5060ti/dual-5060ti-20261227T031938Z-4e243ece.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · v3 · 4096 · ×1
 
@@ -182,8 +254,20 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| dual-5060ti | llama-cuda | b13590 | 2 | 22.61 tok/s, 5/5 skills | [abc7bf4a](results/dual-5060ti/dual-5060ti-20261226T041805Z-abc7bf4a.json) |
-| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.11 tok/s, 5/5 skills | [42fa5f9c](results/dual-5060ti/dual-5060ti-20261226T085043Z-42fa5f9c.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 22.725 tok/s, 5/5 skills | [abc7bf4a](results/dual-5060ti/dual-5060ti-20261226T041805Z-abc7bf4a.json), [9f1efbda](results/dual-5060ti/dual-5060ti-20261227T014442Z-9f1efbda.json), [3fbd917c](results/dual-5060ti/dual-5060ti-20261227T014516Z-3fbd917c.json), [3b0e5734](results/dual-5060ti/dual-5060ti-20261227T014549Z-3b0e5734.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.455 tok/s, 5/5 skills | [42fa5f9c](results/dual-5060ti/dual-5060ti-20261226T085043Z-42fa5f9c.json), [2d94b466](results/dual-5060ti/dual-5060ti-20261227T014630Z-2d94b466.json), [76abf105](results/dual-5060ti/dual-5060ti-20261227T014649Z-76abf105.json), [1aedfa61](results/dual-5060ti/dual-5060ti-20261227T014707Z-1aedfa61.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 36.21 tok/s, 5/5 skills | [4a6eaf5a](results/dual-5060ti/dual-5060ti-20261227T013239Z-4a6eaf5a.json), [73695dda](results/dual-5060ti/dual-5060ti-20261227T013304Z-73695dda.json), [013bddec](results/dual-5060ti/dual-5060ti-20261227T013327Z-013bddec.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 85.2 tok/s, 5/5 skills | [ebecf6cc](results/dual-5060ti/dual-5060ti-20261227T013720Z-ebecf6cc.json), [e9c3941d](results/dual-5060ti/dual-5060ti-20261227T013737Z-e9c3941d.json), [485308f5](results/dual-5060ti/dual-5060ti-20261227T013753Z-485308f5.json) |
+
+### Qwen3.8-Flash-Next-UD-IQ3_XXS · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | b13590 | 2 | 26.41 tok/s, 5/5 skills | [ff25c5fc](results/dual-5060ti/dual-5060ti-20261226T171134Z-ff25c5fc.json), [0255d9ec](results/dual-5060ti/dual-5060ti-20261226T190708Z-0255d9ec.json), [a76623b8](results/dual-5060ti/dual-5060ti-20261226T190757Z-a76623b8.json), [e451fc8f](results/dual-5060ti/dual-5060ti-20261227T031530Z-e451fc8f.json), [128ac91d](results/dual-5060ti/dual-5060ti-20261227T031616Z-128ac91d.json) |
+| dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 34.845 tok/s, 5/5 skills | [0039b68a](results/dual-5060ti/dual-5060ti-20261227T031350Z-0039b68a.json), [bb4759c1](results/dual-5060ti/dual-5060ti-20261227T031437Z-bb4759c1.json) |
+| dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 21.415 tok/s, 5/5 skills | [97371d12](results/dual-5060ti/dual-5060ti-20261226T190514Z-97371d12.json), [65324c6c](results/dual-5060ti/dual-5060ti-20261226T190608Z-65324c6c.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · v3 · 4096 · ×1
 
@@ -194,7 +278,10 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | strix-halo | gufo | 0.44.0 | 1 | 60.4 tok/s, 3/5 skills | I14 |
 | strix-halo | llama-hip | b13590 | 1 | 44.61 tok/s, 4/5 skills | I16 |
 | strix-halo | llama-vulkan | b13590 | 1 | 52.05 tok/s, 3/5 skills | I15 |
-| dual-5060ti | llama-cuda | b13590 | 2 | 84.31 tok/s, 3/5 skills | [32431225](results/dual-5060ti/dual-5060ti-20261226T032107Z-32431225.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 80.625 tok/s, 3/5 skills | [32431225](results/dual-5060ti/dual-5060ti-20261226T032107Z-32431225.json), [9347e270](results/dual-5060ti/dual-5060ti-20261226T190257Z-9347e270.json), [5c33a8fc](results/dual-5060ti/dual-5060ti-20261226T190311Z-5c33a8fc.json), [dc89fe4f](results/dual-5060ti/dual-5060ti-20261226T190325Z-dc89fe4f.json), [baa5998e](results/dual-5060ti/dual-5060ti-20261227T030341Z-baa5998e.json), [660f49ae](results/dual-5060ti/dual-5060ti-20261227T030354Z-660f49ae.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 143.39 tok/s, 3/5 skills | [130070ac](results/dual-5060ti/dual-5060ti-20261227T030141Z-130070ac.json), [c3342e86](results/dual-5060ti/dual-5060ti-20261227T030152Z-c3342e86.json), [f9265d79](results/dual-5060ti/dual-5060ti-20261227T030203Z-f9265d79.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 87.31 tok/s, 3/5 skills | [90fd56d8](results/dual-5060ti/dual-5060ti-20261226T190205Z-90fd56d8.json), [0d18567b](results/dual-5060ti/dual-5060ti-20261226T190220Z-0d18567b.json), [7b9c6063](results/dual-5060ti/dual-5060ti-20261226T190234Z-7b9c6063.json), [07df129b](results/dual-5060ti/dual-5060ti-20261227T030104Z-07df129b.json), [103e86dc](results/dual-5060ti/dual-5060ti-20261227T030118Z-103e86dc.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 128.12 tok/s, 3/5 skills | [e6f553c6](results/dual-5060ti/dual-5060ti-20261227T025804Z-e6f553c6.json), [911d522f](results/dual-5060ti/dual-5060ti-20261227T025818Z-911d522f.json), [c7258af1](results/dual-5060ti/dual-5060ti-20261227T025830Z-c7258af1.json) |
 
 ### gemma-4-26B-A4B-it-UD-IQ4_XS · v3 · 4096 · ×1
 
@@ -211,7 +298,8 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| dual-5060ti | llama-cuda | b13590 | 2 | 24.78 tok/s, 5/5 skills | [1697b43c](results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | 25.94 tok/s, 5/5 skills | [1697b43c](results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json), [768149c8](results/dual-5060ti/dual-5060ti-20261227T014733Z-768149c8.json), [16081afd](results/dual-5060ti/dual-5060ti-20261227T014832Z-16081afd.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 44.065 tok/s, 5/5 skills | [3b00d186](results/dual-5060ti/dual-5060ti-20261227T014124Z-3b00d186.json), [46e9dfce](results/dual-5060ti/dual-5060ti-20261227T014201Z-46e9dfce.json) |
 
 ### Inkling-2-Mini-GSQ-RCO-IQ3_S · guided · 4096 · ×20
 
@@ -228,6 +316,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 100/140 answers, 7.222 s first | [2f33d361](results/dual-5060ti/dual-5060ti-20261226T032956Z-2f33d361.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 100/140 answers, 4.2346 s first | [f8437310](results/dual-5060ti/dual-5060ti-20261227T015613Z-f8437310.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · guided · 4096 · ×20
 
@@ -247,6 +336,8 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 120/140 answers, 1.5248 s first | [4fbea4bb](results/dual-5060ti/dual-5060ti-20261226T041856Z-4fbea4bb.json) |
 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 120/140 answers, 0.8116 s first | [40b782c6](results/dual-5060ti/dual-5060ti-20261226T085101Z-40b782c6.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 120/140 answers, 1.061 s first | [9d2a0973](results/dual-5060ti/dual-5060ti-20261227T013350Z-9d2a0973.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 120/140 answers, 0.8522 s first | [060b89ea](results/dual-5060ti/dual-5060ti-20261227T013810Z-060b89ea.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · guided · 4096 · ×20
 
@@ -255,6 +346,9 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 120/140 answers, 0.4852 s first | [0a2fa176](results/dual-5060ti/dual-5060ti-20261226T032136Z-0a2fa176.json) |
+| dual-5060ti | llama-cuda-mtp | b13590 | 2 | 120/140 answers, 0.3708 s first | [9e0c27fd](results/dual-5060ti/dual-5060ti-20261227T030213Z-9e0c27fd.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | 120/140 answers, 0.5284 s first | [274737cb](results/dual-5060ti/dual-5060ti-20261227T015412Z-274737cb.json) |
+| dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 120/140 answers, 0.5047 s first | [14571c32](results/dual-5060ti/dual-5060ti-20261227T025843Z-14571c32.json) |
 
 ### gemma-4-26B-A4B-it-UD-IQ4_XS · guided · 4096 · ×20
 
@@ -272,6 +366,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | PP 1191.87 · TG 26.41 tok/s | [bec49003](results/dual-5060ti/dual-5060ti-20261226T041725Z-bec49003.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | PP 1132.43 · TG 45.84 tok/s | [6f542db5](results/dual-5060ti/dual-5060ti-20261227T015259Z-6f542db5.json) |
 
 ### Qwen2.5-7B-Instruct-Q4_K_M · synthetic · native · ×1
 
@@ -289,6 +384,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | PP 1122.82 · TG 23.54 tok/s | [9249e876](results/dual-5060ti/dual-5060ti-20261226T043309Z-9249e876.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | PP 1094.1 · TG 40.43 tok/s | [8d840be2](results/dual-5060ti/dual-5060ti-20261227T015242Z-8d840be2.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · synthetic · native · ×1
 
@@ -297,6 +393,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | PP 2481.36 · TG 85.56 tok/s | [ee5324a7](results/dual-5060ti/dual-5060ti-20261226T032744Z-ee5324a7.json) |
+| dual-5060ti | llama-cuda-tensor | b13590 | 2 | PP 2019.99 · TG 94.15 tok/s | [533ce461](results/dual-5060ti/dual-5060ti-20261227T015314Z-533ce461.json) |
 
 ### gemma-4-26B-A4B-it-UD-IQ4_XS · synthetic · native · ×1
 
@@ -343,7 +440,7 @@ DFlash2 uses the [Q4_K_M drafter](https://huggingface.co/gufo-org/Qwen4-35B-A3B-
 
 These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.
 
-Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
+Labels containing `-mtp` used Multi-Token Prediction (MTP), a form of speculative decoding, with up to three drafted tokens. `-mtp-max1` drafted one. Qwen4 35B used the MTP layer built into its GGUF. The other models used a separate MTP file. The number-list speed test is easy to predict and favors MTP, so compare tool latency too. Labels ending in `-offload` kept part of the model in system RAM because it does not fit in 32 GB of GPU memory. Dual-GPU llama.cpp runs used `--split-mode layer` unless the label contains `-tensor`, which means `--split-mode tensor`. Qwen2.5 7B was not measured in tensor mode, and Nano 95B does not support it in this build. Labels ending in `-low-effort` set low reasoning effort on the server. The Muse `llama-cuda` agent run used the model's default effort, and its v4 run used low effort.
 
 | Model | Suite | Machine | Engine | Build | GPUs used | Results | Run |
 |---|---|---|---|---|---:|---|---|
@@ -354,6 +451,18 @@ Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set l
 | Qwen3.8-27B-UD-Q4_K_XL | v3 | strix-halo | hipEngine | — | 1 | 25.33 tok/s, 5/5 skills | I29 |
 | Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda | b13590 | 2 | 22.61 tok/s, 5/5 skills | [abc7bf4a](results/dual-5060ti/dual-5060ti-20261226T041805Z-abc7bf4a.json) |
 | Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.11 tok/s, 5/5 skills | [42fa5f9c](results/dual-5060ti/dual-5060ti-20261226T085043Z-42fa5f9c.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 35.31 tok/s, 5/5 skills | [4a6eaf5a](results/dual-5060ti/dual-5060ti-20261227T013239Z-4a6eaf5a.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 36.21 tok/s, 5/5 skills | [73695dda](results/dual-5060ti/dual-5060ti-20261227T013304Z-73695dda.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 37.67 tok/s, 5/5 skills | [013bddec](results/dual-5060ti/dual-5060ti-20261227T013327Z-013bddec.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 77.53 tok/s, 5/5 skills | [ebecf6cc](results/dual-5060ti/dual-5060ti-20261227T013720Z-ebecf6cc.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 85.26 tok/s, 5/5 skills | [e9c3941d](results/dual-5060ti/dual-5060ti-20261227T013737Z-e9c3941d.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 85.2 tok/s, 5/5 skills | [485308f5](results/dual-5060ti/dual-5060ti-20261227T013753Z-485308f5.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda | b13590 | 2 | 22.51 tok/s, 5/5 skills | [9f1efbda](results/dual-5060ti/dual-5060ti-20261227T014442Z-9f1efbda.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda | b13590 | 2 | 22.84 tok/s, 5/5 skills | [3fbd917c](results/dual-5060ti/dual-5060ti-20261227T014516Z-3fbd917c.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda | b13590 | 2 | 22.84 tok/s, 5/5 skills | [3b0e5734](results/dual-5060ti/dual-5060ti-20261227T014549Z-3b0e5734.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 62.06 tok/s, 5/5 skills | [2d94b466](results/dual-5060ti/dual-5060ti-20261227T014630Z-2d94b466.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 63.8 tok/s, 5/5 skills | [76abf105](results/dual-5060ti/dual-5060ti-20261227T014649Z-76abf105.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 64.92 tok/s, 5/5 skills | [1aedfa61](results/dual-5060ti/dual-5060ti-20261227T014707Z-1aedfa61.json) |
 | Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | gufo | — | 1 | 5/7 answers, 3.6777 s first | A21 |
 | Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 6/7 answers, 4.1505 s first | A22 |
 | Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | llama-vulkan | — | 1 | 5/7 answers, 2.5178 s first | A23 |
@@ -361,15 +470,83 @@ Labels ending in `-mtp` used a draft model. Labels ending in `-low-effort` set l
 | Qwen3.8-27B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 6/7 answers, 1.9964 s first | A28 |
 | Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.4987 s first | [b7e4debe](results/dual-5060ti/dual-5060ti-20261226T041842Z-b7e4debe.json) |
 | Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8092 s first | [b35be41a](results/dual-5060ti/dual-5060ti-20261226T085052Z-b35be41a.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 5/7 answers, 1.0904 s first | [f2c773db](results/dual-5060ti/dual-5060ti-20261227T013253Z-f2c773db.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 5/7 answers, 1.0986 s first | [d67c0804](results/dual-5060ti/dual-5060ti-20261227T013317Z-d67c0804.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 5/7 answers, 1.0422 s first | [fa63f39a](results/dual-5060ti/dual-5060ti-20261227T013340Z-fa63f39a.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 5/7 answers, 0.8552 s first | [5a5d7f09](results/dual-5060ti/dual-5060ti-20261227T013728Z-5a5d7f09.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 5/7 answers, 0.8589 s first | [9f3d9d13](results/dual-5060ti/dual-5060ti-20261227T013745Z-9f3d9d13.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor-mtp | b13590 | 2 | 5/7 answers, 0.8518 s first | [532ff94c](results/dual-5060ti/dual-5060ti-20261227T013801Z-532ff94c.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.5091 s first | [dd122d90](results/dual-5060ti/dual-5060ti-20261227T014502Z-dd122d90.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.5057 s first | [c6804782](results/dual-5060ti/dual-5060ti-20261227T014535Z-c6804782.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 5/7 answers, 1.5071 s first | [86b8387b](results/dual-5060ti/dual-5060ti-20261227T014609Z-86b8387b.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8903 s first | [9215ef22](results/dual-5060ti/dual-5060ti-20261227T014639Z-9215ef22.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.9039 s first | [6627c1e6](results/dual-5060ti/dual-5060ti-20261227T014658Z-6627c1e6.json) |
+| Qwen3.8-27B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-mtp | b13590 | 2 | 6/7 answers, 0.8916 s first | [1936b86b](results/dual-5060ti/dual-5060ti-20261227T014716Z-1936b86b.json) |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | strix-halo | llama-vulkan | — | 1 | 14.01 tok/s, 5/5 skills | I20 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | strix-halo | llama-hip | — | 1 | 13.57 tok/s, 5/5 skills | I21 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda | b13590 | 2 | 24.78 tok/s, 5/5 skills | [1697b43c](results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 44.16 tok/s, 5/5 skills | [3b00d186](results/dual-5060ti/dual-5060ti-20261227T014124Z-3b00d186.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 43.97 tok/s, 5/5 skills | [46e9dfce](results/dual-5060ti/dual-5060ti-20261227T014201Z-46e9dfce.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda | b13590 | 2 | 25.95 tok/s, 5/5 skills | [768149c8](results/dual-5060ti/dual-5060ti-20261227T014733Z-768149c8.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | v4 | dual-5060ti | llama-cuda | b13590 | 2 | 25.94 tok/s, 5/5 skills | [16081afd](results/dual-5060ti/dual-5060ti-20261227T014832Z-16081afd.json) |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 1/7 answers, 11.3936 s first | A17 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | llama-vulkan | — | 1 | 6/7 answers, 5.4399 s first | A18 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | llama-hip | — | 1 | 6/7 answers, 5.5257 s first | A19 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | strix-halo | hipEngine | — | 1 | 1/7 answers, 9.7631 s first | A20 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.4414 s first | [11964b8c](results/dual-5060ti/dual-5060ti-20261226T032905Z-11964b8c.json) |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 3.0994 s first | [337fce90](results/dual-5060ti/dual-5060ti-20261226T163102Z-337fce90.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor-low-effort | b13590 | 2 | 6/7 answers, 1.8268 s first | [4c582893](results/dual-5060ti/dual-5060ti-20261227T014144Z-4c582893.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor-low-effort | b13590 | 2 | 6/7 answers, 1.7892 s first | [5d6d3982](results/dual-5060ti/dual-5060ti-20261227T014221Z-5d6d3982.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 6/7 answers, 3.4484 s first | [08ba24bd](results/dual-5060ti/dual-5060ti-20261227T014308Z-08ba24bd.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 6/7 answers, 3.0029 s first | [1c309300](results/dual-5060ti/dual-5060ti-20261227T014404Z-1c309300.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 2.978 s first | [fb683986](results/dual-5060ti/dual-5060ti-20261227T014806Z-fb683986.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-low-effort | b13590 | 2 | 6/7 answers, 2.9457 s first | [9a34ffb9](results/dual-5060ti/dual-5060ti-20261227T014905Z-9a34ffb9.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.3449 s first | [3254c8b4](results/dual-5060ti/dual-5060ti-20261227T015018Z-3254c8b4.json) |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda | b13590 | 2 | 6/7 answers, 5.0566 s first | [483a657e](results/dual-5060ti/dual-5060ti-20261227T015149Z-483a657e.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | strix-halo | gufo | — | 1 | 38.14 tok/s, 5/5 skills | I30 |
+| Nano-95B-UD-Q4_K_XL | v3 | strix-halo | llama-vulkan | — | 1 | 32.89 tok/s, 5/5 skills | I31 |
+| Nano-95B-UD-Q4_K_XL | v3 | strix-halo | llama-hip | — | 1 | 30.11 tok/s, 5/5 skills | I32 |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 32.01 tok/s, 5/5 skills | [de9e6475](results/dual-5060ti/dual-5060ti-20261226T170645Z-de9e6475.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 30.82 tok/s, 5/5 skills | [58f06c4f](results/dual-5060ti/dual-5060ti-20261227T030530Z-58f06c4f.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 31.05 tok/s, 5/5 skills | [5f941674](results/dual-5060ti/dual-5060ti-20261227T030645Z-5f941674.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 31.89 tok/s, 5/5 skills | [253d8da4](results/dual-5060ti/dual-5060ti-20261227T030812Z-253d8da4.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 32.06 tok/s, 5/5 skills | [aa384980](results/dual-5060ti/dual-5060ti-20261227T030925Z-aa384980.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 34.04 tok/s, 5/5 skills | [7e99f5ac](results/dual-5060ti/dual-5060ti-20261227T031826Z-7e99f5ac.json) |
+| Nano-95B-UD-Q4_K_XL | v3 | dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 35.14 tok/s, 5/5 skills | [4e243ece](results/dual-5060ti/dual-5060ti-20261227T031938Z-4e243ece.json) |
+| Nano-95B-UD-Q4_K_XL | agent | strix-halo | gufo | — | 1 | 6/7 answers, 1.3483 s first | A30 |
+| Nano-95B-UD-Q4_K_XL | agent | strix-halo | llama-vulkan | — | 1 | 6/7 answers, 2.9026 s first | A31 |
+| Nano-95B-UD-Q4_K_XL | agent | strix-halo | llama-hip | — | 1 | 6/7 answers, 2.3907 s first | A32 |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 6/7 answers, 4.3235 s first | [3917cd0e](results/dual-5060ti/dual-5060ti-20261226T170717Z-3917cd0e.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 6/7 answers, 4.1789 s first | [9eee39e6](results/dual-5060ti/dual-5060ti-20261227T030602Z-9eee39e6.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 6/7 answers, 4.1902 s first | [c32ad052](results/dual-5060ti/dual-5060ti-20261227T030710Z-c32ad052.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 6/7 answers, 4.2946 s first | [cc469ed4](results/dual-5060ti/dual-5060ti-20261227T030844Z-cc469ed4.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 6/7 answers, 4.3311 s first | [9be7d6d6](results/dual-5060ti/dual-5060ti-20261227T030950Z-9be7d6d6.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 6/7 answers, 4.3065 s first | [0e21c268](results/dual-5060ti/dual-5060ti-20261227T031857Z-0e21c268.json) |
+| Nano-95B-UD-Q4_K_XL | agent | dual-5060ti | llama-cuda-offload-mtp-max1 | b13590 | 2 | 6/7 answers, 4.2453 s first | [023fcd38](results/dual-5060ti/dual-5060ti-20261227T032001Z-023fcd38.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | strix-halo | llama-vulkan | — | 1 | 32.88 tok/s, 5/5 skills | I33 |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | strix-halo | llama-hip | — | 1 | 25.9 tok/s, 5/5 skills | I34 |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 27.96 tok/s, 5/5 skills | [ff25c5fc](results/dual-5060ti/dual-5060ti-20261226T171134Z-ff25c5fc.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 20.39 tok/s, 5/5 skills | [97371d12](results/dual-5060ti/dual-5060ti-20261226T190514Z-97371d12.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 22.44 tok/s, 5/5 skills | [65324c6c](results/dual-5060ti/dual-5060ti-20261226T190608Z-65324c6c.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 25.76 tok/s, 5/5 skills | [0255d9ec](results/dual-5060ti/dual-5060ti-20261226T190708Z-0255d9ec.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 26.41 tok/s, 5/5 skills | [a76623b8](results/dual-5060ti/dual-5060ti-20261226T190757Z-a76623b8.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 34.34 tok/s, 5/5 skills | [0039b68a](results/dual-5060ti/dual-5060ti-20261227T031350Z-0039b68a.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 35.35 tok/s, 5/5 skills | [bb4759c1](results/dual-5060ti/dual-5060ti-20261227T031437Z-bb4759c1.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 28.06 tok/s, 5/5 skills | [e451fc8f](results/dual-5060ti/dual-5060ti-20261227T031530Z-e451fc8f.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | v3 | dual-5060ti | llama-cuda-offload | b13590 | 2 | 25.22 tok/s, 5/5 skills | [128ac91d](results/dual-5060ti/dual-5060ti-20261227T031616Z-128ac91d.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | strix-halo | llama-vulkan | — | 1 | 7/7 answers, 1.3089 s first | A33 |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | strix-halo | llama-hip | — | 1 | 7/7 answers, 1.1897 s first | A34 |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.5637 s first | [62d92218](results/dual-5060ti/dual-5060ti-20261226T171157Z-62d92218.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 6/7 answers, 1.9673 s first | [9560d38d](results/dual-5060ti/dual-5060ti-20261226T190541Z-9560d38d.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-tensor-offload | b13590 | 2 | 6/7 answers, 1.9218 s first | [1edf390d](results/dual-5060ti/dual-5060ti-20261226T190629Z-1edf390d.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.6631 s first | [c21d7544](results/dual-5060ti/dual-5060ti-20261226T190733Z-c21d7544.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.6204 s first | [e31e291e](results/dual-5060ti/dual-5060ti-20261226T190814Z-e31e291e.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 7/7 answers, 1.7468 s first | [0f55ad23](results/dual-5060ti/dual-5060ti-20261227T031412Z-0f55ad23.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload-mtp | b13590 | 2 | 7/7 answers, 1.4632 s first | [dcea6922](results/dual-5060ti/dual-5060ti-20261227T031451Z-dcea6922.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.5628 s first | [ccd6d531](results/dual-5060ti/dual-5060ti-20261227T031553Z-ccd6d531.json) |
+| Qwen3.8-Flash-Next-UD-IQ3_XXS | agent | dual-5060ti | llama-cuda-offload | b13590 | 2 | 7/7 answers, 1.5617 s first | [da9956cc](results/dual-5060ti/dual-5060ti-20261227T031633Z-da9956cc.json) |
+
+Nano's own suite, the coding test and live search on dual-5060ti are listed under [Machine comparison](#machine-comparison). Compare them with the Strix [Nano](#mistral-5-nano), [generated code](#generated-code) and [live search](#live-search) tables. The dual-5060ti Nano runs used llama.cpp at low effort with recommended sampling, and MTP only where the label says so. Its search runs used the same OpenCode and Pi versions with a separate MCP search tool backed by SearXNG.
 
 ## Research pipeline tests
 
