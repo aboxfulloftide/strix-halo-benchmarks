@@ -164,3 +164,5 @@ Change the model, engine label, version, context and GPU count to match each lau
 - For Inkling 2 Mini GSQ-RCO IQ3_S remove draft flags and use `--reasoning-effort low`. Gufo 0.45.0 uses `--think off --speculative off` with context 4096. Test UD-Q4_K_XL separately.
 - For Muse Glimmer 1.5 30B UD-Q4_K_XL use Vulkan without drafts. Compare the agent suite with no reasoning flag and with low effort. Run guided on low effort.
 - For Strata 0.2.44 use a prepared Qwen4 Q4 Lite profile at 32768, one parallel slot, prefill 4096, int8 KV and spec 2. The Strix HIP component was 0.1.94. Run v3, agent and guided.
+
+For the short live search comparison start the Qwen4 Vulkan server above at 32768 without either draft flag. Point OpenCode and Pi at that model and enable only web_search in the search integration. In an empty trusted workspace alternate `--suite search --harness opencode` and `--suite search --harness pi` three times with the corresponding host, engine, weights and context flags. This can consume provider credits. Check provider events separately since the runner scores a URL substring in CLI output.

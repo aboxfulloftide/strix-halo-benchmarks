@@ -24,9 +24,11 @@ December 27, 2026 UTC. Choose the machine first. Context is the configured windo
 **Other Strix results**
 
 - For a llama.cpp Nano fallback, use Vulkan with three Q8_0 MTP draft tokens. At 32K both baseline and MTP achieved 5/5 skills, 7/7 tool answers and 200/200 coding checks. Median first response improved from 2.33 to 1.81 seconds. Only one MTP speed sample was valid at 32K. At 4K, the separate v3 suite gave 31.91, 39.34 and 41.60 tokens/s with drafting off, one and three respectively.
-- For a small download, Inkling 2 Mini GSQ-RCO IQ3_S ran on ROCm (44.35 tokens/s) and Vulkan (43.89) with low effort. Both scored 3/5 skills and 6/7 agent answers. Gufo 0.45.0 rejected the IQ3_S expert tensor. Use UD-Q4_K_XL with Gufo instead (49.63 tokens/s, 3/5 skills, 6/7 answers, thinking off).
-- Muse Glimmer 1.5 30B UD-Q4_K_XL on Vulkan scored 6/7 agent answers both ways. Low effort cut median first response from 10.55 to 5.59 seconds. Prefer low effort for interactive use.
+- For a small download, Inkling 2 Mini GSQ-RCO IQ3_S ran on ROCm (44.35 tokens/s) and Vulkan (43.89) with low effort. Both scored 3/5 skills and 6/7 agent answers. ROCm scored 120/140 guided answers at 1.417 seconds first response. The dual host using one CUDA card scored 100/140 at 0.916 seconds. Gufo 0.45.0 rejected the IQ3_S expert tensor. Use UD-Q4_K_XL with Gufo instead (49.63 tokens/s, 3/5 skills, 6/7 answers, thinking off).
+- Muse Glimmer 1.5 30B UD-Q4_K_XL on Vulkan scored 6/7 agent answers both ways. Low effort cut median first response from 10.55 to 5.59 seconds. Low effort scored 120/140 guided answers with a 6.045 second first response. Qwen4 Vulkan MTP matched that score in 0.446 seconds to first response.
 - Qwen4 with Strata HIP 0.2.44 at 32K answered 120/140 guided cases. First response took 1.279 seconds, compared with 0.451 seconds on the dual CUDA host at the same window and score.
+
+**Live web search on Strix Halo.** Qwen4 UD-Q4_K_XL with llama.cpp Vulkan b13590 at 32K, reasoning off and drafting off. Three alternating runs per harness matched the expected Ubuntu download URL in all six outputs. Pi 1.11.0 took a median 3.45 seconds and OpenCode 1.19.6 took 5.82 seconds including startup. The provider recorded five successful Serper requests. One URL match lacks a verified lookup. This small test measures a single repeated question.
 
 ### Dual RTX 5060 Ti
 
@@ -91,6 +93,7 @@ Protocol 1 · cases `985a47d247` · opencode · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
+| strix-halo | llama-vulkan | b13590 | 1 | 5.82 s · 3/3 correct | [7c2ffc8e](results/strix-halo/strix-halo-20261227T042757Z-7c2ffc8e.json), [8450840c](results/strix-halo/strix-halo-20261227T042812Z-8450840c.json), [00eb388a](results/strix-halo/strix-halo-20261227T042818Z-00eb388a.json) |
 | dual-5060ti | llama-cuda | b13590 | 2 | 3.06 s · 3/3 correct | [d6800549](results/dual-5060ti/dual-5060ti-20261226T170502Z-d6800549.json), [59454b90](results/dual-5060ti/dual-5060ti-20261226T170514Z-59454b90.json), [db20e69f](results/dual-5060ti/dual-5060ti-20261226T170522Z-db20e69f.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · search · 32768 · ×1
@@ -99,6 +102,7 @@ Protocol 1 · cases `985a47d247` · pi · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
+| strix-halo | llama-vulkan | b13590 | 1 | 3.45 s · 3/3 correct | [21a10b05](results/strix-halo/strix-halo-20261227T042808Z-21a10b05.json), [e5fd3a22](results/strix-halo/strix-halo-20261227T042816Z-e5fd3a22.json), [3d72399e](results/strix-halo/strix-halo-20261227T042824Z-3d72399e.json) |
 | dual-5060ti | llama-cuda | b13590 | 2 | 1.98 s · 3/3 correct | [e174e8f4](results/dual-5060ti/dual-5060ti-20261226T170512Z-e174e8f4.json), [cba2d76c](results/dual-5060ti/dual-5060ti-20261226T170517Z-cba2d76c.json), [72711165](results/dual-5060ti/dual-5060ti-20261226T170525Z-72711165.json) |
 
 ### Nano-95B-UD-Q4_K_XL · coding · 32768 · ×1
@@ -384,6 +388,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
+| strix-halo | llama-hip-low-effort | b13590 | 1 | 120/140 answers, 1.4166 s first | [2a9da87b](results/strix-halo/strix-halo-20261227T042837Z-2a9da87b.json) |
 | dual-5060ti | llama-cuda-low-effort | b13590 | 1 | 100/140 answers, 0.9155 s first | [454005a7](results/dual-5060ti/dual-5060ti-20261226T095640Z-454005a7.json) |
 
 ### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · guided · 4096 · ×20
@@ -392,6 +397,7 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
+| strix-halo | llama-vulkan-low-effort | b13590 | 1 | 120/140 answers, 6.0454 s first | [2a71d40b](results/strix-halo/strix-halo-20261227T040936Z-2a71d40b.json) |
 | dual-5060ti | llama-cuda | b13590 | 2 | 100/140 answers, 7.222 s first | [2f33d361](results/dual-5060ti/dual-5060ti-20261226T032956Z-2f33d361.json) |
 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 100/140 answers, 4.2346 s first | [f8437310](results/dual-5060ti/dual-5060ti-20261227T015613Z-f8437310.json) |
 

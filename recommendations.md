@@ -13,9 +13,11 @@ December 27, 2026 UTC. Choose the machine first. Context is the configured windo
 **Other Strix results**
 
 - For a llama.cpp Nano fallback, use Vulkan with three Q8_0 MTP draft tokens. At 32K both baseline and MTP achieved 5/5 skills, 7/7 tool answers and 200/200 coding checks. Median first response improved from 2.33 to 1.81 seconds. Only one MTP speed sample was valid at 32K. At 4K, the separate v3 suite gave 31.91, 39.34 and 41.60 tokens/s with drafting off, one and three respectively.
-- For a small download, Inkling 2 Mini GSQ-RCO IQ3_S ran on ROCm (44.35 tokens/s) and Vulkan (43.89) with low effort. Both scored 3/5 skills and 6/7 agent answers. Gufo 0.45.0 rejected the IQ3_S expert tensor. Use UD-Q4_K_XL with Gufo instead (49.63 tokens/s, 3/5 skills, 6/7 answers, thinking off).
-- Muse Glimmer 1.5 30B UD-Q4_K_XL on Vulkan scored 6/7 agent answers both ways. Low effort cut median first response from 10.55 to 5.59 seconds. Prefer low effort for interactive use.
+- For a small download, Inkling 2 Mini GSQ-RCO IQ3_S ran on ROCm (44.35 tokens/s) and Vulkan (43.89) with low effort. Both scored 3/5 skills and 6/7 agent answers. ROCm scored 120/140 guided answers at 1.417 seconds first response. The dual host using one CUDA card scored 100/140 at 0.916 seconds. Gufo 0.45.0 rejected the IQ3_S expert tensor. Use UD-Q4_K_XL with Gufo instead (49.63 tokens/s, 3/5 skills, 6/7 answers, thinking off).
+- Muse Glimmer 1.5 30B UD-Q4_K_XL on Vulkan scored 6/7 agent answers both ways. Low effort cut median first response from 10.55 to 5.59 seconds. Low effort scored 120/140 guided answers with a 6.045 second first response. Qwen4 Vulkan MTP matched that score in 0.446 seconds to first response.
 - Qwen4 with Strata HIP 0.2.44 at 32K answered 120/140 guided cases. First response took 1.279 seconds, compared with 0.451 seconds on the dual CUDA host at the same window and score.
+
+**Live web search on Strix Halo.** Qwen4 UD-Q4_K_XL with llama.cpp Vulkan b13590 at 32K, reasoning off and drafting off. Three alternating runs per harness matched the expected Ubuntu download URL in all six outputs. Pi 1.11.0 took a median 3.45 seconds and OpenCode 1.19.6 took 5.82 seconds including startup. The provider recorded five successful Serper requests. One URL match lacks a verified lookup. This small test measures a single repeated question.
 
 ### Dual RTX 5060 Ti
 
