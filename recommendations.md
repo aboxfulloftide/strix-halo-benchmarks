@@ -26,6 +26,7 @@ December 27, 2026 UTC. Choose the machine first. Context is the configured windo
 | Fast short tool calls on one card | Gemma 4 26B A4B it UD-IQ4_XS · llama.cpp CUDA b13590 MTP · 4K | 120/140 guided answers, 0.208 s first response (42584d98). Leaves the second GPU free. |
 | Qwen4 on both cards | Qwen4 35B A3B UD-Q4_K_XL · llama.cpp CUDA b13590 layer split with MTP · 4K | 120/140 guided answers, 0.371 s first response (9e0c27fd). Tensor split with MTP took 0.505 s at the same score. |
 | Longer Qwen4 sessions | Same Qwen4 · Strata CUDA 0.2.44 · two cards · 32K | 120/140 guided answers, 0.451 s first response (8f967e5f). Validate larger windows separately. |
+| Muse on both cards | Muse Glimmer 1.5 30B UD-Q4_K_XL · llama.cpp CUDA b13590 layer split with DFlash2, seven draft tokens · 4K | Low effort: 5/5 skills, 6/7 tool answers, 0.804 s first response and 110.7 tokens/s, against 25.9 without the draft. Without low effort, and with `--reasoning off` set, it scored 100/140 guided answers at 1.607 s (64287120), below Qwen4. DFlash2 crashed with tensor split in this build. |
 | Larger model for coding | Nano 95B UD-Q4_K_XL · llama.cpp CUDA b13590 offload · two cards · 32K | 5/5 skills and 6/7 tool answers. Start without MTP for responsiveness (4.06 vs 4.73 s first). Each speed estimate had just one valid sample. |
 
 For matched comparisons use the same weights, suite, repeats and context. Short repetitive decode rates can substantially exceed coding throughput. A perfect coding score covers two programs with 100 checks each.
