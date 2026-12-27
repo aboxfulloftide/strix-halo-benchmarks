@@ -1,0 +1,45 @@
+{
+  "machine": "strix-halo",
+  "id": "strix-halo-20261227T040625Z-89d47c0f",
+  "engine": "llama-vulkan-mtp",
+  "version": "b13590",
+  "gpus": 1,
+  "config": {
+    "protocol": 1,
+    "suite": "coding",
+    "weights": "Nano-95B-UD-Q4_K_XL",
+    "context": 32768,
+    "repeats": 1,
+    "options": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "monitor": 100,
+    "logs": 100
+  },
+  "trials": [
+    {
+      "case": "monitor",
+      "seconds": 12.908745,
+      "tokens": 493,
+      "visible": true,
+      "passed": 100,
+      "tps": 38.19
+    },
+    {
+      "case": "logs",
+      "seconds": 9.955882,
+      "tokens": 428,
+      "visible": true,
+      "passed": 100,
+      "tps": 42.99
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "machine": "strix-halo",
+  "id": "strix-halo-20261227T040125Z-a48658ec",
+  "engine": "llama-hip-low-effort",
+  "version": "b13590",
+  "gpus": 1,
+  "config": {
+    "protocol": 1,
+    "suite": "v3",
+    "weights": "Inkling-2-Mini-GSQ-RCO-IQ3_S",
+    "context": 4096,
+    "repeats": 1,
+    "options": {},
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "skills": 3,
+    "possible": 5,
+    "valid_samples": 3,
+    "tps": 44.35
+  },
+  "trials": [
+    {
+      "case": "python",
+      "seconds": 3.269457,
+      "tokens": 128,
+      "visible": false,
+      "passed": false
+    },
+    {
+      "case": "bash",
+      "seconds": 3.052448,
+      "tokens": 128,
+      "visible": false,
+      "passed": false
+    },
+    {
+      "case": "inodes",
+      "seconds": 2.704324,
+      "tokens": 112,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "port",
+      "seconds": 2.446237,
+      "tokens": 100,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "seconds": 2.066224,
+      "tokens": 84,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "decode",
+      "seconds": 3.086439,
+      "tokens": 128,
+      "visible": false
+    },
+    {
+      "case": "decode",
+      "seconds": 2.88643,
+      "tokens": 128,
+      "visible": false
+    },
+    {
+      "case": "decode",
+      "seconds": 2.885975,
+      "tokens": 128,
+      "visible": false
+    }
+  ]
+}
