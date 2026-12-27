@@ -49,6 +49,29 @@ The machine label identifies the inference host. GPU count records the devices u
 
 {report([*references(),*load_results()])}
 
+## Gufo on Strix Halo · December 26, 2026
+
+One GPU, one session, 262,144 tokens configured, thinking off. The short core decode prompt is repetitive and favors speculative decoding. The two coding tasks below use greedy sampling, no reasoning override, and 100 sandboxed checks each. Speeds include HTTP wall time and are specific to these prompts. Development compilation and a model download overlapped some runs. Retest small differences on an idle system.
+
+| Machine | Qwen4 35B UD-Q4_K_XL | Monitor tok/s | Logs tok/s | Checks passed |
+|---|---|---:|---:|---:|
+| strix-halo | 0.44.0 off | 56.05 | 56.08 | 200/200 |
+| strix-halo | 0.45.0 off | 62.56 | 62.66 | 200/200 |
+| strix-halo | 0.45.0 DFlash2 | 145.55 | 158.65 | 200/200 |
+| strix-halo | 0.45.0 MTP | 143.29 | 143.68 | 200/200 |
+
+DFlash2 uses the [Q4_K_M drafter](https://huggingface.co/gufo-org/Qwen4-35B-A3B-DFlash2-GGUF/tree/66d7eb473e4a26ce6331e7cf78a2551b439e341a). Qwen4 MTP uses the embedded draft. Nano uses temperature 1, top_p 1, min_p 0.005 and low effort. The Unbound MXFP4 draft failed to load in Gufo because the indexer tensor uses BF16 instead of F32. The matching [Q8_0 Nano draft](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/tree/230bd63684ec5070de38c6feecec8ce2767de429) loaded successfully. Stable 0.45.0 streamed experts from disk even with `--stream-experts=false`. The development build [696492c](https://github.com/gufo-org/gufo/commit/696492c499efeea4ade820cc276552f2706f634d) included the [memory detection fix](https://github.com/gufo-org/gufo/pull/2531) and kept Nano resident. The machine reserves 96 GiB of GPU memory. Engine labels reflect observed behavior. The stable streamed MTP score used one valid decode sample out of two. Both development samples were valid. The development build used the local ROCm toolchain, which also differs from the release build.
+
+**Compatibility on 696492c.** The [OpenUncensored Q4_K_M](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/tree/81a0b3d826fcfb27cdc3a04ee91df94218a451d7) load failed on Q4_K token embeddings. The [Rebel Think Q4_K_M](https://huggingface.co/richardyoung/Qwen4-35B-A3B-Rebel-Think-GGUF/tree/54111052dcad46398a20744d3238866e93695850) header showed the same unsupported format. Only its header was checked. Dealignai Q4_K_M failed on Q5_1 per-layer embeddings. All three are excluded from speed comparisons.
+
+### Hermes tool check
+
+[Hermes Agent 9365f4c0](https://github.com/NousResearch/hermes-agent/tree/9365f4c0) used a local OpenAI-compatible endpoint and one simulated status tool. Passing requires one correctly addressed call and the expected uptime in the answer. Each row is a single short conversation with the declared context limit. No live host was queried. A first harness run without the tool on the allowlist was discarded and rerun after registration.
+
+{table('gufo-hermes','Model|Build|Draft|Experts|Context|Calls|Pass (1=yes)|Seconds','model build draft experts context calls passed seconds')}
+
+**Long-context check on strix-halo.** Qwen4 35B with Gufo 0.45.0 DFlash2 passed one additional Hermes test in 65.703 seconds. With compaction disabled, the first request contained 246,928 tokens. The agent used the host name given before 245,760 repetitions of a padding token to call the mock tool once. The follow-up had 247,000 tokens, including 246,981 cached tokens, and returned the expected 73 hours. This checks retrieval across synthetic padding. Accuracy on large codebases remains unmeasured.
+
 ## Likely matches
 
 These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.

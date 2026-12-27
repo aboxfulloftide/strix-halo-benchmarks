@@ -1,0 +1,10 @@
+machine,model,build,draft,experts,context,calls,passed,seconds
+strix-halo,nemo,0.44.0,off,auto,262144,1,1,3.062
+strix-halo,nemo,0.45.0,mtp,streamed,262144,1,1,7.67
+strix-halo,nemo,0.45.0,off,streamed,262144,1,1,7.7
+strix-halo,nemo,0.45.0,off,auto,262144,1,1,8.091
+strix-halo,nemo,dev-696492c,mtp,resident,262144,1,1,1.887
+strix-halo,q4,0.44.0,off,auto,262144,1,1,1.916
+strix-halo,q4,0.45.0,dflash2,auto,262144,1,1,1.121
+strix-halo,q4,0.45.0,mtp,auto,262144,1,1,1.213
+strix-halo,q4,0.45.0,off,auto,262144,1,1,1.501

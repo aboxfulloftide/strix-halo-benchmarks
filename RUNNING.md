@@ -102,3 +102,37 @@ python3 bench.py --machine strix-halo --engine maya --version 1.2.42 \
 - The report groups by protocol, case fingerprint, suite, weights, context, repeat count and explicit sampling overrides. Within a group it separates machines, engines, versions and GPUs used. Settings outside the API, actual weights and GPU placement cannot be verified by a model alias. Use different weights labels if the underlying artifacts or adapters differ.
 - The fixed CSV archive and portable run files use the same machine IDs. Eight historical references have matching conditions recorded for automatic comparison. The rest remain in the historical tables. Only submitted results are shown. The report never estimates the second machine's scores.
 - Public labels are saved exactly as entered. Never use personal or network identifiers. API model IDs, API keys, paths, responses and generated code are omitted from new result files. Review every diff. Keep the archive and software under version control, and keep private configuration outside the repository.
+
+## Repeating the Gufo 256K comparison
+
+Use Gufo 0.44.0 or 0.45.0 with the first Qwen4 35B UD-Q4_K_XL shard in `MODEL` and the Q4_K_M DFlash2 GGUF in `DRAFT`. Use loopback on the inference machine and one session.
+
+```bash
+gufo serve llm --model "$MODEL" --served-model-name q4 --host 127.0.0.1 --port 8080 \
+  --context 262144 --think off --speculative dflash2 --dflash-model "$DRAFT"
+```
+
+In a second terminal run the two suites. The second command executes generated Python in the isolated Linux test fixture.
+
+```bash
+opts=(--machine strix-halo --weights Qwen4-35B-UD-Q4_K_XL --gpus 1 --context 262144 --engine gufo-dflash2 --version 0.45.0)
+python3 bench.py "${opts[@]}" --suite core
+python3 bench.py "${opts[@]}" --suite coding --sampling greedy --effort omit --allow-sandboxed-code
+```
+
+For embedded MTP replace the speculative and draft options with `--speculative mtp`. For the baseline use `--speculative off`. Change the engine label and version to match. Stop the current server before each switch.
+
+For Nano set MODEL to the first NemoChonk Nano Preview UD-Q4_K_XL shard and DRAFT to the corresponding Q8_0 MTP file. Use the following launch and then run the benchmark in a second terminal.
+
+```bash
+gufo serve llm --model "$MODEL" --served-model-name nemo --host 127.0.0.1 --port 8080 \
+  --context 262144 --think off --speculative mtp --mtp-model "$DRAFT" \
+  --stream-experts=false --temperature 1.0 --top-p 1.0 --min-p 0.005
+```
+
+```bash
+python3 bench.py --machine strix-halo --weights NemoChonk-Nano-95B-UD-Q4_K_XL \
+  --context 262144 --engine gufo-resident-mtp --version dev-696492c --gpus 1 --suite nano
+```
+
+Check startup logs for streamed experts and use the actual engine label and build. On 0.45.0 the log showed disk streaming even when explicitly disabled. The Nano baseline omitted both draft and streaming options and used `--speculative off`. Hermes was a separate integration check with a mock tool, independent of the portable benchmark suites.

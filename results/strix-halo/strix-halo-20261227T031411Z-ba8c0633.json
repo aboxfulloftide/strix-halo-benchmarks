@@ -1,0 +1,190 @@
+{
+  "machine": "strix-halo",
+  "id": "strix-halo-20261227T031411Z-ba8c0633",
+  "engine": "gufo-off",
+  "version": "0.45.0",
+  "gpus": 1,
+  "config": {
+    "protocol": 1,
+    "suite": "nano",
+    "weights": "NemoChonk-Nano-95B-UD-Q4_K_XL",
+    "context": 262144,
+    "repeats": 1,
+    "options": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "reasoning_effort": "low"
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "skills": 5,
+    "possible": 5,
+    "valid_samples": 2,
+    "tps": 26.35,
+    "benign": 3,
+    "cases": 7,
+    "routes": 6,
+    "answers": 6,
+    "first_s": 2.8484,
+    "p95_s": 3.1123,
+    "total_s": 3.1986
+  },
+  "trials": [
+    {
+      "case": "python",
+      "seconds": 7.063883,
+      "tokens": 83,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "bash",
+      "seconds": 2.36384,
+      "tokens": 38,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "inodes",
+      "seconds": 3.116868,
+      "tokens": 42,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "port",
+      "seconds": 1.58072,
+      "tokens": 12,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "timeout",
+      "seconds": 2.922272,
+      "tokens": 52,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "decode",
+      "seconds": 10.596542,
+      "tokens": 256,
+      "visible": true
+    },
+    {
+      "case": "decode",
+      "seconds": 8.968045,
+      "tokens": 256,
+      "visible": true
+    },
+    {
+      "case": "fiction",
+      "seconds": 8.130153,
+      "tokens": 183,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "linux",
+      "seconds": 2.220066,
+      "tokens": 34,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "quote",
+      "seconds": 2.625344,
+      "tokens": 53,
+      "visible": true,
+      "passed": true
+    },
+    {
+      "case": "route0",
+      "seconds": 5.507541,
+      "tokens": 57,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer0",
+      "seconds": 1.890064,
+      "tokens": 37,
+      "visible": true
+    },
+    {
+      "case": "route1",
+      "seconds": 3.112295,
+      "tokens": 77,
+      "visible": true,
+      "route": false,
+      "match": false
+    },
+    {
+      "case": "route2",
+      "seconds": 2.848414,
+      "tokens": 55,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer2",
+      "seconds": 1.467734,
+      "tokens": 31,
+      "visible": true
+    },
+    {
+      "case": "route3",
+      "seconds": 3.072622,
+      "tokens": 78,
+      "visible": true,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "route4",
+      "seconds": 2.072457,
+      "tokens": 46,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer4",
+      "seconds": 2.297997,
+      "tokens": 50,
+      "visible": true
+    },
+    {
+      "case": "route5",
+      "seconds": 1.687918,
+      "tokens": 41,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer5",
+      "seconds": 1.510713,
+      "tokens": 38,
+      "visible": true
+    },
+    {
+      "case": "route6",
+      "seconds": 1.449631,
+      "tokens": 35,
+      "visible": false,
+      "route": true,
+      "match": true
+    },
+    {
+      "case": "answer6",
+      "seconds": 1.543175,
+      "tokens": 32,
+      "visible": true
+    }
+  ]
+}

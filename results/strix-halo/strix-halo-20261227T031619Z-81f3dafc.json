@@ -1,0 +1,40 @@
+{
+  "machine": "strix-halo",
+  "id": "strix-halo-20261227T031619Z-81f3dafc",
+  "engine": "gufo-off",
+  "version": "0.45.0",
+  "gpus": 1,
+  "config": {
+    "protocol": 1,
+    "suite": "coding",
+    "weights": "Qwen4-35B-UD-Q4_K_XL",
+    "context": 262144,
+    "repeats": 1,
+    "options": {
+      "temperature": 0
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "monitor": 100,
+    "logs": 100
+  },
+  "trials": [
+    {
+      "case": "monitor",
+      "seconds": 4.283729,
+      "tokens": 268,
+      "visible": true,
+      "passed": 100,
+      "tps": 62.56
+    },
+    {
+      "case": "logs",
+      "seconds": 2.776702,
+      "tokens": 174,
+      "visible": true,
+      "passed": 100,
+      "tps": 62.66
+    }
+  ]
+}
