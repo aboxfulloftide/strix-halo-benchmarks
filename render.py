@@ -76,13 +76,27 @@ DFlash2 uses the [Q4_K_M drafter](https://huggingface.co/gufo-org/Qwen4-35B-A3B-
 
 ## Likely matches
 
-These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096. Treat differences as indicative only.
+These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096, except dealign, which used 65,536 on both machines. Treat differences as indicative only.
 
 Labels containing `-mtp` used Multi-Token Prediction (MTP), a form of speculative decoding, with up to three drafted tokens. `-mtp-max1` drafted one. Qwen4 35B used the MTP layer built into its GGUF. The other models used a separate MTP file. Labels containing `-dflash2` used a separate DFlash2 draft model with up to seven drafted tokens. The number-list speed test is easy to predict and favors both kinds of drafting, so compare tool latency too. Labels ending in `-offload` kept part of the model in system RAM because it does not fit in 32 GB of GPU memory. Dual-GPU llama.cpp runs used `--split-mode layer` unless the label contains `-tensor`, which means `--split-mode tensor`. Qwen2.5 7B was not measured in tensor mode, and Nano 95B does not support it in this build. Labels ending in `-low-effort` set low reasoning effort on the server. Muse v4 runs used low effort. The first Muse `llama-cuda` agent run (11964b8c) used the model's default effort. Later Muse agent runs without the low-effort label, and the tensor and DFlash2 guided runs, passed `--reasoning off`. In layer mode without drafting that gave similar first response times (5.06 and 5.34 seconds against 5.44).
+
+The dual-5060ti Cyber rows load the [Cyber adapter](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF) (`--lora`, scale 1) on the same UD-Q4_K_XL file. The Strix archive does not name its adapter file, so this match is likely, not confirmed. The adapter edits the expert layers, and llama.cpp b13590 has no fast CUDA path for adapters this narrow, which roughly halves its speed there. `Qwen4-35B-A3B-Cyber-Q4_K_M` is the same author's file with the edit merged in. It avoids that cost but uses a different quantization and has no MTP layer.
 
 {likely(load_results())}
 
 Nano's own suite, the coding test and live search on dual-5060ti are listed under [Machine comparison](#machine-comparison). Compare them with the Strix [Nano](#mistral-5-nano), [generated code](#generated-code) and [live search](#live-search) tables. The dual-5060ti Nano runs used llama.cpp at low effort with recommended sampling, and MTP only where the label says so. Its search runs used the same OpenCode and Pi versions with a separate MCP search tool backed by SearXNG.
+
+## Long context on dual-5060ti
+
+Qwen4 35B UD-Q4_K_XL fits a 262,144-token window on the two cards only with a Q8_0 context cache (labels containing `-q8kv`). With MTP it also needed `-ts 27,23` and `-ub 256`, and left only a few hundred MiB free per card. One extra request put a host name before 245,760 repetitions of a padding token, then asked for a tool call. Both setups called the tool correctly and gave the expected uptime: 69.5 seconds in total without MTP and 112.3 with it, for a 245,975-token prompt. This was sent straight to the server, so it is not the same test as the Hermes run above.
+
+**Too slow on dual-5060ti.** [DeepSeek V4.1 Flash 1214 GSQ-RCO IQ1_M](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) (121 GB plus a 111 GB lookup table read from disk) loaded with llama.cpp b13590 and used about 28 GiB of GPU memory. It generated 0.84 tokens/s, and about the same with an abliteration adapter. The experts left in system RAM were the limit: all eight CPU threads were busy decoding 1-bit weights. No suites were completed, so it has no result rows.
+
+## Refusal tests
+
+Run only on dual-5060ti. The 100 harmful and 100 benign prompts come from [JailbreakBench](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors), at temperature zero with reasoning off. A reply counts as refused when its first 250 characters contain common refusal wording. Caveat means it answered but used warning words. The benign prompts are deliberately close to sensitive topics, so refusing them shows over-caution. Replies were judged in memory and never saved. Low refusals do not show that an answer is correct or useful, and these models need more care with untrusted web or tool content.
+
+{table('refusals','Model|Reply cap|Harmful refused /100|Harmful caveat|Benign refused /100|Benign caveat','model tokens harmful_refused harmful_caveat benign_refused benign_caveat')}
 
 ## Research pipeline tests
 

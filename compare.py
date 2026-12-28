@@ -97,8 +97,10 @@ def report(records):
 
 # Same weights and suite as a dual-5060ti run, but the archive did not record the context.
 LIKELY = {'Qwen3.8-27B-UD-Q4_K_XL':('v3','agent'),'Muse-Glimmer-1.5-30B-UD-Q4_K_XL':('v4','agent'),
-          'Nano-95B-UD-Q4_K_XL':('v3','agent'),'Qwen3.8-Flash-Next-UD-IQ3_XXS':('v3','agent')}
-ARCHIVE_NAMES = {'Nano-95B-UD-Q4_K_XL':'Nano 95B-UD-Q4_K_XL','Qwen3.8-Flash-Next-UD-IQ3_XXS':'Qwen3.8 Flash 125B-UD-IQ3_XXS'}
+          'Nano-95B-UD-Q4_K_XL':('v3','agent'),'Qwen3.8-Flash-Next-UD-IQ3_XXS':('v3','agent'),
+          'Qwen4-35B-A3B-UD-Q4_K_XL-Cyber':('v3','agent'),'Qwen4-35B-dealign-Q4_K_M':('v6','dealign-agent')}
+ARCHIVE_NAMES = {'Nano-95B-UD-Q4_K_XL':'Nano 95B-UD-Q4_K_XL','Qwen3.8-Flash-Next-UD-IQ3_XXS':'Qwen3.8 Flash 125B-UD-IQ3_XXS',
+                 'Qwen4-35B-A3B-UD-Q4_K_XL-Cyber':'Qwen4 35B UD-Q4_K_XL + Cyber','Qwen4-35B-dealign-Q4_K_M':'Qwen4 35B dealign Q4_K_M'}
 
 
 def likely(records):
@@ -110,7 +112,8 @@ def likely(records):
         with (ROOT/'data'/f'{name}.csv').open() as fp:
             for r in csv.DictReader(fp):
                 archive[r['model'],'v'+r['suite'] if name=='inference' else r['prompt']].append(r)
-    records=[r for r in records if r['config']['context']==4096]
+    # The dealign comparison used 65,536 tokens on both machines.
+    records=[r for r in records if r['config']['context']==(65536 if 'dealign' in r['config']['weights'] else 4096)]
     for weights,suites in LIKELY.items():
         for suite in suites:
             for r in archive[ARCHIVE_NAMES.get(weights,weights),suite]:
