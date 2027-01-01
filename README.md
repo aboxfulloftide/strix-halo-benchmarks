@@ -86,12 +86,13 @@ Each row summarizes one configuration. Workload notes and rates can come from di
 | Model · weights | Engine | GPUs | PP512 | TP128 | PP4K | PP64K | PP256K | HTTP | Local use and observations |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Agnes-3.1-Flash-Q4_K_M | llama-cuda-offload | 2 | — | — | — | — | — | 57.28 | Guided 100/140 · 0.70 s first · Skills 5/5 |
-| gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | 3981.15 | 98.78 | — | — | — | 95.82 | Guided 120/140 · 0.36 s first · Tools 7/7 · 1.88 s first |
+| gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | 3981.15 | 98.78 | 2203.45 | — | — | 95.82 | Guided 120/140 · 0.36 s first · Tools 7/7 · 1.88 s first |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 2 | — | — | — | 4015.71 | 1916.61 | — | Prompt lengths 65536, 262144 |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda-mtp | 1 | — | — | — | — | — | 183.99 | Fast tools on one card · 120/140 guided answers in 0.21 s to first response |
 | gpt-oss-20b-mxfp4 | llama-cuda | 1 | — | — | — | — | — | — | Research pipeline |
 | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | — | — | — | — | — | — | Research pipeline |
 | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda-low-effort | 1 | — | — | — | — | — | 79.04 | Guided 100/140 · 0.92 s first · Tools 6/7 · 1.08 s first |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 1 | — | — | 1020.86 | — | — | — | Prompt lengths 4096, 16384 |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | 1191.87 | 26.41 | — | 1880.40 | 1437.02 | 25.94 | Guided 100/140 · 7.22 s first · Tools 6/7 · 5.06 s first |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda-dflash2 | 2 | — | — | — | — | — | 83.36 | Layer split · 100/140 guided answers. Tensor split crashed. |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda-dflash2-low-effort | 2 | — | — | — | — | — | — | Short tools · 6/7 answers in 0.80 s to first response |
@@ -260,4 +261,6 @@ Each run links to its samples and settings. PP-only runs can test any requested 
 | dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | PP65536 2539.35 · PP262144 failed | [a8d1edac](results/dual-5060ti/dual-5060ti-20270101T124534Z-a8d1edac.json) |
 | dual-5060ti | Qwen4-35B-A3B-Cyber-Q4_K_M | llama-cuda | 2 | PP65536 2243.42 · PP262144 2449.99 | [7f7d694f](results/dual-5060ti/dual-5060ti-20270101T124650Z-7f7d694f.json) |
 | dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | PP65536 1880.4 · PP262144 1437.02 | [3e966e1c](results/dual-5060ti/dual-5060ti-20270101T124926Z-3e966e1c.json) |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | PP4096 2203.45 · PP16384 2425.52 · PP32768 2610.09 | [137caf59](results/dual-5060ti/dual-5060ti-20270101T132108Z-137caf59.json) |
+| dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 1 | PP4096 1020.86 · PP16384 1025.98 | [58c2c638](results/dual-5060ti/dual-5060ti-20270101T132144Z-58c2c638.json) |
 | strix-halo | Qwen3.5-0.8B-Q4_K_M | llama-cpu | 0 | PP8192 1495.3 · PP12288 1329.36 · PP16384 1288.1 · PP24576 1078.57 | [2c56cd4b](results/strix-halo/strix-halo-20270101T030638Z-2c56cd4b.json) |

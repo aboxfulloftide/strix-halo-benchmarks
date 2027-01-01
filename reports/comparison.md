@@ -505,6 +505,22 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 81.43 tok/s, 3/5 skills | [eacc449b](../results/dual-5060ti/dual-5060ti-20261228T012844Z-eacc449b.json), [60157639](../results/dual-5060ti/dual-5060ti-20261228T012910Z-60157639.json), [cecc000d](../results/dual-5060ti/dual-5060ti-20261228T012928Z-cecc000d.json) |
 
+### gemma-4-26B-A4B-it-UD-IQ4_XS · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [4096, 16384, 32768], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | PP4096 2203.45 tok/s, PP16384 2425.52 tok/s, PP32768 2610.09 tok/s | [137caf59](../results/dual-5060ti/dual-5060ti-20270101T132108Z-137caf59.json) |
+
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [4096, 16384], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 1 | PP4096 1020.86 tok/s, PP16384 1025.98 tok/s | [58c2c638](../results/dual-5060ti/dual-5060ti-20270101T132144Z-58c2c638.json) |
+
 ### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · pp · native · ×1
 
 Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [65536, 262144], "repack": true, "repetitions": 1, "warmup": false}`

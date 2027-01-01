@@ -1,0 +1,65 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20270101T132108Z-137caf59",
+  "engine": "llama-cuda",
+  "version": "b13590",
+  "gpus": 1,
+  "config": {
+    "protocol": 1,
+    "suite": "pp",
+    "weights": "gemma-4-26B-A4B-it-UD-IQ4_XS",
+    "context": null,
+    "repeats": 1,
+    "options": {
+      "prompt_tokens": [
+        4096,
+        16384,
+        32768
+      ],
+      "repetitions": 1,
+      "flash_attention": true,
+      "host_ple": false,
+      "kv": "f16",
+      "repack": true,
+      "warmup": false
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "pp4096": 2203.45,
+    "pp16384": 2425.52,
+    "pp32768": 2610.09
+  },
+  "trials": [
+    {
+      "case": "pp4096",
+      "samples": [
+        2203.45
+      ],
+      "seconds": 1.858901,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 8
+    },
+    {
+      "case": "pp16384",
+      "samples": [
+        2425.52
+      ],
+      "seconds": 6.754851,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 8
+    },
+    {
+      "case": "pp32768",
+      "samples": [
+        2610.09
+      ],
+      "seconds": 12.554333,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 8
+    }
+  ]
+}
