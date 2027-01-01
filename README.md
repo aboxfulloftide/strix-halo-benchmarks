@@ -85,6 +85,7 @@ Each row summarizes one configuration. Workload notes and rates can come from di
 
 | Model · weights | Engine | GPUs | PP512 | TP128 | PP4K | PP64K | PP256K | HTTP | Local use and observations |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Agnes-3.1-Flash-Q4_K_M | llama-cuda-offload | 2 | — | — | — | — | — | 57.28 | Guided 100/140 · 0.70 s first · Skills 5/5 |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | 3981.15 | 98.78 | — | — | — | 95.82 | Guided 120/140 · 0.36 s first · Tools 7/7 · 1.88 s first |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda-mtp | 1 | — | — | — | — | — | 183.99 | Fast tools on one card · 120/140 guided answers in 0.21 s to first response |
 | gpt-oss-20b-mxfp4 | llama-cuda | 1 | — | — | — | — | — | — | Research pipeline |

@@ -270,6 +270,14 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | dual-5060ti | llama-cuda | b13590 | 1 | 7/7 answers, 1.8794 s first | [1ab363d5](../results/dual-5060ti/dual-5060ti-20261226T031512Z-1ab363d5.json) |
 | dual-5060ti | llama-cuda-mtp | b13590 | 1 | 7/7 answers, 0.2073 s first | [47b80374](../results/dual-5060ti/dual-5060ti-20261226T071835Z-47b80374.json) |
 
+### Agnes-3.1-Flash-Q4_K_M · v3 · 4096 · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | unspecified | 2 | 57.28 tok/s, 5/5 skills | [60ab6bba](../results/dual-5060ti/dual-5060ti-20270101T031201Z-60ab6bba.json), [49642f66](../results/dual-5060ti/dual-5060ti-20270101T031211Z-49642f66.json), [25612ba4](../results/dual-5060ti/dual-5060ti-20270101T031221Z-25612ba4.json) |
+
 ### Inkling-2-Mini-GSQ-RCO-IQ3_S · v3 · 4096 · ×1
 
 Protocol 1 · cases `985a47d247` · overrides `{}`
@@ -393,6 +401,14 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | dual-5060ti | llama-cuda | b13590 | 2 | 25.94 tok/s, 5/5 skills | [1697b43c](../results/dual-5060ti/dual-5060ti-20261226T163028Z-1697b43c.json), [768149c8](../results/dual-5060ti/dual-5060ti-20261227T014733Z-768149c8.json), [16081afd](../results/dual-5060ti/dual-5060ti-20261227T014832Z-16081afd.json), [e18c6dad](../results/dual-5060ti/dual-5060ti-20261227T045143Z-e18c6dad.json) |
 | dual-5060ti | llama-cuda-dflash2 | b13590 | 2 | 110.7 tok/s, 5/5 skills | [3caeded6](../results/dual-5060ti/dual-5060ti-20261227T044931Z-3caeded6.json), [1177bd30](../results/dual-5060ti/dual-5060ti-20261227T044959Z-1177bd30.json), [aa286605](../results/dual-5060ti/dual-5060ti-20261227T045016Z-aa286605.json) |
 | dual-5060ti | llama-cuda-tensor | b13590 | 2 | 44.05 tok/s, 5/5 skills | [3b00d186](../results/dual-5060ti/dual-5060ti-20261227T014124Z-3b00d186.json), [46e9dfce](../results/dual-5060ti/dual-5060ti-20261227T014201Z-46e9dfce.json), [4091d985](../results/dual-5060ti/dual-5060ti-20261227T044836Z-4091d985.json) |
+
+### Agnes-3.1-Flash-Q4_K_M · guided · 4096 · ×20
+
+Protocol 1 · cases `985a47d247` · overrides `{}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda-offload | unspecified | 2 | 100/140 answers, 0.6986 s first | [6f234f46](../results/dual-5060ti/dual-5060ti-20270101T031248Z-6f234f46.json) |
 
 ### Inkling-2-Mini-GSQ-RCO-IQ3_S · guided · 4096 · ×20
 
