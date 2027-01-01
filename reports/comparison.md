@@ -505,6 +505,38 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 81.43 tok/s, 3/5 skills | [eacc449b](../results/dual-5060ti/dual-5060ti-20261228T012844Z-eacc449b.json), [60157639](../results/dual-5060ti/dual-5060ti-20261228T012910Z-60157639.json), [cecc000d](../results/dual-5060ti/dual-5060ti-20261228T012928Z-cecc000d.json) |
 
+### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [65536, 262144], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP65536 1880.4 tok/s, PP262144 1437.02 tok/s | [3e966e1c](../results/dual-5060ti/dual-5060ti-20270101T124926Z-3e966e1c.json) |
+
+### Qwen4-35B-A3B-Cyber-Q4_K_M · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [65536, 262144], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP65536 2243.42 tok/s, PP262144 2449.99 tok/s | [7f7d694f](../results/dual-5060ti/dual-5060ti-20270101T124650Z-7f7d694f.json) |
+
+### Qwen4-35B-A3B-UD-Q4_K_XL · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [65536, 262144], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP65536 2539.35 tok/s | [a8d1edac](../results/dual-5060ti/dual-5060ti-20270101T124534Z-a8d1edac.json) |
+
+### gemma-4-26B-A4B-it-UD-IQ4_XS · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [65536, 262144], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| dual-5060ti | llama-cuda | b13590 | 2 | PP65536 4015.71 tok/s, PP262144 1916.61 tok/s | [abdae06e](../results/dual-5060ti/dual-5060ti-20270101T124252Z-abdae06e.json) |
+
 ### Qwen3.5-0.8B-Q4_K_M · pp · native · ×1
 
 Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [8192, 12288, 16384, 24576], "repack": true, "repetitions": 1, "warmup": false}`

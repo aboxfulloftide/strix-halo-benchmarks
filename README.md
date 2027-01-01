@@ -87,11 +87,12 @@ Each row summarizes one configuration. Workload notes and rates can come from di
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Agnes-3.1-Flash-Q4_K_M | llama-cuda-offload | 2 | — | — | — | — | — | 57.28 | Guided 100/140 · 0.70 s first · Skills 5/5 |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 1 | 3981.15 | 98.78 | — | — | — | 95.82 | Guided 120/140 · 0.36 s first · Tools 7/7 · 1.88 s first |
+| gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 2 | — | — | — | 4015.71 | 1916.61 | — | Prompt lengths 65536, 262144 |
 | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda-mtp | 1 | — | — | — | — | — | 183.99 | Fast tools on one card · 120/140 guided answers in 0.21 s to first response |
 | gpt-oss-20b-mxfp4 | llama-cuda | 1 | — | — | — | — | — | — | Research pipeline |
 | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda | 1 | — | — | — | — | — | — | Research pipeline |
 | Inkling-2-Mini-GSQ-RCO-IQ3_S | llama-cuda-low-effort | 1 | — | — | — | — | — | 79.04 | Guided 100/140 · 0.92 s first · Tools 6/7 · 1.08 s first |
-| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | 1191.87 | 26.41 | — | — | — | 25.94 | Guided 100/140 · 7.22 s first · Tools 6/7 · 5.06 s first |
+| Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | 1191.87 | 26.41 | — | 1880.40 | 1437.02 | 25.94 | Guided 100/140 · 7.22 s first · Tools 6/7 · 5.06 s first |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda-dflash2 | 2 | — | — | — | — | — | 83.36 | Layer split · 100/140 guided answers. Tensor split crashed. |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda-dflash2-low-effort | 2 | — | — | — | — | — | — | Short tools · 6/7 answers in 0.80 s to first response |
 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda-low-effort | 2 | — | — | — | — | — | — | Tools 6/7 · 2.97 s first |
@@ -112,8 +113,8 @@ Each row summarizes one configuration. Workload notes and rates can come from di
 | Qwen3.8-Flash-Next-UD-IQ3_XXS | llama-cuda-offload | 2 | 294.32 | 28.80 | — | — | — | 25.22 | Tools 7/7 · 1.56 s first · Skills 5/5 |
 | Qwen3.8-Flash-Next-UD-IQ3_XXS | llama-cuda-offload-mtp | 2 | — | — | — | — | — | 35.35 | Tools 7/7 · 1.46 s first · Skills 5/5 |
 | Qwen3.8-Flash-Next-UD-IQ3_XXS | llama-cuda-tensor-offload | 2 | — | — | — | — | — | 22.44 | Tools 6/7 · 1.92 s first · Skills 5/5 |
-| Qwen4-35B-A3B-Cyber-Q4_K_M | llama-cuda | 2 | — | — | — | — | — | 77.47 | Authorized security work · merged weights and 6/7 tool answers |
-| Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | 2481.36 | 85.56 | — | — | — | 82.46 | Guided 120/140 · 0.49 s first · Tools 6/7 · 0.48 s first |
+| Qwen4-35B-A3B-Cyber-Q4_K_M | llama-cuda | 2 | — | — | — | 2243.42 | 2449.99 | 77.47 | Authorized security work · merged weights and 6/7 tool answers |
+| Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | 2481.36 | 85.56 | — | 2539.35 | — | 82.46 | Guided 120/140 · 0.49 s first · Tools 6/7 · 0.48 s first |
 | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda-mtp | 2 | — | — | — | — | — | 143.39 | Short tools · layer split gave 120/140 guided answers in 0.37 s to first response |
 | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda-mtp-q8kv | 2 | — | — | — | — | — | 132.46 | 256K coding · 200/200 checks. Little VRAM headroom. |
 | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda-q8kv | 2 | — | — | — | — | — | 76.92 | Long retrieval · 245975-token tool test passed in 69.5 s |
@@ -255,4 +256,8 @@ Each run links to its samples and settings. PP-only runs can test any requested 
 | dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda-tensor | 2 | PP512 2019.99 · TG128 94.15 | [533ce461](results/dual-5060ti/dual-5060ti-20261227T015314Z-533ce461.json) |
 | dual-5060ti | Nano-95B-UD-Q4_K_XL | llama-cuda-offload | 2 | PP512 258.16 · TG128 33.63 | [ce9033b0](results/dual-5060ti/dual-5060ti-20261228T012948Z-ce9033b0.json) |
 | dual-5060ti | Qwen3.8-Flash-Next-UD-IQ3_XXS | llama-cuda-offload | 2 | PP512 294.32 · TG128 28.8 | [14196b85](results/dual-5060ti/dual-5060ti-20261228T013052Z-14196b85.json) |
+| dual-5060ti | gemma-4-26B-A4B-it-UD-IQ4_XS | llama-cuda | 2 | PP65536 4015.71 · PP262144 1916.61 | [abdae06e](results/dual-5060ti/dual-5060ti-20270101T124252Z-abdae06e.json) |
+| dual-5060ti | Qwen4-35B-A3B-UD-Q4_K_XL | llama-cuda | 2 | PP65536 2539.35 · PP262144 failed | [a8d1edac](results/dual-5060ti/dual-5060ti-20270101T124534Z-a8d1edac.json) |
+| dual-5060ti | Qwen4-35B-A3B-Cyber-Q4_K_M | llama-cuda | 2 | PP65536 2243.42 · PP262144 2449.99 | [7f7d694f](results/dual-5060ti/dual-5060ti-20270101T124650Z-7f7d694f.json) |
+| dual-5060ti | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | llama-cuda | 2 | PP65536 1880.4 · PP262144 1437.02 | [3e966e1c](results/dual-5060ti/dual-5060ti-20270101T124926Z-3e966e1c.json) |
 | strix-halo | Qwen3.5-0.8B-Q4_K_M | llama-cpu | 0 | PP8192 1495.3 · PP12288 1329.36 · PP16384 1288.1 · PP24576 1078.57 | [2c56cd4b](results/strix-halo/strix-halo-20270101T030638Z-2c56cd4b.json) |

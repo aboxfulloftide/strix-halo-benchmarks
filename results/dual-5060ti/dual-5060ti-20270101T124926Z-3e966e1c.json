@@ -1,0 +1,53 @@
+{
+  "machine": "dual-5060ti",
+  "id": "dual-5060ti-20270101T124926Z-3e966e1c",
+  "engine": "llama-cuda",
+  "version": "b13590",
+  "gpus": 2,
+  "config": {
+    "protocol": 1,
+    "suite": "pp",
+    "weights": "Muse-Glimmer-1.5-30B-UD-Q4_K_XL",
+    "context": null,
+    "repeats": 1,
+    "options": {
+      "prompt_tokens": [
+        65536,
+        262144
+      ],
+      "repetitions": 1,
+      "flash_attention": true,
+      "host_ple": false,
+      "kv": "f16",
+      "repack": true,
+      "warmup": false
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "pp65536": 1880.4,
+    "pp262144": 1437.02
+  },
+  "trials": [
+    {
+      "case": "pp65536",
+      "samples": [
+        1880.4
+      ],
+      "seconds": 34.852121,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 8
+    },
+    {
+      "case": "pp262144",
+      "samples": [
+        1437.02
+      ],
+      "seconds": 182.422337,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 8
+    }
+  ]
+}
