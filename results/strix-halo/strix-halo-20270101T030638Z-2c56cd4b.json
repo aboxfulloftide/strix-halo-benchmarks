@@ -1,0 +1,77 @@
+{
+  "machine": "strix-halo",
+  "id": "strix-halo-20270101T030638Z-2c56cd4b",
+  "engine": "llama-cpu",
+  "version": "b13590",
+  "gpus": 0,
+  "config": {
+    "protocol": 1,
+    "suite": "pp",
+    "weights": "Qwen3.5-0.8B-Q4_K_M",
+    "context": null,
+    "repeats": 1,
+    "options": {
+      "prompt_tokens": [
+        8192,
+        12288,
+        16384,
+        24576
+      ],
+      "repetitions": 1,
+      "flash_attention": true,
+      "host_ple": false,
+      "kv": "f16",
+      "repack": true,
+      "warmup": false
+    },
+    "cases_sha256": "985a47d247bbd36451a87af7c22fededbb52ac8508e980ed6d1b25609dc3ecb8"
+  },
+  "metrics": {
+    "pp8192": 1495.3,
+    "pp12288": 1329.36,
+    "pp16384": 1288.1,
+    "pp24576": 1078.57
+  },
+  "trials": [
+    {
+      "case": "pp8192",
+      "samples": [
+        1495.3
+      ],
+      "seconds": 5.478503,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 16
+    },
+    {
+      "case": "pp12288",
+      "samples": [
+        1329.36
+      ],
+      "seconds": 9.243543,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 16
+    },
+    {
+      "case": "pp16384",
+      "samples": [
+        1288.1
+      ],
+      "seconds": 12.719556,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 16
+    },
+    {
+      "case": "pp24576",
+      "samples": [
+        1078.57
+      ],
+      "seconds": 22.785773,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 16
+    }
+  ]
+}

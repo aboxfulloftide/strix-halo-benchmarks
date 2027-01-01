@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 CASES = json.loads((ROOT/'cases.json').read_text())
 MACHINES = ('strix-halo', 'dual-5060ti')
 SUITES = ('core', 'agent', 'early-agent', 'guided', 'dealign-agent', 'nano', 'coding',
-          'synthetic', 'search') + tuple('v'+k for k in CASES['suites'])
+          'synthetic', 'pp', 'search') + tuple('v'+k for k in CASES['suites'])
 RECOMMENDED = dict(temperature=1.0, top_p=1.0, min_p=0.005)
 
 
@@ -68,6 +68,47 @@ class Run:
                 self.options['ablate'] = args.ablate=='on'
         if args.suite=='dealign-agent':
             self.options = dict(temperature=0.7, **CASES['suites']['6']['sampling'])
+        if args.suite=='pp':
+            self.options = dict(prompt_tokens=args.prompt_tokens, repetitions=args.pp_repeats,
+                                flash_attention=True, host_ple=args.host_ple, kv=args.kv,
+                                repack=not args.no_repack, warmup=False)
+
+    def prompt_processing(self):
+        """Measure each length independently, even above the GGUF training context."""
+        a = self.a
+        cmd = [a.bench_bin, '-m', a.gguf, '-ngl', '99' if a.gpus else '0',
+               '-n', '0', '-r', str(a.pp_repeats), '-fa', 'on', '--no-warmup', '-o', 'json',
+               '-ctk', a.kv, '-ctv', a.kv, '--progress']
+        if not a.gpus:
+            cmd += ['--device', 'none']
+        elif a.device:
+            cmd += ['--device', a.device]
+        if a.host_ple:
+            cmd += ['-ot', 'per_layer_token_embd.weight=CPU']
+        if a.no_repack:
+            cmd += ['--repack', '0', '-lm', 'mmap']
+        metrics = {}
+        for n in a.prompt_tokens:
+            key = f'pp{n}'
+            print(f'Running {key}', flush=True)
+            p = subprocess.run(cmd+['-p', str(n)], capture_output=True)
+            if p.returncode:
+                self.trials.append(dict(case=key, exit_code=p.returncode))
+                print(f'{key} failed with exit code {p.returncode}', file=sys.stderr)
+                continue
+            r, = json.loads(p.stdout)
+            samples = list(map(float,r['samples_ts']))
+            if (r['n_prompt'],r['n_gen'],len(samples)) != (n,0,a.pp_repeats):
+                raise RuntimeError('Unexpected prompt length, generation or repetition count')
+            if not a.gpus and (r['n_gpu_layers'] or r['devices']!='none'):
+                raise RuntimeError('CPU-only placement was not confirmed')
+            rate = float(r['avg_ts'])
+            if not 0 < rate < float('inf') or not all(0 < x < float('inf') for x in samples):
+                raise RuntimeError('Invalid prompt rate')
+            metrics[key] = round(rate,2)
+            self.trials.append(dict(case=key,samples=samples,seconds=round(r['avg_ns']/1e9,6),
+                                    n_batch=r['n_batch'], n_ubatch=r['n_ubatch'], n_threads=r['n_threads']))
+        return metrics
 
     def ask(self, case, messages, limit, tools=None, **extra):
         payload = dict(model=self.a.model, messages=messages, stream=False,
@@ -197,6 +238,8 @@ class Run:
         suite = self.a.suite
         if suite=='coding':
             return self.coding()
+        if suite=='pp':
+            return self.prompt_processing()
         if suite=='synthetic':
             p = subprocess.run([self.a.bench_bin,'-m',self.a.gguf,'-ngl','99','-p','512',
                                 '-n','128','-r','3','-o','json'],capture_output=True,timeout=900,check=True)
@@ -260,6 +303,12 @@ def main():
     p.add_argument('--ablate',choices=['omit','on','off'],default='omit')
     p.add_argument('--gguf')
     p.add_argument('--bench-bin',default='llama-bench')
+    p.add_argument('--prompt-tokens',nargs='+',type=int,help='Prompt lengths for --suite pp')
+    p.add_argument('--pp-repeats',type=int,default=1)
+    p.add_argument('--device',type=label,help='llama-bench device, e.g. Vulkan0 or ROCm0')
+    p.add_argument('--host-ple',action='store_true',help='Keep per-layer token embeddings in host memory')
+    p.add_argument('--kv',choices=('f16','q8_0'),default='f16')
+    p.add_argument('--no-repack',action='store_true',help='Use mmap without weight repacking')
     p.add_argument('--harness',choices=['opencode','pi'])
     p.add_argument('--allow-sandboxed-code',action='store_true')
     args = p.parse_args()
@@ -285,7 +334,20 @@ def main():
         p.error('Coding requires --allow-sandboxed-code and working Linux bubblewrap.')
     if args.suite=='search' and not args.harness:
         p.error('Search requires --harness.')
-    if args.suite=='synthetic':
+    if args.suite=='pp':
+        if not args.gguf or not Path(args.gguf).is_file() or args.context is not None:
+            p.error('PP requires --gguf and no --context.')
+        if not args.gpus and args.device:
+            p.error('CPU runs select --device none automatically.')
+        if not 1 <= args.pp_repeats <= 1000:
+            p.error('Choose 1–1000 PP repetitions.')
+        if args.prompt_tokens is None:
+            args.prompt_tokens = [65536,262144] if args.gpus else [8192,12288,16384,24576]
+        if min(args.prompt_tokens)<1 or len(set(args.prompt_tokens))!=len(args.prompt_tokens):
+            p.error('Specify distinct positive prompt sizes.')
+    elif args.prompt_tokens or args.pp_repeats!=1 or args.device or args.host_ple or args.kv!='f16' or args.no_repack:
+        p.error('Prompt processing options require --suite pp.')
+    elif args.suite=='synthetic':
         if not args.gguf or not Path(args.gguf).is_file() or args.context or args.gpus==0:
             p.error('Synthetic requires a GPU, --gguf and no --context.')
     else:
@@ -318,6 +380,8 @@ def main():
         f.write(content+'\n')
     print(metrics)
     print('Saved',file.relative_to(ROOT))
+    if args.suite=='pp' and len(metrics)!=len(args.prompt_tokens):
+        raise RuntimeError('Some prompt sizes failed. Saved completed measurements and exit codes.')
 
 
 if __name__ == '__main__':

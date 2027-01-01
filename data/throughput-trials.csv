@@ -1,0 +1,138 @@
+machine,model,quant,engine,test,method,tokens_s,repetitions,seconds,samples_ts,stddev_ts,n_batch,n_ubatch,n_threads,type_k,type_v,flash_attn,n_gpu_layers,repack
+strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,pp512,llama-bench,1293.05,3,0.396004,1300.9 1274.84 1303.4,15.819716,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,tg128,llama-bench,57.09,3,2.241939,57.4957 56.8587 56.9302,0.349007,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,pp65536,llama-bench,1022.85,2,64.075826,1014.86 1030.84,,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,pp262144,llama-bench,882.16,1,297.163186,882.155,0.0,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,pp512,llama-bench,482.88,3,1.213658,681.47 489.441 277.723,201.953589,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,tg128,llama-bench,49.06,3,2.608879,49.0163 49.0818 49.0916,0.040921,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,pp65536,llama-bench,1068.29,2,61.346801,1068.48 1068.09,,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,pp262144,llama-bench,875.58,1,299.394594,875.58,0.0,2048,512,16,q8_0,q8_0,1,99,True
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,pp512,api-wall-1-token,48.49,3,10.559463,49.002241 48.353974 48.114398,,,,,,,,,
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,tg128,api-wall-128-tokens,8.27,3,15.48435,8.247735 8.261299 8.290313,,,,,,,,,
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,pp65536,api-wall-1-token,48.11,1,1362.177986,48.111187,,,,,,,,,
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,pp262144,api-wall-1-token,48.01,1,5460.505498,48.007277,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,pp512,gufo-bench,3015.26,3,,,12.34,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,tg128,gufo-bench,107.21,3,,,1.68,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,pp65536,gufo-bench,4015.34,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,pp262144,gufo-bench,3715.18,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,pp512,gufo-bench,2633.81,3,,,493.49,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,tg128,gufo-bench,102.39,3,,,1.48,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,pp65536,gufo-bench,3794.97,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,pp262144,gufo-bench,3502.25,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,pp512,gufo-bench,2995.97,3,,,10.20,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,tg128,gufo-bench,68.48,3,,,0.84,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,pp65536,gufo-bench,4033.28,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,pp262144,gufo-bench,3711.84,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,pp512,llama-bench,1483.45,3,0.345158,1483.47 1470.53 1496.35,12.908324,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,tg128,llama-bench,54.19,3,2.361999,54.3082 54.1057 54.1608,0.104687,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,pp65536,llama-bench,1169.61,1,56.032585,1169.61,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,pp262144,llama-bench,1024.07,1,255.982396,1024.07,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,pp512,llama-bench,1314.82,3,0.389501,1286.29 1329.44 1328.72,24.707429,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,tg128,llama-bench,45.69,3,2.801386,45.711 45.6739 45.6901,0.018637,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,pp65536,llama-bench,1145.91,1,57.191222,1145.91,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,pp262144,llama-bench,959.34,1,273.253472,959.344,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,pp512,api-prefill,1029.36,3,0.4974,1027.287319 1028.732168 1032.049990,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,tg128,api-decode,41.57,3,3.081388,40.100000 42.100000 42.500000,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,pp65536,api-prefill,1967.2,1,33.3144,1967.197368,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,pp262144,api-prefill,1721.71,1,152.2579,1721.710335,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,pp512,api-wall-1-token,981.79,3,0.525351,866.454092 1037.303378 1041.598242,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,tg128,api-wall-128-tokens,40.34,3,3.175859,38.799389 41.469546 40.738994,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,pp65536,api-wall-1-token,1236.11,1,53.017806,1236.113020,,,,,,,,,
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,pp262144,api-wall-1-token,982.44,1,266.828675,982.443136,,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,pp512,gufo-bench,2635.98,3,,,897.76,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,tg128,gufo-bench,406.95,3,,,1.37,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,pp65536,gufo-bench,3516.18,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,pp262144,gufo-bench,3271.76,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,pp512,gufo-bench,2620.27,3,,,886.48,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,tg128,gufo-bench,60.42,3,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,pp65536,gufo-bench,3539.34,1,,,0.00,,,,,,,,
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,pp262144,gufo-bench,3292.56,1,,,0.00,,,,,,,,
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,pp512,llama-bench,1544.64,3,0.331489,1549.47 1527.61 1556.86,15.208539,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,tg128,llama-bench,48.36,3,2.646651,48.4069 48.3906 48.2917,0.062363,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,pp65536,llama-bench,720.19,1,90.997818,720.193,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,pp262144,llama-bench,280.43,1,934.808977,280.425,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,pp512,llama-bench,1619.03,3,0.316255,1603.03 1629.17 1624.88,14.019487,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,tg128,llama-bench,46.71,3,2.740277,46.6449 46.6982 46.7889,0.072766,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,pp65536,llama-bench,417.81,1,156.856263,417.809,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,pp262144,llama-bench,122.13,1,2146.360571,122.134,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp512,llama-bench,261.71,3,1.956577,259.506 259.804 265.831,3.568499,2048,512,16,f16,f16,-1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,tg128,llama-bench,23.29,3,5.49531,23.4464 23.2429 23.19,0.135332,2048,512,16,f16,f16,-1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp65536,llama-bench,64.12,1,1022.026853,64.1236,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp8192,llama-bench,208.22,1,39.342882,208.221,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,pp512,llama-bench,1143.07,3,0.447925,1137.84 1149.42 1141.94,5.871548,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,tg128,llama-bench,66.27,3,1.931412,66.7886 65.9979 66.0378,0.445454,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,pp65536,llama-bench,776.9,1,84.355319,776.904,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,pp262144,llama-bench,398.4,1,657.987435,398.403,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,pp512,llama-bench,1210.82,3,0.422875,1199.4 1218.83 1214.21,10.149847,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,tg128,llama-bench,57.07,3,2.242813,57.0416 57.0898 57.0821,0.025903,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,pp65536,llama-bench,563.98,1,116.203391,563.977,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,pp262144,llama-bench,214.3,1,1223.276953,214.297,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp512,llama-bench,47.33,3,11.103408,38.7369 45.7592 57.5033,9.481683,2048,512,16,f16,f16,-1,0,False
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,tg128,llama-bench,13.9,3,9.276708,12.4088 14.0524 15.227,1.415572,2048,512,16,f16,f16,-1,0,False
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp65536,llama-bench,40.38,1,1623.101434,40.377,0.0,2048,512,16,f16,f16,1,0,False
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp8192,llama-bench,50.08,1,163.573454,50.0815,0.0,2048,512,16,f16,f16,1,0,False
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,pp512,api-prefill,608.35,3,0.841633,611.635408 606.060606 607.354686,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,tg128,api-decode,49.2,3,2.618177,54.200000 44.600000 48.800000,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,pp65536,api-prefill,815.51,1,80.3619,815.510833,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,pp262144,api-prefill,724.31,1,361.923,724.308762,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,pp512,api-prefill,608.2,3,0.841833,610.250298 608.509627 605.845462,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,tg128,api-decode,50.2,3,2.551329,48.500000 50.800000 51.300000,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,pp65536,api-prefill,810.69,1,80.8393,810.694798,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,pp262144,api-prefill,720.06,1,364.059,720.059111,,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,pp512,gufo-bench,2227.93,3,,,2.29,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,tg128,gufo-bench,220.48,3,,,0.05,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,pp65536,gufo-bench,2809.88,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,pp262144,gufo-bench,2600.11,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,pp512,gufo-bench,412.62,3,,,6.60,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,tg128,gufo-bench,12.39,3,,,0.01,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,pp65536,gufo-bench,1788.62,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,pp262144,gufo-bench,2212.99,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,pp512,gufo-bench,388.36,3,,,3.96,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,tg128,gufo-bench,8.93,3,,,0.02,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,pp65536,gufo-bench,1830.12,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,pp262144,gufo-bench,2247.32,1,,,0.00,,,,,,,,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,pp512,llama-bench,686.25,3,0.746084,684.769 686.225 687.763,1.497468,2048,512,16,f16,f16,-1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,tg128,llama-bench,34.23,3,3.738925,34.3239 34.1748 34.2049,0.078864,2048,512,16,f16,f16,-1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,pp65536,llama-bench,558.2,1,117.40602,558.2,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,pp262144,llama-bench,382.55,1,685.262019,382.546,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,pp512,llama-bench,799.21,3,0.640633,797.438 799.679 800.518,1.592545,2048,512,16,f16,f16,-1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,tg128,llama-bench,30.67,3,4.173463,30.682 30.6339 30.6941,0.031801,2048,512,16,f16,f16,-1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,pp65536,llama-bench,499.54,1,131.192914,499.539,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,pp262144,llama-bench,234.7,1,1116.949774,234.696,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,pp512,llama-bench,420.58,3,1.217376,420.581 420.218 420.931,0.35656,2048,512,16,f16,f16,-1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,tg128,llama-bench,14.26,3,8.978947,14.2677 14.2485 14.2505,0.010584,2048,512,16,f16,f16,-1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,pp65536,llama-bench,350.76,1,186.842423,350.755,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,pp262144,llama-bench,244.86,1,1070.583262,244.861,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,pp512,llama-bench,470.07,3,1.089214,468.211 471.729 470.265,1.766927,2048,512,16,f16,f16,-1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,tg128,llama-bench,13.82,3,9.26396,13.8316 13.829 13.7904,0.023075,2048,512,16,f16,f16,-1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,pp65536,llama-bench,330.13,1,198.516844,330.128,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,pp262144,llama-bench,176.42,1,1485.950615,176.415,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,pp512,api-wall-1-token,450.32,3,1.13697,450.887990 450.541862 449.531918,,,,,,,,,
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,tg128,api-wall-128-tokens,12.22,3,10.471566,12.094954 12.266284 12.311640,,,,,,,,,
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,pp65536,api-wall-1-token,374.45,1,175.017527,374.453925,,,,,,,,,
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,pp262144,api-wall-1-token,243.53,1,1076.423401,243.532424,,,,,,,,,
+strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,pp512,llama-bench,11363.4,3,0.04506,11495.3 11334.8 11260.2,120.150772,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,tg128,llama-bench,293.42,3,0.436244,295.273 293.794 291.203,2.060057,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,pp65536,llama-bench,4866.14,1,13.467756,4866.14,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,pp262144,llama-bench,1894.52,1,138.369592,1894.52,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,pp512,llama-bench,9923.76,3,0.051619,9632.05 9970.57 10168.7,271.35086,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,tg128,llama-bench,265.36,3,0.482364,265.371 265.53 265.178,0.176236,2048,512,16,f16,f16,-1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,pp65536,llama-bench,2969.03,1,22.073193,2969.03,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,pp262144,llama-bench,948.51,1,276.373254,948.514,0.0,2048,512,16,f16,f16,1,99,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,pp512,api-prefill,1312.24,3,0.390229,1290.426647 1326.847674 1319.441402,,,,,,,,,
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,tg128,api-decode,110.17,3,1.162028,108.396953 110.576848 111.529929,,,,,,,,,
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,pp65536,api-prefill,968.2,1,67.6882,968.204207,,,,,,,,,
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,pp262144,hipengine-native-prefill,705.4,1,371.625949,,,,,,,,,,
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp512,llama-bench,1773.64,3,0.288789,1728.34 1776.68 1815.91,43.86031,2048,512,16,f16,f16,-1,0,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,tg128,llama-bench,145.19,3,0.881681,143.618 146.76 145.188,1.571448,2048,512,16,f16,f16,-1,0,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp65536,llama-bench,627.68,1,104.409157,627.684,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp8192,llama-bench,1505.27,1,5.442206,1505.27,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp12288,llama-bench,187.7,1,65.465563,187.702,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp16384,llama-bench,160.03,1,102.379411,160.032,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,pp24576,llama-bench,127.15,1,193.286467,127.148,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp12288,llama-bench,50.01,1,245.702921,50.0116,0.0,2048,512,16,f16,f16,1,0,False
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp16384,llama-bench,44.68,1,366.677995,44.6823,0.0,2048,512,16,f16,f16,1,0,False
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,pp24576,llama-bench,47.09,1,521.850421,47.094,0.0,2048,512,16,f16,f16,1,0,False
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp12288,llama-bench,1373.35,1,8.947452,1373.35,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp16384,llama-bench,1258.59,1,13.01772,1258.59,0.0,2048,512,16,f16,f16,1,0,True
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,pp24576,llama-bench,1114.68,1,22.047656,1114.68,0.0,2048,512,16,f16,f16,1,0,True

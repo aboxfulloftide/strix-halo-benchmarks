@@ -105,6 +105,35 @@ class Tests(unittest.TestCase):
         self.assertEqual(r['metrics']['possible'],5)
         self.assertEqual(len(r['trials']),15)
 
+    def test_prompt_processing(self):
+        model = self.root/'private-model.gguf'
+        model.touch()
+        argv = ['bench.py','--machine','strix-halo','--weights','Qwen2.5-7B-Instruct-Q4_K_M',
+                '--engine','llama-cpu','--gpus','0','--gguf',str(model),'--suite','pp',
+                '--prompt-tokens','8192','65536','--no-repack']
+        def run(cmd, **kwargs):
+            self.assertIn('none',cmd)
+            self.assertEqual(cmd[cmd.index('-ngl')+1],'0')
+            self.assertEqual(cmd[cmd.index('-n')+1],'0')
+            if cmd[-1]=='65536':
+                return subprocess_result(1,b'')
+            sample = dict(n_prompt=8192,n_gen=0,devices='none',n_gpu_layers=0,avg_ts=1024,
+                          samples_ts=[1024],avg_ns=8000000000,n_batch=2048,n_ubatch=512,n_threads=16)
+            return subprocess_result(0,json.dumps([sample]).encode())
+        from types import SimpleNamespace
+        def subprocess_result(code, stdout):
+            return SimpleNamespace(returncode=code,stdout=stdout)
+        with patch.object(bench,'ROOT',self.root),patch.object(bench,'detect',return_value='strix-halo'),\
+                patch('sys.argv',argv),patch.object(bench.subprocess,'run',side_effect=run),\
+                contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError,'Some prompt sizes failed'):
+                bench.main()
+        result=next(compare.load_results(self.root))
+        self.assertEqual(result['metrics'],{'pp8192':1024})
+        self.assertEqual(result['trials'][1],{'case':'pp65536','exit_code':1})
+        self.assertNotIn('private-',json.dumps(result))
+        self.assertIn('PP8192 1024 tok/s',compare.report([result]))
+
 
 if __name__=='__main__':
     unittest.main()

@@ -27,6 +27,29 @@ def nano(sampled):
     return table('nano','ID|Profile|Skills /5|Routes /7|Answers /7|Benign /3|Tokens/s|Valid /2|First s|GiB|°C',
                  'id profile skills tool_routes tool_answers benign tps valid_speed_runs median_first_s peak_vram peak_temp', rows)
 
+def cpu_estimates():
+    """Fit seconds per token versus prompt length. Hold out 64K for validation."""
+    from statistics import mean
+    def fit(points):
+        x, y = mean(points), mean(points.values())
+        slope = sum((n-x)*(t-y) for n,t in points.items()) / sum((n-x)**2 for n in points)
+        return lambda n: y + slope*(n-x)
+
+    lines = ['| Model | Predicted 64K tok/s | Measured 64K tok/s | Error | Estimated 256K tok/s | Estimated 256K time |',
+             '|---|---:|---:|---:|---:|---:|']
+    for r in read('throughput'):
+        if r['engine']!='cpu':
+            continue
+        points = {n:1/float(r[f'pp{n}']) for n in (8192,12288,16384,24576)}
+        predicted = 1/fit(points)(65536)
+        measured = float(r['pp65536'])
+        points[65536] = 1/measured
+        seconds = fit(points)(262144)
+        hours, minutes = divmod(round(262144*seconds/60),60)
+        lines.append(row([r['model'],f'{predicted:.2f}',r['pp65536'],f'{(predicted/measured-1)*100:+.1f}%',
+                          f'{1/seconds:.1f}',f'{hours} h {minutes:02d} min' if hours else f'{minutes} min']))
+    return '\n'.join(lines)
+
 inference = read('inference')
 for r in inference:
     r['score'] = r['correct']+'/'+r['possible']
@@ -38,16 +61,34 @@ for r in agents:
 
 doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [ARTEX pentest](#artex-autonomous-pentest--juice-shop) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
+[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Prompt processing](#prompt-processing) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [ARTEX pentest](#artex-autonomous-pentest--juice-shop) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
 | strix-halo | Ryzen AI Max+ 395 · Radeon 8060S | 128 GiB unified |
 | dual-5060ti | Two NVIDIA GeForce RTX 5060 Ti cards | 128 GB DDR4 |
 
-The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. Only measured results appear here.
+The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. CPU projections are labeled separately from measured results.
 
 {(root/"recommendations.md").read_text().strip()}
+
+## Prompt processing
+
+Strix Halo, December 31, 2026. Rates are tokens/s. PP measures prompt processing and TG measures generation. 64K means 65,536 tokens and 256K means 262,144. The 32 profiles include different draft modes and adapter settings. A dash means the size was omitted. The 256K CPU runs were replaced with 8K tests. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
+
+{table('throughput','Model|Quant|Engine|PP512|TG128|PP8K|PP12K|PP16K|PP24K|PP64K|PP256K','model quant engine pp512 tg128 pp8192 pp12288 pp16384 pp24576 pp65536 pp262144')}
+
+[Rates and timing methods](data/throughput.csv) · [Samples and settings](data/throughput-trials.csv) · [Run the prompt tests](RUNNING.md#prompt-processing)
+
+The short tests used three repetitions. Long prompts used one measured pass, except both dealignai llama.cpp 64K results average two passes. llama-bench used zero generation and Flash Attention on long prompts. The CPU runs used 16 threads and no offload. Coder used memory mapping with repacking disabled. Dealignai kept the embedding lookup on CPU and used Q8_0 K/V. Gufo used its native benchmark with a warmup and one output token for PP. GufoDF uses DFlash2, GufoMTP uses MTP, and GufoDev uses the development build with MTP.
+
+Maya, Strata and hipEngine used engine timings where available. API PP tests generated one token and checked for full, uncached prompts. The wall-time fallback includes the first output token and HTTP overhead. API TG used 512 input tokens and 128 output tokens. The Qwen3.5 0.8B hipEngine server required two extra positions at 256K, so that measurement used the native prompt-only path. Compare rates within the same timing method.
+
+### CPU estimates
+
+The 64K prediction uses only the 8K, 12K, 16K and 24K measurements. The 256K estimate also uses the measured 64K rate. The fit assumes that seconds per token increase linearly with prompt length. The 256K numbers are extrapolations, and Coder is sensitive to disk access.
+
+{cpu_estimates()}
 
 {report([*references(),*load_results()])}
 
@@ -212,6 +253,12 @@ HTTP tokens/s is the median of repeated 128-token capped requests, including req
 For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp profile used Jinja, flash attention, Q8_0 K/V cache, a BF16 projector and thinking off. Suite 6 used top-p 0.8, top-k 20, presence penalty 1.5 and seed 42. The Cyber adapter used scale 1. The Qwen3.8 27B hipEngine retry disabled thinking. API-only runs depend on the server configuration and do not independently identify the loaded weights.
 
 [Inference results](data/inference.csv) · [Per-request metrics](data/inference-trials.csv) · [Synthetic samples and settings](data/synthetic.csv)
+
+### Agnes 3.1 Flash
+
+I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding.
+
+Gufo 0.45.0 and development build 696492c rejected the kernel geometry. hipEngine 0.10.1 rejected the 49-block GGUF header. The installed Strata profile targets a 40-layer Qwen4 trunk and the local Maya binary targets NemoChonk. Neither was tested with Agnes.
 
 ## Agents
 

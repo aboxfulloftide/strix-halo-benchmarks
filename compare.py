@@ -62,8 +62,13 @@ def describe(metrics):
         fields.append(f"{avg('first_s')} s first")
     if 'monitor' in metrics[0]:
         fields.append(f"{avg('monitor')} and {avg('logs')} /100")
-    if 'pp512' in metrics[0]:
+    if 'tg128' in metrics[0] and 'pp512' in metrics[0]:
         fields.append(f"PP {avg('pp512')} · TG {avg('tg128')} tok/s")
+    else:
+        lengths = sorted({k for m in metrics for k in m if k.startswith('pp')},key=lambda k:int(k[2:]))
+        fields.extend(f"{k.upper()} {avg(k)} tok/s" for k in lengths)
+        if not fields:
+            fields.append('No completed measurements')
     if 'seconds' in metrics[0]:
         fields.append(f"{avg('seconds')} s · {sum(m['correct'] for m in metrics)}/{len(metrics)} correct")
     return ', '.join(fields)

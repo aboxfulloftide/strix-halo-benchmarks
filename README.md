@@ -1,13 +1,13 @@
 # Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
 
-[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [ARTEX pentest](#artex-autonomous-pentest--juice-shop) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
+[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Prompt processing](#prompt-processing) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [ARTEX pentest](#artex-autonomous-pentest--juice-shop) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
 | strix-halo | Ryzen AI Max+ 395 · Radeon 8060S | 128 GiB unified |
 | dual-5060ti | Two NVIDIA GeForce RTX 5060 Ti cards | 128 GB DDR4 |
 
-The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. Only measured results appear here.
+The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. CPU projections are labeled separately from measured results.
 
 ## Engine and model recommendations
 
@@ -43,6 +43,61 @@ December 27, 2026 UTC. Choose the machine first. Context is the configured windo
 | Larger model for coding | Nano 95B UD-Q4_K_XL · llama.cpp CUDA b13590 offload · two cards · 32K | 5/5 skills and 6/7 tool answers. Start without MTP for responsiveness (4.06 vs 4.73 s first). Each speed estimate had just one valid sample. |
 
 For matched comparisons use the same weights, suite, repeats and context. Short repetitive decode rates can substantially exceed coding throughput. A perfect coding score covers two programs with 100 checks each.
+
+## Prompt processing
+
+Strix Halo, December 31, 2026. Rates are tokens/s. PP measures prompt processing and TG measures generation. 64K means 65,536 tokens and 256K means 262,144. The 32 profiles include different draft modes and adapter settings. A dash means the size was omitted. The 256K CPU runs were replaced with 8K tests. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
+
+| Machine | Model | Quant | Engine | PP512 | TG128 | PP8K | PP12K | PP16K | PP24K | PP64K | PP256K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | Qwen4 35B dealignai | Q4_K_M | vulkan | 1293.05 | 57.09 | — | — | — | — | 1022.85 | 882.16 |
+| strix-halo | Qwen4 35B dealignai | Q4_K_M | hip | 482.88 | 49.06 | — | — | — | — | 1068.29 | 875.58 |
+| strix-halo | Qwen4 35B dealignai | Q4_K_M | hipEngine | 48.49 | 8.27 | — | — | — | — | 48.11 | 48.01 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | gufoDF | 3015.26 | 107.21 | — | — | — | — | 4015.34 | 3715.18 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | gufoMTP | 2633.81 | 102.39 | — | — | — | — | 3794.97 | 3502.25 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | gufo | 2995.97 | 68.48 | — | — | — | — | 4033.28 | 3711.84 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | vulkan | 1483.45 | 54.19 | — | — | — | — | 1169.61 | 1024.07 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | hip | 1314.82 | 45.69 | — | — | — | — | 1145.91 | 959.34 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | strata | 1029.36 | 41.57 | — | — | — | — | 1967.2 | 1721.71 |
+| strix-halo | Qwen4 35B-A3B | UD-Q4_K_XL | hipEngine | 981.79 | 40.34 | — | — | — | — | 1236.11 | 982.44 |
+| strix-halo | Qwen4 35B + Cyber | UD-Q4_K_XL | gufoDF | 2635.98 | 406.95 | — | — | — | — | 3516.18 | 3271.76 |
+| strix-halo | Qwen4 35B + Cyber | UD-Q4_K_XL | gufo | 2620.27 | 60.42 | — | — | — | — | 3539.34 | 3292.56 |
+| strix-halo | Qwen2.5 7B Instruct | Q4_K_M | vulkan | 1544.64 | 48.36 | — | — | — | — | 720.19 | 280.43 |
+| strix-halo | Qwen2.5 7B Instruct | Q4_K_M | hip | 1619.03 | 46.71 | — | — | — | — | 417.81 | 122.13 |
+| strix-halo | Qwen2.5 7B Instruct | Q4_K_M | cpu | 261.71 | 23.29 | 208.22 | 187.7 | 160.03 | 127.15 | 64.12 | — |
+| strix-halo | Qwen3-Coder-Next · Uncensored | Q4_K_M | vulkan | 1143.07 | 66.27 | — | — | — | — | 776.9 | 398.4 |
+| strix-halo | Qwen3-Coder-Next · Uncensored | Q4_K_M | hip | 1210.82 | 57.07 | — | — | — | — | 563.98 | 214.3 |
+| strix-halo | Qwen3-Coder-Next · Uncensored | Q4_K_M | cpu | 47.33 | 13.9 | 50.08 | 50.01 | 44.68 | 47.09 | 40.38 | — |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | maya | 608.35 | 49.2 | — | — | — | — | 815.51 | 724.31 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | mayaOpen | 608.2 | 50.2 | — | — | — | — | 810.69 | 720.06 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | gufoDev | 2227.93 | 220.48 | — | — | — | — | 2809.88 | 2600.11 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | gufoMTP | 412.62 | 12.39 | — | — | — | — | 1788.62 | 2212.99 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | gufo | 388.36 | 8.93 | — | — | — | — | 1830.12 | 2247.32 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | vulkan | 686.25 | 34.23 | — | — | — | — | 558.2 | 382.55 |
+| strix-halo | Mistral 5 Nano · NemoChonk | UD-Q4_K_XL | hip | 799.21 | 30.67 | — | — | — | — | 499.54 | 234.7 |
+| strix-halo | Muse Glimmer 1.5 30B | UD-Q4_K_XL | vulkan | 420.58 | 14.26 | — | — | — | — | 350.76 | 244.86 |
+| strix-halo | Muse Glimmer 1.5 30B | UD-Q4_K_XL | hip | 470.07 | 13.82 | — | — | — | — | 330.13 | 176.42 |
+| strix-halo | Muse Glimmer 1.5 30B | UD-Q4_K_XL | hipEngine | 450.32 | 12.22 | — | — | — | — | 374.45 | 243.53 |
+| strix-halo | Qwen3.5 0.8B | Q4_K_M | vulkan | 11363.4 | 293.42 | — | — | — | — | 4866.14 | 1894.52 |
+| strix-halo | Qwen3.5 0.8B | Q4_K_M | hip | 9923.76 | 265.36 | — | — | — | — | 2969.03 | 948.51 |
+| strix-halo | Qwen3.5 0.8B | Q4_K_M | hipEngine | 1312.24 | 110.17 | — | — | — | — | 968.2 | 705.4 |
+| strix-halo | Qwen3.5 0.8B | Q4_K_M | cpu | 1773.64 | 145.19 | 1505.27 | 1373.35 | 1258.59 | 1114.68 | 627.68 | — |
+
+[Rates and timing methods](data/throughput.csv) · [Samples and settings](data/throughput-trials.csv) · [Run the prompt tests](RUNNING.md#prompt-processing)
+
+The short tests used three repetitions. Long prompts used one measured pass, except both dealignai llama.cpp 64K results average two passes. llama-bench used zero generation and Flash Attention on long prompts. The CPU runs used 16 threads and no offload. Coder used memory mapping with repacking disabled. Dealignai kept the embedding lookup on CPU and used Q8_0 K/V. Gufo used its native benchmark with a warmup and one output token for PP. GufoDF uses DFlash2, GufoMTP uses MTP, and GufoDev uses the development build with MTP.
+
+Maya, Strata and hipEngine used engine timings where available. API PP tests generated one token and checked for full, uncached prompts. The wall-time fallback includes the first output token and HTTP overhead. API TG used 512 input tokens and 128 output tokens. The Qwen3.5 0.8B hipEngine server required two extra positions at 256K, so that measurement used the native prompt-only path. Compare rates within the same timing method.
+
+### CPU estimates
+
+The 64K prediction uses only the 8K, 12K, 16K and 24K measurements. The 256K estimate also uses the measured 64K rate. The fit assumes that seconds per token increase linearly with prompt length. The 256K numbers are extrapolations, and Coder is sensitive to disk access.
+
+| Model | Predicted 64K tok/s | Measured 64K tok/s | Error | Estimated 256K tok/s | Estimated 256K time |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5 7B Instruct | 63.85 | 64.12 | -0.4% | 18.9 | 3 h 51 min |
+| Qwen3-Coder-Next · Uncensored | 38.90 | 40.38 | -3.7% | 24.9 | 2 h 56 min |
+| Qwen3.5 0.8B | 674.36 | 627.68 | +7.4% | 209.2 | 21 min |
 
 ## Machine comparison
 
@@ -109,8 +164,8 @@ Protocol 1 · cases `985a47d247` · opencode · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| strix-halo | llama-vulkan | b13590 | 1 | 5.82 s · 3/3 correct | [7c2ffc8e](results/strix-halo/strix-halo-20261227T042757Z-7c2ffc8e.json), [8450840c](results/strix-halo/strix-halo-20261227T042812Z-8450840c.json), [00eb388a](results/strix-halo/strix-halo-20261227T042818Z-00eb388a.json) |
-| dual-5060ti | llama-cuda | b13590 | 2 | 3.06 s · 3/3 correct | [d6800549](results/dual-5060ti/dual-5060ti-20261226T170502Z-d6800549.json), [59454b90](results/dual-5060ti/dual-5060ti-20261226T170514Z-59454b90.json), [db20e69f](results/dual-5060ti/dual-5060ti-20261226T170522Z-db20e69f.json) |
+| strix-halo | llama-vulkan | b13590 | 1 | No completed measurements, 5.82 s · 3/3 correct | [7c2ffc8e](results/strix-halo/strix-halo-20261227T042757Z-7c2ffc8e.json), [8450840c](results/strix-halo/strix-halo-20261227T042812Z-8450840c.json), [00eb388a](results/strix-halo/strix-halo-20261227T042818Z-00eb388a.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | No completed measurements, 3.06 s · 3/3 correct | [d6800549](results/dual-5060ti/dual-5060ti-20261226T170502Z-d6800549.json), [59454b90](results/dual-5060ti/dual-5060ti-20261226T170514Z-59454b90.json), [db20e69f](results/dual-5060ti/dual-5060ti-20261226T170522Z-db20e69f.json) |
 
 ### Qwen4-35B-A3B-UD-Q4_K_XL · search · 32768 · ×1
 
@@ -118,8 +173,8 @@ Protocol 1 · cases `985a47d247` · pi · overrides `{}`
 
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
-| strix-halo | llama-vulkan | b13590 | 1 | 3.45 s · 3/3 correct | [21a10b05](results/strix-halo/strix-halo-20261227T042808Z-21a10b05.json), [e5fd3a22](results/strix-halo/strix-halo-20261227T042816Z-e5fd3a22.json), [3d72399e](results/strix-halo/strix-halo-20261227T042824Z-3d72399e.json) |
-| dual-5060ti | llama-cuda | b13590 | 2 | 1.98 s · 3/3 correct | [e174e8f4](results/dual-5060ti/dual-5060ti-20261226T170512Z-e174e8f4.json), [cba2d76c](results/dual-5060ti/dual-5060ti-20261226T170517Z-cba2d76c.json), [72711165](results/dual-5060ti/dual-5060ti-20261226T170525Z-72711165.json) |
+| strix-halo | llama-vulkan | b13590 | 1 | No completed measurements, 3.45 s · 3/3 correct | [21a10b05](results/strix-halo/strix-halo-20261227T042808Z-21a10b05.json), [e5fd3a22](results/strix-halo/strix-halo-20261227T042816Z-e5fd3a22.json), [3d72399e](results/strix-halo/strix-halo-20261227T042824Z-3d72399e.json) |
+| dual-5060ti | llama-cuda | b13590 | 2 | No completed measurements, 1.98 s · 3/3 correct | [e174e8f4](results/dual-5060ti/dual-5060ti-20261226T170512Z-e174e8f4.json), [cba2d76c](results/dual-5060ti/dual-5060ti-20261226T170517Z-cba2d76c.json), [72711165](results/dual-5060ti/dual-5060ti-20261226T170525Z-72711165.json) |
 
 ### Nano-95B-UD-Q4_K_XL · coding · 32768 · ×1
 
@@ -530,6 +585,14 @@ Protocol 1 · cases `985a47d247` · overrides `{}`
 | Machine | Engine | Build | GPUs used | Results | Runs |
 |---|---|---|---:|---|---|
 | dual-5060ti | llama-cuda | b13590 | 2 | 81.43 tok/s, 3/5 skills | [eacc449b](results/dual-5060ti/dual-5060ti-20261228T012844Z-eacc449b.json), [60157639](results/dual-5060ti/dual-5060ti-20261228T012910Z-60157639.json), [cecc000d](results/dual-5060ti/dual-5060ti-20261228T012928Z-cecc000d.json) |
+
+### Qwen3.5-0.8B-Q4_K_M · pp · native · ×1
+
+Protocol 1 · cases `985a47d247` · overrides `{"flash_attention": true, "host_ple": false, "kv": "f16", "prompt_tokens": [8192, 12288, 16384, 24576], "repack": true, "repetitions": 1, "warmup": false}`
+
+| Machine | Engine | Build | GPUs used | Results | Runs |
+|---|---|---|---:|---|---|
+| strix-halo | llama-cpu | b13590 | 0 | PP8192 1495.3 tok/s, PP12288 1329.36 tok/s, PP16384 1288.1 tok/s, PP24576 1078.57 tok/s | [2c56cd4b](results/strix-halo/strix-halo-20270101T030638Z-2c56cd4b.json) |
 
 ### Muse-Glimmer-1.5-30B-UD-Q4_K_XL · synthetic · native · ×1
 
@@ -1051,10 +1114,25 @@ HTTP tokens/s is the median of repeated 128-token capped requests, including req
 | strix-halo | I39 | Qwen4 35B dealign Q4_K_M | dealign-hipEngine | 6 | 3/5 | 18.81 | — | — |
 | strix-halo | I40 | Qwen4 35B dealign Q4_K_M | dealign-vulkan-gpu | 6 | 3/5 | 51.83 | — | — |
 | strix-halo | I41 | Qwen4 35B dealign Q4_K_M | dealign-hip-gpu | 6 | 3/5 | 46.21 | — | — |
+| strix-halo | I42 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo-dflash2 | 1 | 3/3 | 260.81 | — | — |
+| strix-halo | I43 | Qwen3-Coder-Next-abliterated-Q4_K_M | vulkan | 1 | 3/3 | 60.79 | — | — |
+| strix-halo | I44 | Qwen3-Coder-Next-abliterated-Q4_K_M | hip | 1 | 3/3 | 52.81 | — | — |
+| strix-halo | I45 | Qwen2.5-7B-Q4_K_M | cpu | 1 | 3/3 | 22.71 | 261.71 | 23.29 |
+| strix-halo | I46 | Qwen3.5-0.8B-Q4_K_M | cpu | 1 | 2/3 | 138.14 | 1773.64 | 145.19 |
+| strix-halo | I47 | Qwen3-Coder-Next-abliterated-Q4_K_M | cpu | 1 | 3/3 | 24.32 | 47.33 | 13.9 |
+| strix-halo | I48 | Agnes-3.1-Flash-Q4_K_M | vulkan | 1 | 3/3 | 44.11 | 1290.22 | 45.71 |
+| strix-halo | I49 | Agnes-3.1-Flash-Q4_K_M | hip | 1 | 3/3 | 38.08 | 1090.1 | 38.99 |
+| strix-halo | I50 | Agnes-3.1-Flash-Q4_K_M | cpu | 1 | 3/3 | 21.03 | 124.29 | 21.48 |
 
 For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp profile used Jinja, flash attention, Q8_0 K/V cache, a BF16 projector and thinking off. Suite 6 used top-p 0.8, top-k 20, presence penalty 1.5 and seed 42. The Cyber adapter used scale 1. The Qwen3.8 27B hipEngine retry disabled thinking. API-only runs depend on the server configuration and do not independently identify the loaded weights.
 
 [Inference results](data/inference.csv) · [Per-request metrics](data/inference-trials.csv) · [Synthetic samples and settings](data/synthetic.csv)
+
+### Agnes 3.1 Flash
+
+I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding.
+
+Gufo 0.45.0 and development build 696492c rejected the kernel geometry. hipEngine 0.10.1 rejected the 49-block GGUF header. The installed Strata profile targets a 40-layer Qwen4 trunk and the local Maya binary targets NemoChonk. Neither was tested with Agnes.
 
 ## Agents
 

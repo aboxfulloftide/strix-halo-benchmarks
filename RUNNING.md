@@ -1,6 +1,6 @@
 # Run the same benchmarks on both machines
 
-Run the commands **on the computer hosting the model**. The runner connects to a local OpenAI-compatible server. It never starts a model, changes a running engine or connects to the other machine. Use Python 3.10+ and Git. The core suites have no Python package dependencies. Examples use a Bash shell. On Windows, use Python 3 and run each command on one line with `--machine dual-5060ti` instead of the Bash export.
+Run the commands **on the computer hosting the model**. The inference suites connect to a local OpenAI-compatible server. The synthetic and prompt processing suites launch llama-bench directly against a local GGUF. Use Python 3.10+ and Git. The core suites have no Python package dependencies. Examples use a Bash shell. On Windows, use Python 3 and run each command on one line with `--machine dual-5060ti` instead of the Bash export.
 
 ## First run on the dual GPU machine
 
@@ -74,6 +74,24 @@ python3 bench.py --engine llama-cuda --weights Qwen4-35B-A3B-UD-Q4_K_XL --contex
 python3 render.py
 ```
 
+## Prompt processing
+
+Run on the inference host with the model server stopped. Set `MODEL` to the local GGUF, and use the installed `llama-bench` executable or supply its path with `--bench-bin`. The PP suite uses one measured pass per size, zero generated tokens, Flash Attention and no full-length warmup. It attempts the requested sizes even above the model's advertised context. The engine decides whether they fit.
+
+```bash
+python3 bench.py --machine strix-halo --suite pp --engine llama-vulkan \
+  --weights Qwen2.5-7B-Instruct-Q4_K_M --gpus 1 --device Vulkan0 --gguf "$MODEL"
+python3 bench.py --machine strix-halo --suite pp --engine llama-cpu \
+  --weights Qwen2.5-7B-Instruct-Q4_K_M --gpus 0 --gguf "$MODEL" \
+  --prompt-tokens 8192 12288 16384 24576 65536
+```
+
+Omit `--prompt-tokens` for the GPU defaults of 65,536 and 262,144 or the CPU defaults of 8,192, 12,288, 16,384 and 24,576. Use `--pp-repeats 3` for three measured passes. CPU selects `--device none -ngl 0`. Add `--no-repack` for memory-mapped Coder weights. Use `--host-ple` for Agnes or dealignai, and `--kv q8_0` for the dealignai profile. ROCm uses `--device ROCm0`. On the dual GPU host use its machine ID, actual GPU count and the appropriate CUDA build.
+
+Each size runs independently. The output contains the measured throughput, individual samples, elapsed time and selected settings. The suite saves successful sizes and exit codes if a backend rejects a length. The local model path and command output stay private. Run `python3 render.py` to include the new JSON in the machine comparison.
+
+The historical matrix includes other engines. Gufo uses its own `bench -p 65536,262144 -n 0 -r 1` with the matching model, draft and adapter options. The API measurements use a fresh uncached prompt and one generated token. See the [timing methods](README.md#prompt-processing) before comparing results.
+
 ## Suites and special requirements
 
 The default `core` combines v3 with one guided pass. Run separate v3 and guided commands for direct archive grouping. The versioned tests share the [original synthetic test inputs](cases.json). The three number-list requests in v1–v5 and five in v6 use a 128-token cap. Speed includes request overhead and any reported reasoning tokens.
@@ -87,6 +105,7 @@ The default `core` combines v3 with one guided pass. Run separate v3 and guided 
 | nano | Five skills, two capped speed requests, three benign text checks, seven guided tool scenarios. |
 | coding | Two generated Python functions with 100 fixture inputs each. Requires explicit `--allow-sandboxed-code`, Linux, bubblewrap, a compatible /usr layout and user namespaces. Only run in an isolated test environment. The runner never falls back to unsandboxed execution. A null score indicates a failed or unscorable function. |
 | synthetic | Local llama-bench PP512 and TG128 with three repeats. Stop competing servers first. Supply `--gguf "$MODEL"` instead of `--context` and optionally `--bench-bin`. Uses the build's own device defaults and requests 99 GPU layers. |
+| pp | Local llama-bench prompt-only tests. GPU defaults to 64K and 256K. CPU defaults to 8K, 12K, 16K and 24K. |
 | search | Optional live Ubuntu URL lookup through `--harness opencode` or `--harness pi`. The CLI must already point at this model with a search tool. Run only in a trusted disposable workspace. This can use paid services. URL matching alone cannot verify which provider ran. Provider latency, pilot CLI timing and GPU sensor traces are historical only. |
 
 For the retained Nano model, use the following with a running Maya server and its compatible drafting file. Use `--ablate on` or `--ablate off` only with a loaded refusal direction. Omit the option on engines without it. Use `--effort-field template` for the llama.cpp Nano runs, or `--effort omit` for a server that does not accept the parameter. The recommended request sets temperature 1.0, top-p 1.0 and min-p 0.005. Use `--sampling greedy` for the earlier temperature-zero baseline. These options apply to nano and coding.
