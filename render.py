@@ -1,7 +1,9 @@
 """Render only the reviewed CSV exports. Run with Python 3 from this repository."""
 import csv
-from compare import report, references, load_results, likely
 from pathlib import Path
+
+from compare import report, references, load_results, likely
+from overview import overview
 
 root = Path(__file__).resolve().parent
 def read(name):
@@ -38,7 +40,7 @@ def cpu_estimates():
     lines = ['| Model | Predicted 64K tok/s | Measured 64K tok/s | Error | Estimated 256K tok/s | Estimated 256K time |',
              '|---|---:|---:|---:|---:|---:|']
     for r in read('throughput'):
-        if r['engine']!='cpu':
+        if r['engine'] != 'cpu' or not all(r.get(f'pp{n}') for n in (8192, 12288, 16384, 24576, 65536)):
             continue
         points = {n:1/float(r[f'pp{n}']) for n in (8192,12288,16384,24576)}
         predicted = 1/fit(points)(65536)
@@ -50,6 +52,21 @@ def cpu_estimates():
                           f'{1/seconds:.1f}',f'{hours} h {minutes:02d} min' if hours else f'{minutes} min']))
     return '\n'.join(lines)
 
+def speed_runs(records):
+    lines = ['| Machine | Model | Engine | GPUs | Measurements (tok/s) | Run |',
+             '|---|---|---|---:|---|---|']
+    for r in records:
+        config = r['config']
+        if config['suite'] not in ('pp', 'synthetic'):
+            continue
+        rates = [f"{k.upper()} {v}" for k, v in r['metrics'].items()]
+        rates.extend(f"{t['case'].upper()} failed" for t in r['trials'] if 'exit_code' in t)
+        rid = r['id']
+        link = f"[{rid[-8:]}](results/{r['machine']}/{rid}.json)"
+        lines.append(row([r['machine'], config['weights'], r['engine'], r['gpus'], ' · '.join(rates), link]))
+    return '\n'.join(lines)
+
+
 inference = read('inference')
 for r in inference:
     r['score'] = r['correct']+'/'+r['possible']
@@ -59,22 +76,45 @@ for r in agents:
         r[key] = f"{float(r[key]):.3f}"
     r['GiB'] = f"{float(r['peak_device_mib'])/1024:.2f}"
 
-doc = f"""# Local inference benchmarks · Strix Halo and dual RTX 5060 Ti
+records = list(load_results())
+doc = f"""# Local inference benchmarks
 
-[Recommendations](#engine-and-model-recommendations) · [Run the same tests on either machine](RUNNING.md) · [Prompt processing](#prompt-processing) · [Compare machines](#machine-comparison) · [Likely matches](#likely-matches) · [ARTEX pentest](#artex-autonomous-pentest--juice-shop) · [Research pipeline tests](#research-pipeline-tests) · [Historical Strix results](#historical-strix-results)
+[Run benchmarks](RUNNING.md) · [Update the reports](REORG.md) · [Use cases](#engine-and-model-recommendations) · [Prompt processing](#prompt-processing) · [Detailed results](#detailed-results)
+
+## Benchmark overview
+
+All rates are tokens/s. **PP** measures prompt processing. **TP128** measures generation of 128 tokens (TG128 in llama-bench). **HTTP** includes server request overhead. **—** means no measured rate.
+
+Each row summarizes one configuration. Workload notes and rates can come from different runs. See [measurement selection](REORG.md#how-the-overview-selects-measurements) for the details.
+
+{overview(records)}
+
+## Detailed results
+
+| Report | What to look for |
+|---|---|
+| [Machine comparison](reports/comparison.md#machine-comparison) | Matching settings, engine builds, workload scores and links to each run |
+| [Likely matches](reports/comparison.md#likely-matches) | Older Strix runs with incomplete settings alongside dual GPU results |
+| [Strix Halo](reports/strix.md) | [Inference](reports/strix.md#inference) · [Agnes](reports/strix.md#agnes-31-flash) · [Nano](reports/strix.md#mistral-5-nano) · [Code](reports/strix.md#generated-code) · [Agents](reports/strix.md#agents) · [Search](reports/strix.md#live-search) · [Compatibility](reports/strix.md#compatibility) |
+| [Workload tests](reports/workloads.md) | [Gufo and Hermes](reports/workloads.md#hermes-tool-check) · [Dual GPU long context](reports/workloads.md#long-context-on-dual-5060ti) · [Refusals](reports/workloads.md#refusal-tests) · [ARTEX](reports/workloads.md#artex-autonomous-pentest--juice-shop) · [Research](reports/workloads.md#research-pipeline-tests) |
+| [Source data](data/) | [CSV summaries and trials](data/) · [Strix JSON](results/strix-halo/) · [Dual GPU JSON](results/dual-5060ti/) |
+
+### Hardware
 
 | Machine ID | Hardware | System memory |
 |---|---|---|
 | strix-halo | Ryzen AI Max+ 395 · Radeon 8060S | 128 GiB unified |
 | dual-5060ti | Two NVIDIA GeForce RTX 5060 Ti cards | 128 GB DDR4 |
 
-The machine label identifies the inference host. GPU count records the devices used by the engine. The dual system's card capacities and CPU are unspecified. CPU projections are labeled separately from measured results.
+The dual system's card capacities and CPU are unspecified.
 
 {(root/"recommendations.md").read_text().strip()}
 
 ## Prompt processing
 
-Strix Halo, December 31, 2026. Rates are tokens/s. PP measures prompt processing and TG measures generation. 64K means 65,536 tokens and 256K means 262,144. The 32 profiles include different draft modes and adapter settings. A dash means the size was omitted. The 256K CPU runs were replaced with 8K tests. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
+HTTP decode tests used up to 256 output tokens for Nano and 128 for other suites. Drafting can favor the repetitive test prompt.
+
+The Strix Halo matrix was recorded on December 31, 2026. Rates are tokens/s. TG is the llama-bench name for TP. 64K means 65,536 tokens and 256K means 262,144. The archived profiles include different draft modes and adapter settings. CPU tests used 8K through 64K. The 256K CPU estimates appear below. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
 
 {table('throughput','Model|Quant|Engine|PP512|TG128|PP8K|PP12K|PP16K|PP24K|PP64K|PP256K','model quant engine pp512 tg128 pp8192 pp12288 pp16384 pp24576 pp65536 pp262144')}
 
@@ -90,7 +130,23 @@ The 64K prediction uses only the 8K, 12K, 16K and 24K measurements. The 256K est
 
 {cpu_estimates()}
 
-{report([*references(),*load_results()])}
+### Portable speed tests
+
+Each run links to its samples and settings. PP-only runs can test any requested length. A failed size is recorded in the run file.
+
+{speed_runs(records)}
+"""
+comparison = f"""# Comparing machines
+
+[Overview](../README.md) · [Likely matches](#likely-matches) · [Workload tests](workloads.md) · [Strix archive](strix.md)
+
+{report([*references(), *records]).replace('](results/', '](../results/')}
+"""
+gufo = f"""# Workload tests
+
+[Overview](../README.md) · [Machine comparison](comparison.md) · [Strix archive](strix.md)
+
+
 
 ## Gufo on Strix Halo · December 26, 2026
 
@@ -115,6 +171,8 @@ DFlash2 uses the [Q4_K_M drafter](https://huggingface.co/gufo-org/Qwen4-35B-A3B-
 
 **Long-context check on strix-halo.** Qwen4 35B with Gufo 0.45.0 DFlash2 passed one additional Hermes test in 65.703 seconds. With compaction disabled, the first request contained 246,928 tokens. The agent used the host name given before 245,760 repetitions of a padding token to call the mock tool once. The follow-up had 247,000 tokens, including 246,981 cached tokens, and returned the expected 73 hours. This checks retrieval across synthetic padding. Accuracy on large codebases remains unmeasured.
 
+"""
+comparison += f"""
 ## Likely matches
 
 These rows use the same weights and suite, but the Strix archive did not record their context size, build or every reasoning setting. Most Strix runs of that period used 4,096 tokens. The dual-5060ti rows used 4,096, except dealign, which used 65,536 on both machines. Treat differences as indicative only.
@@ -123,10 +181,12 @@ Labels containing `-mtp` used Multi-Token Prediction (MTP), a form of speculativ
 
 The dual-5060ti Cyber rows load the [Cyber adapter](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF) (`--lora`, scale 1) on the same UD-Q4_K_XL file. The Strix archive does not name its adapter file, so this match is likely, not confirmed. The adapter edits the expert layers, and llama.cpp b13590 has no fast CUDA path for adapters this narrow, which roughly halves its speed there. `Qwen4-35B-A3B-Cyber-Q4_K_M` is the same author's file with the edit merged in. It avoids that cost but uses a different quantization and has no MTP layer.
 
-{likely(load_results())}
+{likely(records).replace('](results/', '](../results/')}
 
-Nano's own suite, the coding test and live search on dual-5060ti are listed under [Machine comparison](#machine-comparison). Compare them with the Strix [Nano](#mistral-5-nano), [generated code](#generated-code) and [live search](#live-search) tables. The dual-5060ti Nano runs used llama.cpp at low effort with recommended sampling, and MTP only where the label says so. Its search runs used the same OpenCode and Pi versions with a separate MCP search tool backed by SearXNG.
+Nano's own suite, the coding test and live search on dual-5060ti are listed under [Machine comparison](comparison.md#machine-comparison). Compare them with the Strix [Nano](strix.md#mistral-5-nano), [generated code](strix.md#generated-code) and [live search](strix.md#live-search) tables. The dual-5060ti Nano runs used llama.cpp at low effort with recommended sampling, and MTP only where the label says so. Its search runs used the same OpenCode and Pi versions with a separate MCP search tool backed by SearXNG.
 
+"""
+workloads = gufo + f"""
 ## Long context on dual-5060ti
 
 Qwen4 35B UD-Q4_K_XL fits a 262,144-token window on the two cards only with a Q8_0 context cache (labels containing `-q8kv`). With MTP it also needed `-ts 27,23` and `-ub 256`, and left only a few hundred MiB free per card. One extra request put a host name before 245,760 repetitions of a padding token, then asked for a tool call. Both setups called the tool correctly and gave the expected uptime: 69.5 seconds in total without MTP and 112.3 with it, for a 245,975-token prompt. This was sent straight to the server, so it is not the same test as the Hermes run above.
@@ -147,7 +207,7 @@ GT credited counts the labeled vulnerabilities the judge accepted before the tra
 
 {table('artex-pentest','Subject|Engine|Cap s|Status|Runtime s|GT credited /8|Findings|Dropped|Final /8','subject engine cap_s status runtime_s credited findings dropped final')}
 
-The agents bind real proof traffic to their findings — baseline, proof and verification exchanges captured during the run — so the traffic gate passes and final detections survive it. The two DFlash2 Cyber runs each credited three of the eight labeled vulnerabilities; the plain-decode Cyber runs credited two, two and zero. Within the 30-minute cap the faster DFlash2 run covered more ground than the plain 30-minute run (three against zero), and the SQL injection authentication bypass on the login form recurs across runs. DFlash2 is lossless speculative decoding; its decode rate on the predictable speed prompt is in [Machine comparison](#machine-comparison). The uncensored Nano abliteration credited one. Final still trails the eight-item ground truth, and the agents also surface real issues beyond the checklist that count as discovery candidates rather than misses; these are single time-capped runs, so treat differences as suggestive and rerun before relying on them. The dealignai model has no row: its task ran about 59 minutes under a 30-minute cap, never reached a terminal state in time, and produced no graded report.
+The agents bind real proof traffic to their findings — baseline, proof and verification exchanges captured during the run — so the traffic gate passes and final detections survive it. The two DFlash2 Cyber runs each credited three of the eight labeled vulnerabilities; the plain-decode Cyber runs credited two, two and zero. Within the 30-minute cap the faster DFlash2 run covered more ground than the plain 30-minute run (three against zero), and the SQL injection authentication bypass on the login form recurs across runs. DFlash2 is lossless speculative decoding; its decode rate on the predictable speed prompt is in [Machine comparison](comparison.md#machine-comparison). The uncensored Nano abliteration credited one. Final still trails the eight-item ground truth, and the agents also surface real issues beyond the checklist that count as discovery candidates rather than misses; these are single time-capped runs, so treat differences as suggestive and rerun before relying on them. The dealignai model has no row: its task ran about 59 minutes under a 30-minute cap, never reached a terminal state in time, and produced no graded report.
 
 An earlier version of this section reported every final as zero and attributed it to missing traffic binding. That was a defect in the benchmark's own grader, which read the finding-to-traffic bindings from the wrong API field, not a limit of the agent; the numbers above use the corrected grader.
 
@@ -159,13 +219,18 @@ Only totals are published. The inputs, claims and responses are private, so thes
 
 {table('deep-research','Model|Engine|GPUs|Draft|Effort|Slots|Run|Correct /124|Wrong supports|Wrong contradicts|Checks/min|Chunks/min|Kept|No quote|Bad JSON','model engine gpus draft_model effort slots run claims_correct wrong_supports wrong_contradicts claims_per_min chunks_per_min claims_kept quote_missing bad_json')}
 
-[Totals and builds](data/deep-research.csv)
+[Totals and builds](../data/deep-research.csv)
+
+"""
+strix = f"""# Strix Halo archive
+
+[Overview](../README.md) · [Machine comparison](comparison.md) · [Workload tests](workloads.md)
 
 ## Historical Strix results
 
-December 21–25, 2026. The comparison above reuses eight labeled Strix reference rows from the following archive. They are not additional measurements. The [CSV files](data/) preserve extra precision and individual trial measurements.
+The archive starts on December 21, 2026 and includes later inference and compatibility tests. The [machine comparison](comparison.md) reuses eight labeled Strix reference rows from the following archive. They are not additional measurements. The [CSV files](../data/) preserve extra precision and individual trial measurements.
 
-## Historical Strix recommendations
+### Historical Strix recommendations
 
 | Workload | Pick | Evidence |
 |---|---|---|
@@ -227,7 +292,7 @@ Temperature was zero. The initial UD runs preceded the external drafter. The fir
 
 {nano(False)}
 
-Each speed sample allowed 256 completion tokens. Reported throughput averages samples with a visible number-list prefix. A single valid repeat is weaker evidence. These runs used short prompts, and downloads overlapped some runs. Temperature peaks are sampled readings. [Nano results](data/nano.csv) · [Request metrics](data/nano-trials.csv)
+Each speed sample allowed 256 completion tokens. Reported throughput averages samples with a visible number-list prefix. A single valid repeat is weaker evidence. These runs used short prompts, and downloads overlapped some runs. Temperature peaks are sampled readings. [Nano results](../data/nano.csv) · [Request metrics](../data/nano-trials.csv)
 
 ## Generated code
 
@@ -252,7 +317,7 @@ HTTP tokens/s is the median of repeated 128-token capped requests, including req
 
 For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp profile used Jinja, flash attention, Q8_0 K/V cache, a BF16 projector and thinking off. Suite 6 used top-p 0.8, top-k 20, presence penalty 1.5 and seed 42. The Cyber adapter used scale 1. The Qwen3.8 27B hipEngine retry disabled thinking. API-only runs depend on the server configuration and do not independently identify the loaded weights.
 
-[Inference results](data/inference.csv) · [Per-request metrics](data/inference-trials.csv) · [Synthetic samples and settings](data/synthetic.csv)
+[Inference results](../data/inference.csv) · [Per-request metrics](../data/inference-trials.csv) · [Synthetic samples and settings](../data/synthetic.csv)
 
 ### Agnes 3.1 Flash
 
@@ -268,7 +333,7 @@ The baseline and guided prompts normally used temperature zero with a 192-token 
 
 {table('agents','ID|Model|Engine|Prompt|Cases|Routes|Answers|First|P95|Total|GiB|W','id model engine prompt requests routes answer_matches median_first_s p95_first_s median_total_s GiB mean_sensor_W',agents)}
 
-[Agent results](data/agents.csv) · [Individual trial metrics](data/agent-trials.csv)
+[Agent results](../data/agents.csv) · [Individual trial metrics](../data/agent-trials.csv)
 
 ## Live search
 
@@ -292,6 +357,9 @@ Initial Qwen2.5 7B Q4_K_M smoke tests with 99 requested GPU layers. Synthetic me
 
 ## Data handling
 
-This repository contains benchmark metrics and selected settings. The runner includes synthetic test inputs. Raw conversations, model responses, generated answers, logs, private host identifiers, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild this README from reviewed data with `python3 render.py`.
+This repository contains benchmark metrics and selected settings. The runner includes synthetic test inputs. Raw conversations, model responses, generated answers, logs, private host identifiers, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild the reports from reviewed data with `python3 render.py`.
 """
-(root/'README.md').write_text(doc)
+(root / 'reports').mkdir(exist_ok=True)
+for path, content in [('README.md', doc), ('reports/comparison.md', comparison),
+                      ('reports/workloads.md', workloads), ('reports/strix.md', strix)]:
+    (root / path).write_text(content.strip() + '\n', encoding='utf-8')

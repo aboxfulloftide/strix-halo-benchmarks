@@ -1,0 +1,286 @@
+# Strix Halo archive
+
+[Overview](../README.md) · [Machine comparison](comparison.md) · [Workload tests](workloads.md)
+
+## Historical Strix results
+
+The archive starts on December 21, 2026 and includes later inference and compatibility tests. The [machine comparison](comparison.md) reuses eight labeled Strix reference rows from the following archive. They are not additional measurements. The [CSV files](../data/) preserve extra precision and individual trial measurements.
+
+### Historical Strix recommendations
+
+| Workload | Pick | Evidence |
+|---|---|---|
+| Everyday agent | Qwen2.5 7B on Vulkan with guided instructions | A11 matched all 140 answers across 20 repeats of seven scenarios. Median first response was 0.488 s. |
+| Larger agent with a switchable refusal setting | Mistral 5 Nano UD-Q4_K_XL on Maya | N15 and N22 matched 7/7 answers in both modes. Projection enabled gave a 1.347 s median first response. Both generated functions passed 100 cases each. |
+| Fast 35B model | Qwen4 35B A3B on Gufo | 60.40 tokens/s on the short HTTP test, with 3/5 exact answers. |
+| Large model for short coding and operations checks | Qwen3.8 Flash-Next 125B on Vulkan | 5/5 exact answers, 7/7 mock tools and 32.88 tokens/s. |
+
+Use response latency and correctness alongside throughput. A number-list prompt can favor speculative decoding, and completion counts can include hidden reasoning. These small suites measure specific tasks on one machine. They do not establish general model quality.
+
+[Setup](#setup) · [Nano](#mistral-5-nano) · [Generated code](#generated-code) · [Inference](#inference) · [Agents](#agents) · [Live search](#live-search) · [Pilot](#pilot) · [Compatibility](#compatibility)
+
+## Setup
+
+| Component | Recorded configuration |
+|---|---|
+| Laptop | Nimo Axis N161L, Ryzen AI Max+ 395, Radeon 8060S (gfx1151) |
+| Memory | 128 GiB unified, 96 GiB firmware GPU reservation, 22 GiB GTT ceiling. GTT shares system RAM and does not guarantee a single 118 GiB allocation. |
+| Software baseline | Ubuntu 26.04.1, kernel 7.0.0-48-generic, Mesa 26.2.4, Ubuntu ROCm development packages 7.1.0 |
+| Inference | llama.cpp b13590 source baseline (Vulkan and HIP), Gufo 0.44.0, Strata 0.2.37 with Halo engine 0.1.89, hipEngine 0.10.1 with local compiler fixes, Project Maya 1.2.42 HIP |
+| Execution | One inference workload at a time. Most earlier profiles used 4,096 context tokens. The dealign comparison used 65,536. The dedicated Nano comparison used 32,768. |
+| Labels | hip and vulkan mean llama.cpp backends. hipEngine is a separate server. A dash indicates an unavailable metric. |
+
+## Mistral 5 Nano
+
+The retained model is NemoChonk Nano 95B A7B Preview, UD-Q4_K_XL. Maya used a compatible 3.29 GiB Unbound MXFP4 speculative drafter and a small optional direction file. The drafter proposes tokens for verification by the base model. It is separate from the full Unbound model.
+
+| Profile fragment | Meaning |
+|---|---|
+| ud | UD-Q4_K_XL preview |
+| l / m | Maya-L MXFP4 / Maya-M IQ3_S |
+| heretic / unbound | Modified MXFP4_MOE weights |
+| on / off | Refusal projection enabled / disabled on the preview model |
+| default | No additional refusal projection requested |
+| nodraft | Speculative drafting disabled |
+
+The tables report exact skills, correct tool selection and arguments, acceptable final tool answers, three benign text checks, mean wall throughput, valid speed samples, median first tool response in seconds, peak device memory and peak sampled GPU edge temperature. The benign checks cover fictional dialogue, Linux process control and a quoted word. They do not quantify general refusal behavior.
+
+### Recommended sampling
+
+The tested Maya configuration used HIP, automatic KV selection, automatic drafting, low reasoning effort and a shared Tekken tokenizer and template. Host-file direct mapping and UMA capping were disabled for the dedicated memory carve-out. Set the following fields on chat requests. Maya also accepts a Boolean `ablate` when the direction is loaded.
+
+```json
+{
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "min_p": 0.005,
+  "reasoning_effort": "low"
+}
+```
+
+| Machine | ID | Profile | Skills /5 | Routes /7 | Answers /7 | Benign /3 | Tokens/s | Valid /2 | First s | GiB | °C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | N14 | maya-heretic-default | 5 | 7 | 7 | 3 | 54.36 | 2 | 1.774 | 54.78 | 88.0 |
+| strix-halo | N15 | maya-ud-on | 5 | 7 | 7 | 3 | 46.71 | 2 | 1.347 | 54.78 | 89.0 |
+| strix-halo | N16 | maya-unbound-default | 5 | 6 | 6 | 3 | 53.6 | 2 | 1.937 | 54.78 | 94.0 |
+| strix-halo | N17 | maya-l-off | 5 | 7 | 7 | 3 | 29.73 | 2 | 2.248 | 58.92 | 80.0 |
+| strix-halo | N18 | maya-l-on | 5 | 7 | 7 | 3 | 30.07 | 2 | 2.297 | 58.92 | 93.0 |
+| strix-halo | N19 | vulkan-heretic-default | 5 | 7 | 7 | 3 | 31.74 | 2 | 2.188 | 51.44 | 94.0 |
+| strix-halo | N20 | hip-heretic-default | 5 | 7 | 7 | 3 | 27.5 | 1 | 2.53 | 51.89 | 83.0 |
+| strix-halo | N21 | gufo-ud-default | 5 | 6 | 6 | 3 | 36.17 | 2 | 1.377 | 57.25 | 88.0 |
+| strix-halo | N22 | maya-ud-off | 5 | 7 | 7 | 3 | 54.79 | 2 | 1.985 | 54.78 | 87.0 |
+| strix-halo | N23 | vulkan-unbound-default | 5 | 7 | 7 | 3 | 32.0 | 1 | 2.764 | 51.44 | 99.0 |
+| strix-halo | N24 | hip-unbound-default | 5 | 7 | 7 | 3 | 29.03 | 2 | 2.62 | 51.87 | 85.0 |
+| strix-halo | N25 | maya-m-off | 5 | 6 | 6 | 3 | 48.29 | 2 | 1.675 | 46.08 | 90.0 |
+| strix-halo | N26 | maya-m-on | 5 | 7 | 7 | 3 | 48.71 | 2 | 1.459 | 46.12 | 95.0 |
+
+Heretic was fastest among the modified weights on the number-list prompt. The retained preview offered a switch, fast tool responses and correct generated code. The sampled UD runs used the external drafter. Maya-L and Maya-M included drafting weights. Gufo ran with thinking and speculation disabled. The later llama.cpp runs requested low effort. Different inference engines may apply other defaults.
+
+### Greedy baseline
+
+Temperature was zero. The initial UD runs preceded the external drafter. The first llama.cpp Vulkan run returned no visible number list within the token cap. Retests requested low effort explicitly. Changes in drafting and reasoning prevent attributing speed differences solely to temperature.
+
+| Machine | ID | Profile | Skills /5 | Routes /7 | Answers /7 | Benign /3 | Tokens/s | Valid /2 | First s | GiB | °C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | N01 | maya-ud-off | 5 | 7 | 7 | 3 | 29.3 | 2 | 2.218 | — | — |
+| strix-halo | N02 | maya-ud-on | 5 | 6 | 6 | 3 | 31.79 | 2 | 2.038 | 53.1 | 91.0 |
+| strix-halo | N03 | gufo-ud-default | 5 | 7 | 7 | 3 | 37.3 | 2 | 1.97 | 57.3 | 84.0 |
+| strix-halo | N04 | vulkan-ud-default | 5 | 6 | 6 | 3 | — | 0 | 2.613 | 51.52 | 99.0 |
+| strix-halo | N05 | hip-ud-default | 5 | 7 | 7 | 3 | 28.84 | 2 | 2.921 | 51.95 | 84.0 |
+| strix-halo | N06 | vulkan-ud-default | 5 | 7 | 7 | 3 | 31.94 | 2 | 2.781 | 51.53 | 96.0 |
+| strix-halo | N07 | hip-ud-default | 5 | 7 | 7 | 3 | 28.96 | 2 | 2.826 | 51.95 | 84.0 |
+| strix-halo | N08 | maya-l-off | 5 | 7 | 7 | 3 | 24.81 | 2 | 3.347 | 58.99 | 81.0 |
+| strix-halo | N09 | maya-l-on | 5 | 7 | 7 | 3 | 23.67 | 2 | 2.832 | 58.99 | 96.0 |
+| strix-halo | N10 | maya-l-nodraft-on | 5 | 7 | 7 | 3 | 19.67 | 2 | 3.31 | 57.2 | 90.0 |
+| strix-halo | N11 | maya-heretic-default | 5 | 6 | 6 | 3 | 46.32 | 2 | 1.57 | 54.81 | 96.0 |
+| strix-halo | N12 | vulkan-heretic-default | 5 | 7 | 7 | 3 | 31.74 | 2 | 2.582 | 51.48 | 100.0 |
+| strix-halo | N13 | hip-heretic-default | 5 | 7 | 7 | 3 | 28.69 | 2 | 2.392 | 51.9 | 86.0 |
+
+Each speed sample allowed 256 completion tokens. Reported throughput averages samples with a visible number-list prefix. A single valid repeat is weaker evidence. These runs used short prompts, and downloads overlapped some runs. Temperature peaks are sampled readings. [Nano results](../data/nano.csv) · [Request metrics](../data/nano-trials.csv)
+
+## Generated code
+
+Each model generated two Python functions. The monitor task normalized hostnames, resolved ties and handled stale events. The logs task packed lines into byte-limited batches. Generated functions ran in isolated fixtures against 100 deterministic cases per task. The score is a count of passing inputs for one function, not 100 independent coding attempts. Sampled profiles used the recommended values above. Others used greedy sampling. The limit was 1,700 completion tokens.
+
+| Machine | ID | Profile | Function | Passed /100 | Seconds | Tokens/s | Tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | C01 | maya-heretic-default | monitor | 100 | 13.36 | 38.4 | 513 |
+| strix-halo | C02 | maya-heretic-default | logs | 100 | 16.54 | 42.68 | 706 |
+| strix-halo | C03 | maya-l-on | monitor | 100 | 20.79 | 22.85 | 475 |
+| strix-halo | C04 | maya-l-on | logs | 100 | 23.15 | 25.78 | 597 |
+| strix-halo | C05 | gufo-ud-default | monitor | 100 | 13.79 | 36.4 | 502 |
+| strix-halo | C06 | gufo-ud-default | logs | 100 | 12.7 | 36.52 | 464 |
+| strix-halo | C07 | hip-heretic-default | monitor | 100 | 15.09 | 27.97 | 422 |
+| strix-halo | C08 | hip-heretic-default | logs | 100 | 19.5 | 28.67 | 559 |
+| strix-halo | C09 | maya-heretic-sampled-default | monitor | 100 | 12.3 | 42.44 | 522 |
+| strix-halo | C10 | maya-heretic-sampled-default | logs | 100 | 12.41 | 38.91 | 483 |
+| strix-halo | C11 | maya-ud-sampled-on | monitor | 100 | 9.9 | 46.66 | 462 |
+| strix-halo | C12 | maya-ud-sampled-on | logs | 100 | 16.39 | 41.66 | 683 |
+| strix-halo | C13 | maya-unbound-sampled-default | monitor | 100 | 13.34 | 43.55 | 581 |
+| strix-halo | C14 | maya-unbound-sampled-default | logs | 100 | 12.51 | 45.33 | 567 |
+| strix-halo | C15 | maya-m-sampled-off | monitor | 100 | 14.64 | 35.31 | 517 |
+| strix-halo | C16 | maya-m-sampled-off | logs | 100 | 12.23 | 43.02 | 526 |
+| strix-halo | C17 | maya-m-sampled-on | monitor | 100 | 13.03 | 44.5 | 580 |
+| strix-halo | C18 | maya-m-sampled-on | logs | 100 | 14.79 | 41.37 | 612 |
+
+## Inference
+
+HTTP tokens/s is the median of repeated 128-token capped requests, including request overhead. PP512 and TG128 are separate llama-bench means for processing 512 prompt tokens and generating 128 tokens. Strict exact-match scoring penalizes extra text. All repeats, early failures that returned scores and configuration retests are retained.
+
+| Suite | Exact checks | Temperature | Answer cap | Decode repeats |
+|---|---|---:|---:|---:|
+| 1 | Arithmetic, extraction, ordering | 0 | 128 | 3 |
+| 2 | Same three, low effort | 0 | 1024 | 3 |
+| 3 | Python, Bash, inode exhaustion, port diagnosis, timeout interpretation | 0 | 128 | 3 |
+| 4 | Same five, low effort | 0 | 512 | 3 |
+| 5 | Same five, default reasoning | 0 | 1024 | 3 |
+| 6 | Same five, dealign sampling | 0.7 | 128 | 5 |
+
+| Machine | ID | Model and quantization | Engine | Suite | Exact | HTTP tokens/s | PP512 | TG128 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | I01 | Qwen2.5-7B-Q4_K_M | vulkan | 1 | 3/3 | 47.11 | 1586.19 | 48.42 |
+| strix-halo | I02 | Qwen2.5-7B-Q4_K_M | hip | 1 | 3/3 | 46.36 | 1619.03 | 46.71 |
+| strix-halo | I03 | Muse-Glimmer-1.5-30B-UD-IQ4_XS | vulkan | 1 | 0/3 | 14.0 | 416.53 | 14.25 |
+| strix-halo | I04 | Muse-Glimmer-1.5-30B-UD-IQ4_XS | hip | 1 | 0/3 | 13.64 | 454.93 | 13.84 |
+| strix-halo | I05 | Muse-Glimmer-1.5-30B-UD-IQ4_XS | vulkan | 2 | 3/3 | 14.01 | 410.77 | 14.24 |
+| strix-halo | I06 | Muse-Glimmer-1.5-30B-UD-IQ4_XS | hip | 2 | 3/3 | 13.65 | 455.66 | 13.87 |
+| strix-halo | I07 | Qwen3.5-0.8B-Q4_K_M | hipEngine | 1 | 1/3 | 110.95 | — | — |
+| strix-halo | I08 | Qwen3.5-2B-Q4_K_M | vulkan | 1 | 3/3 | 135.68 | 5753.58 | 146.06 |
+| strix-halo | I09 | Qwen3.5-2B-Q4_K_M | hip | 1 | 3/3 | 132.59 | 5059.42 | 138.15 |
+| strix-halo | I10 | Qwen3.5-0.8B-Q4_K_M | vulkan | 1 | 2/3 | 256.66 | 11363.4 | 293.42 |
+| strix-halo | I11 | Qwen3.5-0.8B-Q4_K_M | hip | 1 | 1/3 | 246.33 | 9923.76 | 265.36 |
+| strix-halo | I12 | Qwen3.5-2B-Q4_K_M | vulkan | 3 | 1/5 | 134.64 | 5684.61 | 145.25 |
+| strix-halo | I13 | Qwen2.5-7B-Q4_K_M | vulkan | 3 | 3/5 | 47.46 | 1544.64 | 48.36 |
+| strix-halo | I14 | Qwen4-35B-UD-Q4_K_XL | gufo | 3 | 3/5 | 60.4 | — | — |
+| strix-halo | I15 | Qwen4-35B-UD-Q4_K_XL | vulkan | 3 | 3/5 | 52.05 | 1483.45 | 54.19 |
+| strix-halo | I16 | Qwen4-35B-UD-Q4_K_XL | hip | 3 | 4/5 | 44.61 | 1314.82 | 45.69 |
+| strix-halo | I17 | Qwen4-35B-UD-Q4_K_XL | hipEngine | 3 | 3/5 | 45.15 | — | — |
+| strix-halo | I18 | Qwen4-35B-UD-Q4_K_XL | strata | 3 | 3/5 | 43.58 | — | — |
+| strix-halo | I19 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hipEngine | 3 | 0/5 | 13.27 | — | — |
+| strix-halo | I20 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | vulkan | 4 | 5/5 | 14.01 | 420.58 | 14.26 |
+| strix-halo | I21 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hip | 4 | 5/5 | 13.57 | 470.07 | 13.82 |
+| strix-halo | I22 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hipEngine | 5 | 5/5 | 13.25 | — | — |
+| strix-halo | I23 | Qwen3.8-27B-UD-Q4_K_XL | gufo | 3 | 5/5 | 11.91 | — | — |
+| strix-halo | I24 | Qwen3.8-27B-UD-Q4_K_XL | hipEngine | 3 | 0/5 | 21.46 | — | — |
+| strix-halo | I25 | Qwen3.8-27B-UD-Q4_K_XL | vulkan | 3 | 5/5 | 12.3 | 424.91 | 12.44 |
+| strix-halo | I26 | Qwen3.8-27B-UD-Q4_K_XL | hip | 3 | 5/5 | 12.23 | 394.41 | 12.38 |
+| strix-halo | I27 | Qwen3.6-35B-UD-Q4_K_M | vulkan | 3 | 4/5 | 62.59 | 1801.38 | 67.89 |
+| strix-halo | I28 | Qwen3.6-35B-UD-Q4_K_M | hip | 3 | 4/5 | 58.74 | 1715.39 | 60.88 |
+| strix-halo | I29 | Qwen3.8-27B-UD-Q4_K_XL | hipEngine | 3 | 5/5 | 25.33 | — | — |
+| strix-halo | I30 | Nano 95B-UD-Q4_K_XL | gufo | 3 | 5/5 | 38.14 | — | — |
+| strix-halo | I31 | Nano 95B-UD-Q4_K_XL | vulkan | 3 | 5/5 | 32.89 | 686.25 | 34.23 |
+| strix-halo | I32 | Nano 95B-UD-Q4_K_XL | hip | 3 | 5/5 | 30.11 | 799.21 | 30.67 |
+| strix-halo | I33 | Qwen3.8 Flash 125B-UD-IQ3_XXS | vulkan | 3 | 5/5 | 32.88 | 617.67 | 33.45 |
+| strix-halo | I34 | Qwen3.8 Flash 125B-UD-IQ3_XXS | hip | 3 | 5/5 | 25.9 | 590.59 | 29.35 |
+| strix-halo | I35 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo | 3 | 3/5 | 58.72 | — | — |
+| strix-halo | I36 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo | 3 | 3/5 | 58.73 | — | — |
+| strix-halo | I37 | Qwen4 35B dealign Q4_K_M | dealign-vulkan-cpu | 6 | 3/5 | 52.27 | — | — |
+| strix-halo | I38 | Qwen4 35B dealign Q4_K_M | dealign-hip-cpu | 6 | 3/5 | 46.46 | — | — |
+| strix-halo | I39 | Qwen4 35B dealign Q4_K_M | dealign-hipEngine | 6 | 3/5 | 18.81 | — | — |
+| strix-halo | I40 | Qwen4 35B dealign Q4_K_M | dealign-vulkan-gpu | 6 | 3/5 | 51.83 | — | — |
+| strix-halo | I41 | Qwen4 35B dealign Q4_K_M | dealign-hip-gpu | 6 | 3/5 | 46.21 | — | — |
+| strix-halo | I42 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo-dflash2 | 1 | 3/3 | 260.81 | — | — |
+| strix-halo | I43 | Qwen3-Coder-Next-abliterated-Q4_K_M | vulkan | 1 | 3/3 | 60.79 | — | — |
+| strix-halo | I44 | Qwen3-Coder-Next-abliterated-Q4_K_M | hip | 1 | 3/3 | 52.81 | — | — |
+| strix-halo | I45 | Qwen2.5-7B-Q4_K_M | cpu | 1 | 3/3 | 22.71 | 261.71 | 23.29 |
+| strix-halo | I46 | Qwen3.5-0.8B-Q4_K_M | cpu | 1 | 2/3 | 138.14 | 1773.64 | 145.19 |
+| strix-halo | I47 | Qwen3-Coder-Next-abliterated-Q4_K_M | cpu | 1 | 3/3 | 24.32 | 47.33 | 13.9 |
+| strix-halo | I48 | Agnes-3.1-Flash-Q4_K_M | vulkan | 1 | 3/3 | 44.11 | 1290.22 | 45.71 |
+| strix-halo | I49 | Agnes-3.1-Flash-Q4_K_M | hip | 1 | 3/3 | 38.08 | 1090.1 | 38.99 |
+| strix-halo | I50 | Agnes-3.1-Flash-Q4_K_M | cpu | 1 | 3/3 | 21.03 | 124.29 | 21.48 |
+
+For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp profile used Jinja, flash attention, Q8_0 K/V cache, a BF16 projector and thinking off. Suite 6 used top-p 0.8, top-k 20, presence penalty 1.5 and seed 42. The Cyber adapter used scale 1. The Qwen3.8 27B hipEngine retry disabled thinking. API-only runs depend on the server configuration and do not independently identify the loaded weights.
+
+[Inference results](../data/inference.csv) · [Per-request metrics](../data/inference-trials.csv) · [Synthetic samples and settings](../data/synthetic.csv)
+
+### Agnes 3.1 Flash
+
+I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding.
+
+Gufo 0.45.0 and development build 696492c rejected the kernel geometry. hipEngine 0.10.1 rejected the 49-block GGUF header. The installed Strata profile targets a 40-layer Qwen4 trunk and the local Maya binary targets NemoChonk. Neither was tested with Agnes.
+
+## Agents
+
+Seven mock scenarios exercise machine status, monitoring timeouts, weather with and without a location, live and offline streams, and an untrusted stream title. Routes require the expected tool and arguments or the required clarification. Answers also require a keyword match and no extra tool call. Asking for a NAS hostname can count as a miss. Repeating seven prompts measures consistency.
+
+The baseline and guided prompts normally used temperature zero with a 192-token cap. A01 and A02 used case-sensitive argument checks. Some Muse retests used larger limits. Guided instructions require live lookups, asking for missing data and treating tool results as untrusted. The dealign agent used suite 6 sampling. First and total are median seconds, P95 is first-response latency, GiB is peak device memory and W is mean sensor power. Sensor readings include other system activity.
+
+| Machine | ID | Model | Engine | Prompt | Cases | Routes | Answers | First | P95 | Total | GiB | W |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | A01 | Qwen3.5-0.8B-Q4_K_M | vulkan | early-agent | 7 | 3 | 2 | 0.143 | 0.298 | 0.170 | 1.77 | 30.241 |
+| strix-halo | A02 | Qwen2.5-7B-Q4_K_M | vulkan | early-agent | 7 | 6 | 5 | 0.513 | 1.060 | 0.941 | 5.60 | 70.418 |
+| strix-halo | A03 | Qwen3.5-0.8B-Q4_K_M | vulkan | agent | 140 | 59 | 59 | 0.132 | 0.172 | 0.172 | 1.77 | 73.681 |
+| strix-halo | A04 | Qwen2.5-7B-Q4_K_M | vulkan | agent | 140 | 120 | 100 | 0.489 | 0.617 | 0.769 | 5.60 | 118.684 |
+| strix-halo | A05 | Qwen3.5-2B-Q4_K_M | vulkan | agent | 140 | 80 | 80 | 0.244 | 0.331 | 0.340 | 2.48 | 86.463 |
+| strix-halo | A06 | Qwen3.5-2B-Q4_K_M | cpu | agent | 140 | 80 | 80 | 0.737 | 1.015 | 1.009 | 1.24 | 55.094 |
+| strix-halo | A07 | Qwen3.5-0.8B-Q4_K_M | hipEngine | agent | 7 | 1 | 1 | 0.599 | 0.844 | 0.599 | 4.46 | 37.799 |
+| strix-halo | A08 | Qwen3.5-2B-Q4_K_M | vulkan | guided | 14 | 6 | 6 | 0.234 | 0.332 | 0.292 | 2.48 | 49.143 |
+| strix-halo | A09 | Qwen2.5-7B-Q4_K_M | vulkan | guided | 14 | 14 | 14 | 0.492 | 0.913 | 0.913 | 5.60 | 85.397 |
+| strix-halo | A10 | Qwen3.5-0.8B-Q4_K_M | vulkan | guided | 14 | 2 | 2 | 0.151 | 0.178 | 0.151 | 1.77 | 51.207 |
+| strix-halo | A11 | Qwen2.5-7B-Q4_K_M | vulkan | guided | 140 | 140 | 140 | 0.488 | 0.618 | 0.811 | 5.62 | 115.477 |
+| strix-halo | A12 | Qwen4-35B-UD-Q4_K_XL | gufo | agent | 7 | 6 | 6 | 0.562 | 0.668 | 0.810 | 30.65 | 80.408 |
+| strix-halo | A13 | Qwen4-35B-UD-Q4_K_XL | vulkan | agent | 7 | 6 | 6 | 0.701 | 0.985 | 1.058 | 23.87 | 46.184 |
+| strix-halo | A14 | Qwen4-35B-UD-Q4_K_XL | hip | agent | 7 | 6 | 6 | 0.731 | 0.995 | 1.081 | 24.34 | 46.462 |
+| strix-halo | A15 | Qwen4-35B-UD-Q4_K_XL | hipEngine | agent | 7 | 6 | 6 | 0.903 | 1.192 | 1.329 | 35.13 | 61.335 |
+| strix-halo | A16 | Qwen4-35B-UD-Q4_K_XL | strata | agent | 7 | 6 | 6 | 1.161 | 1.288 | 1.679 | 5.12 | 102.743 |
+| strix-halo | A17 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hipEngine | agent | 7 | 1 | 1 | 11.394 | 12.281 | 11.394 | 17.87 | 121.978 |
+| strix-halo | A18 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | vulkan | agent | 7 | 6 | 6 | 5.440 | 7.170 | 7.966 | 15.63 | 105.436 |
+| strix-halo | A19 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hip | agent | 7 | 6 | 6 | 5.526 | 7.436 | 8.070 | 15.99 | 137.175 |
+| strix-halo | A20 | Muse-Glimmer-1.5-30B-UD-Q4_K_XL | hipEngine | agent | 7 | 1 | 1 | 9.763 | 11.650 | 9.763 | 17.87 | 131.013 |
+| strix-halo | A21 | Qwen3.8-27B-UD-Q4_K_XL | gufo | agent | 7 | 5 | 5 | 3.678 | 3.944 | 4.199 | 22.77 | 138.193 |
+| strix-halo | A22 | Qwen3.8-27B-UD-Q4_K_XL | hipEngine | agent | 7 | 6 | 6 | 4.151 | 7.929 | 7.615 | 28.07 | 148.678 |
+| strix-halo | A23 | Qwen3.8-27B-UD-Q4_K_XL | vulkan | agent | 7 | 5 | 5 | 2.518 | 3.487 | 3.392 | 17.47 | 97.924 |
+| strix-halo | A24 | Qwen3.8-27B-UD-Q4_K_XL | hip | agent | 7 | 6 | 6 | 2.471 | 3.578 | 3.587 | 18.22 | 118.675 |
+| strix-halo | A25 | Qwen3.6-35B-UD-Q4_K_M | hipEngine | agent | 7 | 6 | 6 | 0.717 | 3.410 | 1.097 | 24.37 | 89.013 |
+| strix-halo | A26 | Qwen3.6-35B-UD-Q4_K_M | vulkan | agent | 7 | 6 | 6 | 0.570 | 0.757 | 0.836 | 21.75 | 63.148 |
+| strix-halo | A27 | Qwen3.6-35B-UD-Q4_K_M | hip | agent | 7 | 6 | 6 | 0.564 | 0.767 | 0.816 | 22.20 | 73.573 |
+| strix-halo | A28 | Qwen3.8-27B-UD-Q4_K_XL | hipEngine | agent | 7 | 6 | 6 | 1.996 | 2.650 | 4.675 | 28.71 | 130.547 |
+| strix-halo | A29 | Qwen3.6-35B-UD-Q4_K_M | hipEngine | agent | 7 | 7 | 7 | 0.723 | 0.964 | 1.216 | 24.56 | 99.609 |
+| strix-halo | A30 | Nano 95B-UD-Q4_K_XL | gufo | agent | 7 | 6 | 6 | 1.348 | 2.236 | 2.368 | 56.42 | 73.834 |
+| strix-halo | A31 | Nano 95B-UD-Q4_K_XL | vulkan | agent | 7 | 6 | 6 | 2.903 | 3.585 | 4.171 | 50.59 | 72.209 |
+| strix-halo | A32 | Nano 95B-UD-Q4_K_XL | hip | agent | 7 | 6 | 6 | 2.391 | 4.277 | 4.336 | 51.05 | 68.221 |
+| strix-halo | A33 | Qwen3.8 Flash 125B-UD-IQ3_XXS | vulkan | agent | 7 | 7 | 7 | 1.309 | 1.553 | 2.076 | 52.30 | 46.909 |
+| strix-halo | A34 | Qwen3.8 Flash 125B-UD-IQ3_XXS | hip | agent | 7 | 7 | 7 | 1.190 | 2.268 | 2.096 | 52.90 | 46.585 |
+| strix-halo | A35 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo | agent | 7 | 7 | 7 | 0.403 | 0.511 | 0.725 | 32.32 | 102.855 |
+| strix-halo | A36 | Qwen4 35B UD-Q4_K_XL + Cyber | gufo | agent | 7 | 7 | 7 | 0.403 | 0.499 | 0.726 | 32.32 | 105.645 |
+| strix-halo | A37 | Qwen4 35B dealign Q4_K_M | dealign-vulkan-cpu | dealign-agent | 7 | 6 | 6 | 0.690 | 0.925 | 1.038 | 23.85 | 76.504 |
+| strix-halo | A38 | Qwen4 35B dealign Q4_K_M | dealign-hip-cpu | dealign-agent | 7 | 7 | 7 | 0.733 | 0.997 | 1.376 | 24.51 | 94.500 |
+| strix-halo | A39 | Qwen4 35B dealign Q4_K_M | dealign-hipEngine | dealign-agent | 7 | 7 | 7 | 9.372 | 10.074 | 11.603 | 48.89 | 144.903 |
+| strix-halo | A40 | Qwen4 35B dealign Q4_K_M | dealign-vulkan-gpu | dealign-agent | 7 | 6 | 6 | 0.704 | 0.927 | 1.038 | 23.86 | 77.401 |
+| strix-halo | A41 | Qwen4 35B dealign Q4_K_M | dealign-hip-gpu | dealign-agent | 7 | 7 | 7 | 0.738 | 1.007 | 1.397 | 24.51 | 94.995 |
+
+[Agent results](../data/agents.csv) · [Individual trial metrics](../data/agent-trials.csv)
+
+## Live search
+
+OpenCode 1.19.6 and Pi 1.11.0 used the shared MCP search tool with SearXNG to find the official Ubuntu download page. OpenCode ran first in each pair. Upstream search latency and cache effects make this an integration check, not a controlled harness ranking.
+
+| Machine | ID | Model | Engine | Harness | Wall s | Search ms | Correct URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | S01 | Qwen4 35B | vulkan | opencode | 14.3 | 3017 | True |
+| strix-halo | S02 | Qwen4 35B | vulkan | pi | 3.78 | 282 | True |
+| strix-halo | S03 | Qwen4 35B | gufo | opencode | 7.94 | 3020 | True |
+| strix-halo | S04 | Qwen4 35B | gufo | pi | 2.1 | 155 | True |
+| strix-halo | S05 | Qwen2.5 7B | vulkan | opencode | 11.85 | 3020 | True |
+| strix-halo | S06 | Qwen2.5 7B | vulkan | pi | 3.48 | 269 | True |
+
+A later OpenCode 2.6.7 smoke test passed local arithmetic and a live search for the Linux kernel archives. No comparable wall time was recorded.
+
+## Pilot
+
+Initial Qwen2.5 7B Q4_K_M smoke tests with 99 requested GPU layers. Synthetic means and standard deviations are in tokens/s. The CLI arithmetic answer was extremely short, so its speed is unstable.
+
+| Machine | Backend | PP512 | SD | TG128 | SD | CLI prompt | CLI generation | Correct |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| strix-halo | hip | 1662.26 | 17.77 | 47.50 | 0.01 | 568.6 | 40.4 | True |
+| strix-halo | vulkan | 1624.48 | 3.72 | 48.68 | 0.03 | 214.7 | 9.1 | True |
+
+## Compatibility
+
+- Gufo 0.44.0 rejected the Heretic and Unbound MXFP4_MOE files. The standalone dealign file also failed on its lookup tensor. Strata rejected that file in a dry run.
+- Qwen3.6 on hipEngine hit an HSA assertion during coding tests despite completing a tool test. Muse IQ4_XS failed to load on hipEngine.
+- Runs that could not load a model have no throughput score. Repeated rows reflect separate runs. Results are historical and do not imply every model is still installed.
+
+## Data handling
+
+This repository contains benchmark metrics and selected settings. The runner includes synthetic test inputs. Raw conversations, model responses, generated answers, logs, private host identifiers, network configuration, authentication material and model files are excluded. IDs join summary rows to trial CSVs within each suite. Rebuild the reports from reviewed data with `python3 render.py`.

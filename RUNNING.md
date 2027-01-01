@@ -13,7 +13,7 @@ Run the commands **on the computer hosting the model**. The inference suites con
    python3 -m unittest -v
    ```
 
-2. In your normal engine, load **Qwen2.5 7B Instruct Q4_K_M** with a **4,096-token** context, thinking off, one parallel slot, and tool support enabled. Use the same GGUF as the Strix reference [I13 and A11](README.md#machine-comparison). Start with the small model to check compatibility before loading larger weights. You can use either or both GPUs. Use the GPU count actually selected by the engine.
+2. In your normal engine, load **Qwen2.5 7B Instruct Q4_K_M** with a **4,096-token** context, thinking off, one parallel slot, and tool support enabled. Use the same GGUF as the Strix reference [I13 and A11](reports/comparison.md#machine-comparison). Start with the small model to check compatibility before loading larger weights. You can use either or both GPUs. Use the GPU count actually selected by the engine.
 
    [Qwen2.5 7B Instruct GGUF](https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF) · `Qwen2.5-7B-Instruct-Q4_K_M.gguf` · SHA-256 `65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423`.
 
@@ -39,17 +39,17 @@ Run the commands **on the computer hosting the model**. The inference suites con
 
    The runner defaults to port 8080 and selects the only model returned by the server. Otherwise add `--port NUMBER` and `--model API_ID`. Use the ID from `--list`. A local server requiring authentication can read a bearer key through the runner's `BENCH_API_KEY` environment variable. Set it only for the intended service. Do not put keys in files or Git. The server must support nonstreaming chat completions, report completion token usage and support function calls for tool suites.
 
-4. Inspect the new JSON and README. Each invocation creates a new file under `results/dual-5060ti/` or `results/strix-halo/`. Filenames contain the machine, UTC start time and random suffix. The same machine ID is embedded in the file. No copying or editing historical CSVs is needed.
+4. Inspect the new JSON, the overview and the changed reports. See [REORG.md](REORG.md) for the update workflow. Each invocation creates a new file under `results/dual-5060ti/` or `results/strix-halo/`. Filenames contain the machine, UTC start time and random suffix. The same machine ID is embedded in the file. No copying or editing historical CSVs is needed.
 
    ```bash
    git status --short
-   git add results/dual-5060ti README.md
+   git add results/dual-5060ti README.md reports/
    git diff --cached
    git commit -m "Record dual RTX 5060 Ti benchmarks"
    git push
    ```
 
-   Pull the updated branch on the other computer. If two machines publish concurrently, keep both sets of JSON and rerender README.md after incorporating both histories. The runner does not push automatically.
+   Pull the updated branch on the other computer. If two machines publish concurrently, keep both sets of JSON and rerender all reports after incorporating both histories. The runner does not push automatically.
 
 ## Strix Halo
 
@@ -88,7 +88,7 @@ python3 bench.py --machine strix-halo --suite pp --engine llama-cpu \
 
 Omit `--prompt-tokens` for the GPU defaults of 65,536 and 262,144 or the CPU defaults of 8,192, 12,288, 16,384 and 24,576. Use `--pp-repeats 3` for three measured passes. CPU selects `--device none -ngl 0`. Add `--no-repack` for memory-mapped Coder weights. Use `--host-ple` for Agnes or dealignai, and `--kv q8_0` for the dealignai profile. ROCm uses `--device ROCm0`. On the dual GPU host use its machine ID, actual GPU count and the appropriate CUDA build.
 
-Each size runs independently. The output contains the measured throughput, individual samples, elapsed time and selected settings. The suite saves successful sizes and exit codes if a backend rejects a length. The local model path and command output stay private. Run `python3 render.py` to include the new JSON in the machine comparison.
+Each size runs independently. The output contains the measured throughput, individual samples, elapsed time and selected settings. The suite saves successful sizes and exit codes if a backend rejects a length. The local model path and command output stay private. Run `python3 render.py` to include the new JSON in the overview, portable speed tests and machine comparison.
 
 The historical matrix includes other engines. Gufo uses its own `bench -p 65536,262144 -n 0 -r 1` with the matching model, draft and adapter options. The API measurements use a fresh uncached prompt and one generated token. See the [timing methods](README.md#prompt-processing) before comparing results.
 
