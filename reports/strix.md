@@ -195,7 +195,7 @@ For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp 
 
 ### Agnes 3.1 Flash
 
-I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding.
+I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding. The separate PP4K tests measured a single 4,096-token prompt per backend with the embedding table on CPU and Flash Attention enabled.
 
 Gufo 0.45.0 and development build 696492c rejected the kernel geometry. hipEngine 0.10.1 rejected the 49-block GGUF header. The installed Strata profile targets a 40-layer Qwen4 trunk and the local Maya binary targets NemoChonk. Neither was tested with Agnes.
 

@@ -96,7 +96,7 @@ class Tests(unittest.TestCase):
 
         records = [
             run('1', 'synthetic', pp512=200, tg128=30),
-            run('3', 'pp', pp65536=80),
+            run('3', 'pp', pp4096=120, pp65536=80),
             run('2', 'pp', pp65536=70, pp262144=20),
             dict(run('4', 'synthetic', pp512=150, tg128=15), gpus=1),
             run('5', 'v3', skills=3, possible=5, tps=36),
@@ -104,8 +104,8 @@ class Tests(unittest.TestCase):
         note = dict(base, model='Example-Q4', note='Local tools')
         with patch.object(overview, 'rows', side_effect=lambda name: [note] if name == 'use-cases' else []):
             text = overview.overview(records)
-        self.assertIn('| Example-Q4 | llama-cuda | 2 | 200.00 | 30.00 | 80.00 | 20.00 | 36.00 | Local tools |', text)
-        self.assertIn('| Example-Q4 | llama-cuda | 1 | 150.00 | 15.00 | — | — | — |', text)
+        self.assertIn('| Example-Q4 | llama-cuda | 2 | 200.00 | 30.00 | 120.00 | 80.00 | 20.00 | 36.00 | Local tools |', text)
+        self.assertIn('| Example-Q4 | llama-cuda | 1 | 150.00 | 15.00 | — | — | — | — |', text)
 
     def test_nano(self):
         self.run_cli('dual-5060ti','--suite','nano','--ablate','on')

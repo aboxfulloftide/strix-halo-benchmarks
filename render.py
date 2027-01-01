@@ -114,9 +114,9 @@ The dual system's card capacities and CPU are unspecified.
 
 HTTP decode tests used up to 256 output tokens for Nano and 128 for other suites. Drafting can favor the repetitive test prompt.
 
-The Strix Halo matrix was recorded on December 31, 2026. Rates are tokens/s. TG is the llama-bench name for TP. 64K means 65,536 tokens and 256K means 262,144. The archived profiles include different draft modes and adapter settings. CPU tests used 8K through 64K. The 256K CPU estimates appear below. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
+The Strix Halo matrix covers December 31, 2026 and January 1, 2027. Rates are tokens/s. TG is the llama-bench name for TP. 64K means 65,536 tokens and 256K means 262,144. The archived profiles include different draft modes and adapter settings. Agnes used 4K on all three backends. The other CPU tests used 8K through 64K. The 256K CPU estimates appear below. Qwen2.5 7B accepted 64K and 256K on GPU beyond its 32K training context. Throughput alone does not establish long-context accuracy.
 
-{table('throughput','Model|Quant|Engine|PP512|TG128|PP8K|PP12K|PP16K|PP24K|PP64K|PP256K','model quant engine pp512 tg128 pp8192 pp12288 pp16384 pp24576 pp65536 pp262144')}
+{table('throughput','Model|Quant|Engine|PP512|TG128|PP4K|PP8K|PP12K|PP16K|PP24K|PP64K|PP256K','model quant engine pp512 tg128 pp4096 pp8192 pp12288 pp16384 pp24576 pp65536 pp262144')}
 
 [Rates and timing methods](data/throughput.csv) · [Samples and settings](data/throughput-trials.csv) · [Run the prompt tests](RUNNING.md#prompt-processing)
 
@@ -321,7 +321,7 @@ For dealign, the CPU/GPU suffix describes lookup-table placement. The llama.cpp 
 
 ### Agnes 3.1 Flash
 
-I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding.
+I48–I50 used [Agnes 3.1 Flash Q4_K_M](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF) with the 20B n-gram table on CPU, thinking off and a 4,096-token server context. Vulkan and ROCm also passed a single color identification check with the F16 vision projector. CPU used mmap without repacking. All three passed the suite 1 text checks. These runs used standard decoding. The separate PP4K tests measured a single 4,096-token prompt per backend with the embedding table on CPU and Flash Attention enabled.
 
 Gufo 0.45.0 and development build 696492c rejected the kernel geometry. hipEngine 0.10.1 rejected the 49-block GGUF header. The installed Strata profile targets a 40-layer Qwen4 trunk and the local Maya binary targets NemoChonk. Neither was tested with Agnes.
 

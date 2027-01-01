@@ -61,7 +61,7 @@ def archive(profiles):
         entry['tools'] = f"Tools {r['answer_matches']}/{r['requests']} ({r['id']})"
     for r in rows('throughput'):
         entry = profiles[archived_key(r)]
-        entry.update({k: v for k, v in r.items() if v and k in ('pp512', 'tg128', 'pp65536', 'pp262144')})
+        entry.update({k: v for k, v in r.items() if v and k in ('pp512', 'tg128', 'pp4096', 'pp65536', 'pp262144')})
     for r in rows('deep-research'):
         key = profile(r['machine'], r['model'], r['engine'], r['gpus'])
         profiles[key]['research'] = 'Research pipeline'
@@ -128,8 +128,8 @@ def overview(records):
         notes[key] = r['note'].replace('|', r'\|')
     sections = []
     for machine in MACHINES:
-        lines = ['| Model · weights | Engine | GPUs | PP512 | TP128 | PP64K | PP256K | HTTP | Local use and observations |',
-                 '|---|---|---:|---:|---:|---:|---:|---:|---|']
+        lines = ['| Model · weights | Engine | GPUs | PP512 | TP128 | PP4K | PP64K | PP256K | HTTP | Local use and observations |',
+                 '|---|---|---:|---:|---:|---:|---:|---:|---:|---|']
         for key, entry in sorted(profiles.items(), key=lambda p: (p[0][1].lower(), p[0][2:])):
             host, model, engine, gpus = key
             if host != machine:
@@ -141,7 +141,7 @@ def overview(records):
                 note = ' · '.join(observations[:2])
                 if not note:
                     note = entry.get('failed', 'Throughput only')
-            values = [entry.get(k, '—') for k in ('pp512', 'tg128', 'pp65536', 'pp262144', 'http')]
+            values = [entry.get(k, '—') for k in ('pp512', 'tg128', 'pp4096', 'pp65536', 'pp262144', 'http')]
             lines.append('| ' + ' | '.join([model, engine, str(gpus), *values, note]) + ' |')
         sections.append(f"### {machine}\n\n" + '\n'.join(lines))
     return '\n\n'.join(sections)

@@ -1,33 +1,36 @@
-machine,model,quant,engine,pp512,tg128,pp8192,pp12288,pp16384,pp24576,pp65536,pp262144,pp512_method,tg128_method,pp8192_method,pp12288_method,pp16384_method,pp24576_method,pp65536_method,pp262144_method
-strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,1293.05,57.09,,,,,1022.85,882.16,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,482.88,49.06,,,,,1068.29,875.58,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,48.49,8.27,,,,,48.11,48.01,api-wall-1-token,api-wall-128-tokens,,,,,api-wall-1-token,api-wall-1-token
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,3015.26,107.21,,,,,4015.34,3715.18,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,2633.81,102.39,,,,,3794.97,3502.25,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,2995.97,68.48,,,,,4033.28,3711.84,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,1483.45,54.19,,,,,1169.61,1024.07,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,1314.82,45.69,,,,,1145.91,959.34,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,1029.36,41.57,,,,,1967.2,1721.71,api-prefill,api-decode,,,,,api-prefill,api-prefill
-strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,981.79,40.34,,,,,1236.11,982.44,api-wall-1-token,api-wall-128-tokens,,,,,api-wall-1-token,api-wall-1-token
-strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,2635.98,406.95,,,,,3516.18,3271.76,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,2620.27,60.42,,,,,3539.34,3292.56,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,1544.64,48.36,,,,,720.19,280.43,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,1619.03,46.71,,,,,417.81,122.13,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,261.71,23.29,208.22,187.7,160.03,127.15,64.12,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,
-strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,1143.07,66.27,,,,,776.9,398.4,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,1210.82,57.07,,,,,563.98,214.3,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,47.33,13.9,50.08,50.01,44.68,47.09,40.38,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,608.35,49.2,,,,,815.51,724.31,api-prefill,api-decode,,,,,api-prefill,api-prefill
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,608.2,50.2,,,,,810.69,720.06,api-prefill,api-decode,,,,,api-prefill,api-prefill
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,2227.93,220.48,,,,,2809.88,2600.11,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,412.62,12.39,,,,,1788.62,2212.99,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,388.36,8.93,,,,,1830.12,2247.32,gufo-bench,gufo-bench,,,,,gufo-bench,gufo-bench
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,686.25,34.23,,,,,558.2,382.55,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,799.21,30.67,,,,,499.54,234.7,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,420.58,14.26,,,,,350.76,244.86,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,470.07,13.82,,,,,330.13,176.42,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,450.32,12.22,,,,,374.45,243.53,api-wall-1-token,api-wall-128-tokens,,,,,api-wall-1-token,api-wall-1-token
-strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,11363.4,293.42,,,,,4866.14,1894.52,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,9923.76,265.36,,,,,2969.03,948.51,llama-bench,llama-bench,,,,,llama-bench,llama-bench
-strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,1312.24,110.17,,,,,968.2,705.4,api-prefill,api-decode,,,,,api-prefill,hipengine-native-prefill
-strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,1773.64,145.19,1505.27,1373.35,1258.59,1114.68,627.68,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,
+machine,model,quant,engine,pp512,tg128,pp4096,pp8192,pp12288,pp16384,pp24576,pp65536,pp262144,pp512_method,tg128_method,pp4096_method,pp8192_method,pp12288_method,pp16384_method,pp24576_method,pp65536_method,pp262144_method
+strix-halo,Qwen4 35B dealignai,Q4_K_M,vulkan,1293.05,57.09,,,,,,1022.85,882.16,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hip,482.88,49.06,,,,,,1068.29,875.58,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen4 35B dealignai,Q4_K_M,hipEngine,48.49,8.27,,,,,,48.11,48.01,api-wall-1-token,api-wall-128-tokens,,,,,,api-wall-1-token,api-wall-1-token
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoDF,3015.26,107.21,,,,,,4015.34,3715.18,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufoMTP,2633.81,102.39,,,,,,3794.97,3502.25,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,gufo,2995.97,68.48,,,,,,4033.28,3711.84,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,vulkan,1483.45,54.19,,,,,,1169.61,1024.07,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hip,1314.82,45.69,,,,,,1145.91,959.34,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,strata,1029.36,41.57,,,,,,1967.2,1721.71,api-prefill,api-decode,,,,,,api-prefill,api-prefill
+strix-halo,Qwen4 35B-A3B,UD-Q4_K_XL,hipEngine,981.79,40.34,,,,,,1236.11,982.44,api-wall-1-token,api-wall-128-tokens,,,,,,api-wall-1-token,api-wall-1-token
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufoDF,2635.98,406.95,,,,,,3516.18,3271.76,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Qwen4 35B + Cyber,UD-Q4_K_XL,gufo,2620.27,60.42,,,,,,3539.34,3292.56,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Agnes 3.1 Flash,Q4_K_M,vulkan,1290.22,45.71,1000.69,,,,,,,llama-bench,llama-bench,llama-bench,,,,,,
+strix-halo,Agnes 3.1 Flash,Q4_K_M,hip,1090.1,38.99,764.79,,,,,,,llama-bench,llama-bench,llama-bench,,,,,,
+strix-halo,Agnes 3.1 Flash,Q4_K_M,cpu,124.29,21.48,127.99,,,,,,,llama-bench,llama-bench,llama-bench,,,,,,
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,vulkan,1544.64,48.36,,,,,,720.19,280.43,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,hip,1619.03,46.71,,,,,,417.81,122.13,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen2.5 7B Instruct,Q4_K_M,cpu,261.71,23.29,,208.22,187.7,160.03,127.15,64.12,,llama-bench,llama-bench,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,vulkan,1143.07,66.27,,,,,,776.9,398.4,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,hip,1210.82,57.07,,,,,,563.98,214.3,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen3-Coder-Next · Uncensored,Q4_K_M,cpu,47.33,13.9,,50.08,50.01,44.68,47.09,40.38,,llama-bench,llama-bench,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,maya,608.35,49.2,,,,,,815.51,724.31,api-prefill,api-decode,,,,,,api-prefill,api-prefill
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,mayaOpen,608.2,50.2,,,,,,810.69,720.06,api-prefill,api-decode,,,,,,api-prefill,api-prefill
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoDev,2227.93,220.48,,,,,,2809.88,2600.11,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufoMTP,412.62,12.39,,,,,,1788.62,2212.99,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,gufo,388.36,8.93,,,,,,1830.12,2247.32,gufo-bench,gufo-bench,,,,,,gufo-bench,gufo-bench
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,vulkan,686.25,34.23,,,,,,558.2,382.55,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Mistral 5 Nano · NemoChonk,UD-Q4_K_XL,hip,799.21,30.67,,,,,,499.54,234.7,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,vulkan,420.58,14.26,,,,,,350.76,244.86,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hip,470.07,13.82,,,,,,330.13,176.42,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Muse Glimmer 1.5 30B,UD-Q4_K_XL,hipEngine,450.32,12.22,,,,,,374.45,243.53,api-wall-1-token,api-wall-128-tokens,,,,,,api-wall-1-token,api-wall-1-token
+strix-halo,Qwen3.5 0.8B,Q4_K_M,vulkan,11363.4,293.42,,,,,,4866.14,1894.52,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hip,9923.76,265.36,,,,,,2969.03,948.51,llama-bench,llama-bench,,,,,,llama-bench,llama-bench
+strix-halo,Qwen3.5 0.8B,Q4_K_M,hipEngine,1312.24,110.17,,,,,,968.2,705.4,api-prefill,api-decode,,,,,,api-prefill,hipengine-native-prefill
+strix-halo,Qwen3.5 0.8B,Q4_K_M,cpu,1773.64,145.19,,1505.27,1373.35,1258.59,1114.68,627.68,,llama-bench,llama-bench,,llama-bench,llama-bench,llama-bench,llama-bench,llama-bench,

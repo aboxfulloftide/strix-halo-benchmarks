@@ -44,7 +44,7 @@ Use the same public weight label for identical weights. Give different quantizat
 ## How the overview selects measurements
 
 - **PP512 and TP128** come from the short synthetic test. TP128 is the runner's `tg128` field. The archived matrix also includes engine and API timings. Check [timing methods](data/throughput.csv) before comparing them.
-- **PP64K and PP256K** measure 65,536 and 262,144 input tokens. Other sizes appear under [prompt processing](README.md#prompt-processing). A dash means the overview has no measurement for that size. Failed sizes and samples stay in the JSON.
+- **PP4K, PP64K and PP256K** measure 4,096, 65,536 and 262,144 input tokens. Other sizes appear under [prompt processing](README.md#prompt-processing). A dash means the overview has no measurement for that size. Failed sizes and samples stay in the JSON.
 - **HTTP** is the short server decode speed including request overhead. It has a separate column because generation lengths and timing methods vary. A configured context window alone supplies no PP measurement.
 - The overview starts with the last applicable [inference](data/inference.csv) and [agent](data/agents.csv) rows, then uses the [throughput matrix](data/throughput.csv) for available PP and TP values. Portable runs take precedence for each measured value in UTC filename order. Missing values leave earlier measurements intact. A row may combine tests from different builds or windows. Use the detailed comparison for matched settings and repeat medians.
 - The local note comes from [use-cases.csv](data/use-cases.csv) when present. Otherwise the renderer shows up to two workload observations. Review handwritten notes after retesting.
